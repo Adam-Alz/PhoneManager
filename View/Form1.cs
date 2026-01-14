@@ -21,6 +21,12 @@ namespace PhoneManager
 
         }
 
+        private void b_add_Click(object sender, EventArgs e)
+        {
+
+    
+            //sauvegarde()
+        }
 
 
 

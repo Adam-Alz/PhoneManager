@@ -76,7 +76,7 @@
             tb_search.Name = "tb_search";
             tb_search.Size = new Size(143, 23);
             tb_search.TabIndex = 2;
-            tb_search.TextChanged += this.tb_search_TextChanged;
+            tb_search.TextChanged += tb_search_TextChanged;
             // 
             // groupBox3
             // 
@@ -107,6 +107,7 @@
             b_add.TabIndex = 3;
             b_add.Text = "Ajouter";
             b_add.UseVisualStyleBackColor = true;
+            b_add.Click += this.b_add_Click;
             // 
             // b_delete
             // 
