@@ -15,7 +15,7 @@ namespace PhoneManager.Models
 
         public TelephoneFixe() { }
 
-        public TelephoneFixe(int idPoste, string nom, string prenom)
+        public TelephoneFixe(int idPoste, string nom, string prenom, string mail)
             : base(nom, prenom)
         {
             IdPoste = idPoste;

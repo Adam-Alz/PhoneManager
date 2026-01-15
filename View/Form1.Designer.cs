@@ -48,6 +48,7 @@
             toolStripMenuItem1 = new ToolStripMenuItem();
             mi_addFixe = new ToolStripMenuItem();
             mi_addMobile = new ToolStripMenuItem();
+            mi_ligneSFR = new ToolStripMenuItem();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox2.SuspendLayout();
@@ -60,7 +61,7 @@
             groupBox1.Controls.Add(dataGridView1);
             groupBox1.Location = new Point(12, 27);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1006, 181);
+            groupBox1.Size = new Size(1019, 244);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Information";
@@ -75,7 +76,7 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(994, 150);
+            dataGridView1.Size = new Size(1007, 217);
             dataGridView1.TabIndex = 4;
             // 
             // Type
@@ -103,6 +104,7 @@
             // 
             // Numero
             // 
+            Numero.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             Numero.DataPropertyName = "NumeroAffichage";
             Numero.FillWeight = 83.94669F;
             Numero.HeaderText = "Numéro";
@@ -117,10 +119,12 @@
             // 
             // etat
             // 
+            etat.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             etat.DataPropertyName = "Etat";
             etat.FillWeight = 83.94669F;
             etat.HeaderText = "État";
             etat.Name = "etat";
+            etat.Width = 70;
             // 
             // responsableTechnique
             // 
@@ -131,6 +135,7 @@
             // 
             // DateEmprunt
             // 
+            DateEmprunt.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             DateEmprunt.DataPropertyName = "DateEmprunt";
             DateEmprunt.FillWeight = 83.94669F;
             DateEmprunt.HeaderText = "Date d'emprunt";
@@ -138,10 +143,12 @@
             // 
             // mail
             // 
+            mail.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             mail.DataPropertyName = "Mail";
             mail.FillWeight = 83.94669F;
             mail.HeaderText = "Mail";
             mail.Name = "mail";
+            mail.Width = 55;
             // 
             // lb_telephone
             // 
@@ -155,7 +162,7 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(tb_search);
-            groupBox2.Location = new Point(12, 214);
+            groupBox2.Location = new Point(11, 277);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(184, 58);
             groupBox2.TabIndex = 1;
@@ -173,7 +180,7 @@
             // groupBox3
             // 
             groupBox3.Controls.Add(b_delete);
-            groupBox3.Location = new Point(216, 214);
+            groupBox3.Location = new Point(215, 277);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(111, 58);
             groupBox3.TabIndex = 2;
@@ -188,13 +195,14 @@
             b_delete.TabIndex = 4;
             b_delete.Text = "Supprimer";
             b_delete.UseVisualStyleBackColor = true;
+            b_delete.Click += b_delete_Click;
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1, mi_ligneSFR });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1030, 24);
+            menuStrip1.Size = new Size(1043, 24);
             menuStrip1.TabIndex = 3;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -208,22 +216,28 @@
             // mi_addFixe
             // 
             mi_addFixe.Name = "mi_addFixe";
-            mi_addFixe.Size = new Size(111, 22);
+            mi_addFixe.Size = new Size(180, 22);
             mi_addFixe.Text = "Fixe";
             mi_addFixe.Click += mi_addFixe_Click;
             // 
             // mi_addMobile
             // 
             mi_addMobile.Name = "mi_addMobile";
-            mi_addMobile.Size = new Size(111, 22);
+            mi_addMobile.Size = new Size(180, 22);
             mi_addMobile.Text = "Mobile";
             mi_addMobile.Click += mi_addMobile_Click;
+            // 
+            // mi_ligneSFR
+            // 
+            mi_ligneSFR.Name = "mi_ligneSFR";
+            mi_ligneSFR.Size = new Size(70, 20);
+            mi_ligneSFR.Text = "Ligne SFR";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1030, 278);
+            ClientSize = new Size(1043, 347);
             Controls.Add(lb_telephone);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
@@ -266,5 +280,6 @@
         private DataGridViewTextBoxColumn responsableTechnique;
         private DataGridViewTextBoxColumn DateEmprunt;
         private DataGridViewTextBoxColumn mail;
+        private ToolStripMenuItem mi_ligneSFR;
     }
 }
