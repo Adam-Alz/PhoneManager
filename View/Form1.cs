@@ -1,4 +1,5 @@
 using PhoneManager.Models;
+using PhoneManager.View;
 using System.Text.Json;
 namespace PhoneManager
 {
@@ -9,8 +10,9 @@ namespace PhoneManager
         {
             InitializeComponent();
 
-            lstTelephone.Add(new TelephoneMobile(0695595735, "Alizou", "Adam", "MR600", "Redmi 9C NFC", "Sebastien Vingalalon", "14/01/2026", "Neuf"));
-            lstTelephone.Add(new TelephoneFixe(7126, "Sebastien", "Vingalalon"));
+            //lstTelephone.Add(new TelephoneMobile(0695595735, "Alizou", "Adam", "MR600", "Sebastien Vingalalon", "14/01/2026", "Neuf"));
+            //lstTelephone.Add(new TelephoneFixe(7126, "Sebastien", "Vingalalon"));
+            chargement();
             updateLb();
         }
 
@@ -18,27 +20,42 @@ namespace PhoneManager
 
         private void tb_search_TextChanged (object sender, EventArgs e)
         {
-
+            updateLb();
         }
 
-        private void b_add_Click(object sender, EventArgs e)
+
+        public void addlstTelephone(Telephone tel)
         {
-
-    
-            //sauvegarde()
+            lstTelephone.Add(tel);
         }
 
 
-
-
-        private void updateLb()
+        public void mi_addFixe_Click(object sender, EventArgs e)
         {
-            lb_telephone.DataSource = null;
-            lb_telephone.DataSource = lstTelephone;
-            lb_telephone.DisplayMember = "ToString";
+            FormAddFixe formAjout = new FormAddFixe(this);
+            formAjout.ShowDialog();
         }
 
-        private void sauvegarde()
+        public void mi_addMobile_Click(object sender, EventArgs e)
+        {
+            FormAddMobile formAjout = new FormAddMobile(this);
+            formAjout.ShowDialog();
+        }
+
+
+
+        public void updateLb()
+        {
+            dataGridView1.DataSource = null;
+            dataGridView1.AutoGenerateColumns = false;
+            dataGridView1.DataSource = lstTelephone;
+
+            //lb_telephone.DataSource = null;
+            //lb_telephone.DataSource = lstTelephone;
+            //lb_telephone.DisplayMember = "ToString";
+        }
+
+        public void sauvegarde()
         {
             var options = new JsonSerializerOptions { WriteIndented = true };
             string jsonString = JsonSerializer.Serialize(lstTelephone, options);
@@ -57,6 +74,11 @@ namespace PhoneManager
             {
                 lstTelephone = new List<Telephone>();
             }
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            sauvegarde();
         }
     }
 }

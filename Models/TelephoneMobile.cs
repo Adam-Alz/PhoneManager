@@ -10,28 +10,27 @@ namespace PhoneManager.Models
     public class TelephoneMobile : Telephone
     {
         public int Ligne { get; set; }
-        public string Modele { get; set; }
-        public string Generation { get; set; }
-        public string Responsable { get; set; }
-        public string DateEmprunt { get; set; }
-        public string Etat { get; set; }
+
+        // On garde uniquement les overrides de logique spéciale
+        public override string TypeAffichage => "Mobile";
+        public override string NumeroAffichage => Ligne.ToString("00 00 00 00 00");
 
         public TelephoneMobile() { }
 
-        public TelephoneMobile(int ligne, string nom, string prenom, string modele, string generation, string responsable, string dateEmprunt, string etat)
+        public TelephoneMobile(int ligne, string nom, string prenom, string modele, string responsable, string dateEmprunt, string etat, string mail)
             : base(nom, prenom)
         {
-            this.Ligne = ligne;
-            this.Modele = modele;
-            this.Generation = generation;
-            this.Responsable = responsable;
-            this.DateEmprunt = dateEmprunt;
-            this.Etat = etat;
+            Ligne = ligne;
+            Modele = modele;
+            Responsable = responsable;
+            DateEmprunt = dateEmprunt;
+            Etat = etat;
+            Mail = mail;
         }
 
-        public override string ToString()
-        {
-            return $"Mobile - {Nom} {Prenom} ({Generation}), ({Modele}), (Date d'emprunt: {DateEmprunt}), ({Etat}), (Responsable Technique: {Responsable})";
-        }
+        //public override string ToString()
+        //{
+        //    return $"Mobile - {Nom} {Prenom} ({Generation}), ({Modele}), (Date d'emprunt: {DateEmprunt}), ({Etat}), (Responsable Technique: {Responsable})";
+        //}
     }
 }

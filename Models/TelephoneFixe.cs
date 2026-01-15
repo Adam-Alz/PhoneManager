@@ -10,12 +10,15 @@ namespace PhoneManager.Models
     {
         public int IdPoste { get; set; }
 
+        public override string TypeAffichage => "Fixe";
+        public override string NumeroAffichage => IdPoste.ToString();
+
         public TelephoneFixe() { }
 
         public TelephoneFixe(int idPoste, string nom, string prenom)
             : base(nom, prenom)
         {
-            this.IdPoste = idPoste;
+            IdPoste = idPoste;
         }
 
         public override string ToString()

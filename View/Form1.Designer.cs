@@ -29,33 +29,125 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            dataGridView1 = new DataGridView();
+            Type = new DataGridViewTextBoxColumn();
+            Nom = new DataGridViewTextBoxColumn();
+            Prenom = new DataGridViewTextBoxColumn();
+            Numero = new DataGridViewTextBoxColumn();
+            Modele = new DataGridViewTextBoxColumn();
+            etat = new DataGridViewTextBoxColumn();
+            responsableTechnique = new DataGridViewTextBoxColumn();
+            DateEmprunt = new DataGridViewTextBoxColumn();
+            mail = new DataGridViewTextBoxColumn();
             lb_telephone = new ListBox();
             groupBox2 = new GroupBox();
             tb_search = new TextBox();
             groupBox3 = new GroupBox();
-            b_update = new Button();
-            b_add = new Button();
             b_delete = new Button();
+            menuStrip1 = new MenuStrip();
+            toolStripMenuItem1 = new ToolStripMenuItem();
+            mi_addFixe = new ToolStripMenuItem();
+            mi_addMobile = new ToolStripMenuItem();
             groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(lb_telephone);
-            groupBox1.Location = new Point(12, 12);
+            groupBox1.Controls.Add(dataGridView1);
+            groupBox1.Location = new Point(12, 27);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(776, 177);
+            groupBox1.Size = new Size(1006, 181);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Information";
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Type, Nom, Prenom, Numero, Modele, etat, responsableTechnique, DateEmprunt, mail });
+            dataGridView1.Location = new Point(6, 21);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.Size = new Size(994, 150);
+            dataGridView1.TabIndex = 4;
+            // 
+            // Type
+            // 
+            Type.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            Type.DataPropertyName = "TypeAffichage";
+            Type.FillWeight = 228.426437F;
+            Type.HeaderText = "Type";
+            Type.Name = "Type";
+            Type.Width = 50;
+            // 
+            // Nom
+            // 
+            Nom.DataPropertyName = "Nom";
+            Nom.FillWeight = 83.94669F;
+            Nom.HeaderText = "Nom";
+            Nom.Name = "Nom";
+            // 
+            // Prenom
+            // 
+            Prenom.DataPropertyName = "Prenom";
+            Prenom.FillWeight = 83.94669F;
+            Prenom.HeaderText = "Prénom";
+            Prenom.Name = "Prenom";
+            // 
+            // Numero
+            // 
+            Numero.DataPropertyName = "NumeroAffichage";
+            Numero.FillWeight = 83.94669F;
+            Numero.HeaderText = "Numéro";
+            Numero.Name = "Numero";
+            // 
+            // Modele
+            // 
+            Modele.DataPropertyName = "Modele";
+            Modele.FillWeight = 83.94669F;
+            Modele.HeaderText = "Modèle";
+            Modele.Name = "Modele";
+            // 
+            // etat
+            // 
+            etat.DataPropertyName = "Etat";
+            etat.FillWeight = 83.94669F;
+            etat.HeaderText = "État";
+            etat.Name = "etat";
+            // 
+            // responsableTechnique
+            // 
+            responsableTechnique.DataPropertyName = "Responsable";
+            responsableTechnique.FillWeight = 83.94669F;
+            responsableTechnique.HeaderText = "Responsable Technique";
+            responsableTechnique.Name = "responsableTechnique";
+            // 
+            // DateEmprunt
+            // 
+            DateEmprunt.DataPropertyName = "DateEmprunt";
+            DateEmprunt.FillWeight = 83.94669F;
+            DateEmprunt.HeaderText = "Date d'emprunt";
+            DateEmprunt.Name = "DateEmprunt";
+            // 
+            // mail
+            // 
+            mail.DataPropertyName = "Mail";
+            mail.FillWeight = 83.94669F;
+            mail.HeaderText = "Mail";
+            mail.Name = "mail";
             // 
             // lb_telephone
             // 
             lb_telephone.FormattingEnabled = true;
             lb_telephone.ItemHeight = 15;
-            lb_telephone.Location = new Point(6, 22);
+            lb_telephone.Location = new Point(35, 363);
             lb_telephone.Name = "lb_telephone";
             lb_telephone.Size = new Size(764, 139);
             lb_telephone.TabIndex = 0;
@@ -63,7 +155,7 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(tb_search);
-            groupBox2.Location = new Point(12, 210);
+            groupBox2.Location = new Point(12, 214);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(184, 58);
             groupBox2.TabIndex = 1;
@@ -80,59 +172,76 @@
             // 
             // groupBox3
             // 
-            groupBox3.Controls.Add(b_update);
-            groupBox3.Controls.Add(b_add);
             groupBox3.Controls.Add(b_delete);
-            groupBox3.Location = new Point(218, 210);
+            groupBox3.Location = new Point(216, 214);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(251, 58);
+            groupBox3.Size = new Size(111, 58);
             groupBox3.TabIndex = 2;
             groupBox3.TabStop = false;
             groupBox3.Text = "Action";
             // 
-            // b_update
-            // 
-            b_update.Location = new Point(168, 21);
-            b_update.Name = "b_update";
-            b_update.Size = new Size(75, 23);
-            b_update.TabIndex = 5;
-            b_update.Text = "Mise à jour";
-            b_update.UseVisualStyleBackColor = true;
-            // 
-            // b_add
-            // 
-            b_add.Location = new Point(6, 22);
-            b_add.Name = "b_add";
-            b_add.Size = new Size(75, 23);
-            b_add.TabIndex = 3;
-            b_add.Text = "Ajouter";
-            b_add.UseVisualStyleBackColor = true;
-            b_add.Click += this.b_add_Click;
-            // 
             // b_delete
             // 
-            b_delete.Location = new Point(87, 21);
+            b_delete.Location = new Point(7, 22);
             b_delete.Name = "b_delete";
-            b_delete.Size = new Size(75, 23);
+            b_delete.Size = new Size(98, 23);
             b_delete.TabIndex = 4;
             b_delete.Text = "Supprimer";
             b_delete.UseVisualStyleBackColor = true;
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1030, 24);
+            menuStrip1.TabIndex = 3;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { mi_addFixe, mi_addMobile });
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(58, 20);
+            toolStripMenuItem1.Text = "Ajouter";
+            // 
+            // mi_addFixe
+            // 
+            mi_addFixe.Name = "mi_addFixe";
+            mi_addFixe.Size = new Size(111, 22);
+            mi_addFixe.Text = "Fixe";
+            mi_addFixe.Click += mi_addFixe_Click;
+            // 
+            // mi_addMobile
+            // 
+            mi_addMobile.Name = "mi_addMobile";
+            mi_addMobile.Size = new Size(111, 22);
+            mi_addMobile.Text = "Mobile";
+            mi_addMobile.Click += mi_addMobile_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 296);
+            ClientSize = new Size(1030, 278);
+            Controls.Add(lb_telephone);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "Form1";
+            Text = "Gestionnaire de Parc Téléphonique v1.0";
+            FormClosing += Form1_FormClosing;
             groupBox1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             groupBox3.ResumeLayout(false);
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -142,8 +251,20 @@
         private GroupBox groupBox2;
         private TextBox tb_search;
         private GroupBox groupBox3;
-        private Button b_update;
-        private Button b_add;
         private Button b_delete;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem toolStripMenuItem1;
+        private ToolStripMenuItem mi_addFixe;
+        private ToolStripMenuItem mi_addMobile;
+        private DataGridView dataGridView1;
+        private DataGridViewTextBoxColumn Type;
+        private DataGridViewTextBoxColumn Nom;
+        private DataGridViewTextBoxColumn Prenom;
+        private DataGridViewTextBoxColumn Numero;
+        private DataGridViewTextBoxColumn Modele;
+        private DataGridViewTextBoxColumn etat;
+        private DataGridViewTextBoxColumn responsableTechnique;
+        private DataGridViewTextBoxColumn DateEmprunt;
+        private DataGridViewTextBoxColumn mail;
     }
 }
