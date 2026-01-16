@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace PhoneManager.Models
@@ -10,7 +12,10 @@ namespace PhoneManager.Models
     {
         public int IdPoste { get; set; }
 
+        [JsonIgnore]
         public override string TypeAffichage => "Fixe";
+
+        [JsonIgnore]
         public override string NumeroAffichage => IdPoste.ToString();
 
         public TelephoneFixe() { }
@@ -19,6 +24,7 @@ namespace PhoneManager.Models
             : base(nom, prenom)
         {
             IdPoste = idPoste;
+            Mail = mail;
         }
 
         public override string ToString()

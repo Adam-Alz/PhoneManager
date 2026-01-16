@@ -11,8 +11,10 @@ namespace PhoneManager.Models
     {
         public int Ligne { get; set; }
 
-        // On garde uniquement les overrides de logique spéciale
+        [JsonIgnore]
         public override string TypeAffichage => "Mobile";
+
+        [JsonIgnore]
         public override string NumeroAffichage => Ligne.ToString("00 00 00 00 00");
 
         public TelephoneMobile() { }

@@ -26,8 +26,8 @@ namespace PhoneManager.View
             if (string.IsNullOrWhiteSpace(tb_nbPoste.Text)) return;
 
             int nbPoste = Convert.ToInt16(tb_nbPoste.Text);
-            string nom = tb_prenom.Text;
-            string prenom = tb_nom.Text;
+            string nom = tb_nom.Text;
+            string prenom = tb_prenom.Text;
             string mail = tb_mail.Text;
 
             

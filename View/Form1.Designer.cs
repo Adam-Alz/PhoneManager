@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            dataGridView1 = new DataGridView();
+            dgv_telephone = new DataGridView();
             Type = new DataGridViewTextBoxColumn();
             Nom = new DataGridViewTextBoxColumn();
             Prenom = new DataGridViewTextBoxColumn();
@@ -39,45 +39,68 @@
             responsableTechnique = new DataGridViewTextBoxColumn();
             DateEmprunt = new DataGridViewTextBoxColumn();
             mail = new DataGridViewTextBoxColumn();
-            lb_telephone = new ListBox();
             groupBox2 = new GroupBox();
             tb_search = new TextBox();
             groupBox3 = new GroupBox();
             b_delete = new Button();
+            tabControl1 = new TabControl();
+            tabPage1 = new TabPage();
             menuStrip1 = new MenuStrip();
             toolStripMenuItem1 = new ToolStripMenuItem();
             mi_addFixe = new ToolStripMenuItem();
             mi_addMobile = new ToolStripMenuItem();
-            mi_ligneSFR = new ToolStripMenuItem();
+            tabPage2 = new TabPage();
+            groupBox4 = new GroupBox();
+            dgv_ligne = new DataGridView();
+            Ligne = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            Appareil = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            Statut = new DataGridViewTextBoxColumn();
+            IMEI = new DataGridViewTextBoxColumn();
+            PIN1 = new DataGridViewTextBoxColumn();
+            PIN2 = new DataGridViewTextBoxColumn();
+            PUK1 = new DataGridViewTextBoxColumn();
+            PUK2 = new DataGridViewTextBoxColumn();
+            menuStrip3 = new MenuStrip();
+            mi_importer = new ToolStripMenuItem();
+            mi_exporter = new ToolStripMenuItem();
             groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgv_telephone).BeginInit();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
+            tabControl1.SuspendLayout();
+            tabPage1.SuspendLayout();
             menuStrip1.SuspendLayout();
+            tabPage2.SuspendLayout();
+            groupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv_ligne).BeginInit();
+            menuStrip3.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(dataGridView1);
-            groupBox1.Location = new Point(12, 27);
+            groupBox1.Controls.Add(dgv_telephone);
+            groupBox1.Location = new Point(8, 30);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1019, 244);
+            groupBox1.Size = new Size(1035, 244);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Information";
             // 
-            // dataGridView1
+            // dgv_telephone
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Type, Nom, Prenom, Numero, Modele, etat, responsableTechnique, DateEmprunt, mail });
-            dataGridView1.Location = new Point(6, 21);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(1007, 217);
-            dataGridView1.TabIndex = 4;
+            dgv_telephone.AllowUserToAddRows = false;
+            dgv_telephone.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv_telephone.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv_telephone.Columns.AddRange(new DataGridViewColumn[] { Type, Nom, Prenom, Numero, Modele, etat, responsableTechnique, DateEmprunt, mail });
+            dgv_telephone.Location = new Point(6, 21);
+            dgv_telephone.Name = "dgv_telephone";
+            dgv_telephone.RowHeadersVisible = false;
+            dgv_telephone.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv_telephone.Size = new Size(1007, 217);
+            dgv_telephone.TabIndex = 4;
             // 
             // Type
             // 
@@ -150,19 +173,10 @@
             mail.Name = "mail";
             mail.Width = 55;
             // 
-            // lb_telephone
-            // 
-            lb_telephone.FormattingEnabled = true;
-            lb_telephone.ItemHeight = 15;
-            lb_telephone.Location = new Point(35, 363);
-            lb_telephone.Name = "lb_telephone";
-            lb_telephone.Size = new Size(764, 139);
-            lb_telephone.TabIndex = 0;
-            // 
             // groupBox2
             // 
             groupBox2.Controls.Add(tb_search);
-            groupBox2.Location = new Point(11, 277);
+            groupBox2.Location = new Point(8, 280);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(184, 58);
             groupBox2.TabIndex = 1;
@@ -180,7 +194,7 @@
             // groupBox3
             // 
             groupBox3.Controls.Add(b_delete);
-            groupBox3.Location = new Point(215, 277);
+            groupBox3.Location = new Point(226, 280);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(111, 58);
             groupBox3.TabIndex = 2;
@@ -197,13 +211,38 @@
             b_delete.UseVisualStyleBackColor = true;
             b_delete.Click += b_delete_Click;
             // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tabPage1);
+            tabControl1.Controls.Add(tabPage2);
+            tabControl1.Dock = DockStyle.Fill;
+            tabControl1.Location = new Point(0, 0);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(1043, 376);
+            tabControl1.TabIndex = 4;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Controls.Add(menuStrip1);
+            tabPage1.Controls.Add(groupBox1);
+            tabPage1.Controls.Add(groupBox2);
+            tabPage1.Controls.Add(groupBox3);
+            tabPage1.Location = new Point(4, 24);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(1035, 348);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Parc téléphonique";
+            tabPage1.UseVisualStyleBackColor = true;
+            // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1, mi_ligneSFR });
-            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            menuStrip1.Location = new Point(3, 3);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1043, 24);
-            menuStrip1.TabIndex = 3;
+            menuStrip1.Size = new Size(1029, 24);
+            menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
             // toolStripMenuItem1
@@ -216,61 +255,164 @@
             // mi_addFixe
             // 
             mi_addFixe.Name = "mi_addFixe";
-            mi_addFixe.Size = new Size(180, 22);
+            mi_addFixe.Size = new Size(111, 22);
             mi_addFixe.Text = "Fixe";
             mi_addFixe.Click += mi_addFixe_Click;
             // 
             // mi_addMobile
             // 
             mi_addMobile.Name = "mi_addMobile";
-            mi_addMobile.Size = new Size(180, 22);
+            mi_addMobile.Size = new Size(111, 22);
             mi_addMobile.Text = "Mobile";
             mi_addMobile.Click += mi_addMobile_Click;
             // 
-            // mi_ligneSFR
+            // tabPage2
             // 
-            mi_ligneSFR.Name = "mi_ligneSFR";
-            mi_ligneSFR.Size = new Size(70, 20);
-            mi_ligneSFR.Text = "Ligne SFR";
+            tabPage2.Controls.Add(groupBox4);
+            tabPage2.Controls.Add(menuStrip3);
+            tabPage2.Location = new Point(4, 24);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(1035, 348);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Ligne";
+            tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(dgv_ligne);
+            groupBox4.Location = new Point(8, 30);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(1031, 304);
+            groupBox4.TabIndex = 2;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "Affichage";
+            // 
+            // dgv_ligne
+            // 
+            dgv_ligne.AllowUserToAddRows = false;
+            dgv_ligne.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv_ligne.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv_ligne.Columns.AddRange(new DataGridViewColumn[] { Ligne, dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, Appareil, dataGridViewTextBoxColumn3, Statut, IMEI, PIN1, PIN2, PUK1, PUK2 });
+            dgv_ligne.Location = new Point(6, 22);
+            dgv_ligne.Name = "dgv_ligne";
+            dgv_ligne.RowHeadersVisible = false;
+            dgv_ligne.Size = new Size(1009, 276);
+            dgv_ligne.TabIndex = 0;
+            // 
+            // Ligne
+            // 
+            Ligne.HeaderText = "Ligne";
+            Ligne.Name = "Ligne";
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.HeaderText = "Nom";
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.HeaderText = "Prénom";
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // Appareil
+            // 
+            Appareil.HeaderText = "Appareils";
+            Appareil.Name = "Appareil";
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Mail";
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            // 
+            // Statut
+            // 
+            Statut.HeaderText = "Statut";
+            Statut.Name = "Statut";
+            // 
+            // IMEI
+            // 
+            IMEI.HeaderText = "IMEI";
+            IMEI.Name = "IMEI";
+            // 
+            // PIN1
+            // 
+            PIN1.HeaderText = "PIN1";
+            PIN1.Name = "PIN1";
+            // 
+            // PIN2
+            // 
+            PIN2.HeaderText = "PIN2";
+            PIN2.Name = "PIN2";
+            // 
+            // PUK1
+            // 
+            PUK1.HeaderText = "PUK 1";
+            PUK1.Name = "PUK1";
+            // 
+            // PUK2
+            // 
+            PUK2.HeaderText = "PUK 2";
+            PUK2.Name = "PUK2";
+            // 
+            // menuStrip3
+            // 
+            menuStrip3.Items.AddRange(new ToolStripItem[] { mi_importer, mi_exporter });
+            menuStrip3.Location = new Point(3, 3);
+            menuStrip3.Name = "menuStrip3";
+            menuStrip3.Size = new Size(1029, 24);
+            menuStrip3.TabIndex = 4;
+            menuStrip3.Text = "menuStrip3";
+            // 
+            // mi_importer
+            // 
+            mi_importer.Name = "mi_importer";
+            mi_importer.Size = new Size(65, 20);
+            mi_importer.Text = "Importer";
+            // 
+            // mi_exporter
+            // 
+            mi_exporter.Name = "mi_exporter";
+            mi_exporter.Size = new Size(62, 20);
+            mi_exporter.Text = "Exporter";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1043, 347);
-            Controls.Add(lb_telephone);
-            Controls.Add(groupBox3);
-            Controls.Add(groupBox2);
-            Controls.Add(groupBox1);
-            Controls.Add(menuStrip1);
-            MainMenuStrip = menuStrip1;
+            CancelButton = b_delete;
+            ClientSize = new Size(1043, 376);
+            Controls.Add(tabControl1);
             Name = "Form1";
             Text = "Gestionnaire de Parc Téléphonique v1.0";
             FormClosing += Form1_FormClosing;
             groupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgv_telephone).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             groupBox3.ResumeLayout(false);
+            tabControl1.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            tabPage1.PerformLayout();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            tabPage2.ResumeLayout(false);
+            tabPage2.PerformLayout();
+            groupBox4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgv_ligne).EndInit();
+            menuStrip3.ResumeLayout(false);
+            menuStrip3.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private GroupBox groupBox1;
-        private ListBox lb_telephone;
         private GroupBox groupBox2;
         private TextBox tb_search;
         private GroupBox groupBox3;
         private Button b_delete;
-        private MenuStrip menuStrip1;
-        private ToolStripMenuItem toolStripMenuItem1;
-        private ToolStripMenuItem mi_addFixe;
-        private ToolStripMenuItem mi_addMobile;
-        private DataGridView dataGridView1;
+        private DataGridView dgv_telephone;
         private DataGridViewTextBoxColumn Type;
         private DataGridViewTextBoxColumn Nom;
         private DataGridViewTextBoxColumn Prenom;
@@ -280,6 +422,28 @@
         private DataGridViewTextBoxColumn responsableTechnique;
         private DataGridViewTextBoxColumn DateEmprunt;
         private DataGridViewTextBoxColumn mail;
-        private ToolStripMenuItem mi_ligneSFR;
+        private TabControl tabControl1;
+        private TabPage tabPage1;
+        private TabPage tabPage2;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem toolStripMenuItem1;
+        private ToolStripMenuItem mi_addFixe;
+        private ToolStripMenuItem mi_addMobile;
+        private GroupBox groupBox4;
+        private DataGridView dgv_ligne;
+        private DataGridViewTextBoxColumn Ligne;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn Appareil;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn Statut;
+        private DataGridViewTextBoxColumn IMEI;
+        private DataGridViewTextBoxColumn PIN1;
+        private DataGridViewTextBoxColumn PIN2;
+        private DataGridViewTextBoxColumn PUK1;
+        private DataGridViewTextBoxColumn PUK2;
+        private MenuStrip menuStrip3;
+        private ToolStripMenuItem mi_importer;
+        private ToolStripMenuItem mi_exporter;
     }
 }

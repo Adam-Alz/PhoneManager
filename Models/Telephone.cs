@@ -14,9 +14,12 @@ namespace PhoneManager.Models
     {
         public string Nom { get; set; }
         public string Prenom { get; set; }
-        public string Mail { get; set; }
+        public  string Mail { get; set; }
 
+        [JsonIgnore]
         public virtual string TypeAffichage { get; set; } = "Inconnu";
+
+        [JsonIgnore]
         public virtual string NumeroAffichage { get; set; } = "Non défini";
 
         public virtual string Modele { get; set; } = "";

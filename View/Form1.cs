@@ -6,19 +6,24 @@ namespace PhoneManager
     public partial class Form1 : Form
     {
         List<Telephone> lstTelephone = new List<Telephone>();
+        BindingSource bindingSource = new BindingSource();
         public Form1()
         {
             InitializeComponent();
 
             //lstTelephone.Add(new TelephoneMobile(0695595735, "Alizou", "Adam", "MR600", "Sebastien Vingalalon", "14/01/2026", "Neuf"));
             //lstTelephone.Add(new TelephoneFixe(7126, "Sebastien", "Vingalalon"));
+
+            dgv_telephone.AutoGenerateColumns = false;
+            dgv_telephone.DataSource = bindingSource;
+
             chargement();
             updateLb();
         }
 
-       
 
-        private void tb_search_TextChanged (object sender, EventArgs e)
+
+        private void tb_search_TextChanged(object sender, EventArgs e)
         {
             updateLb();
         }
@@ -29,14 +34,13 @@ namespace PhoneManager
             lstTelephone.Add(tel);
         }
 
-
-        public void mi_addFixe_Click(object sender, EventArgs e)
+        private void mi_addFixe_Click(object sender, EventArgs e)
         {
             FormAddFixe formAjout = new FormAddFixe(this);
             formAjout.ShowDialog();
         }
 
-        public void mi_addMobile_Click(object sender, EventArgs e)
+        private void mi_addMobile_Click(object sender, EventArgs e)
         {
             FormAddMobile formAjout = new FormAddMobile(this);
             formAjout.ShowDialog();
@@ -44,12 +48,12 @@ namespace PhoneManager
 
         public void b_delete_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count > 0)
+            if (dgv_telephone.SelectedRows.Count > 0)
             {
-                Telephone tel = (Telephone)dataGridView1.SelectedRows[0].DataBoundItem;
+                Telephone tel = (Telephone)dgv_telephone.SelectedRows[0].DataBoundItem;
 
                 DialogResult result = MessageBox.Show($"Voulez-vous vraiment supprimer le téléphone de {tel.Nom}, {tel.Prenom} ?",
-                    "Confirmation", 
+                    "Confirmation",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning);
 
@@ -70,18 +74,14 @@ namespace PhoneManager
 
         public void updateLb()
         {
-            dataGridView1.DataSource = null;
-            dataGridView1.AutoGenerateColumns = false;
-            dataGridView1.DataSource = lstTelephone;
-
-            // Si la barre de recherche est vide, on affiche tout
             if (string.IsNullOrWhiteSpace(tb_search.Text))
             {
-                dataGridView1.DataSource = lstTelephone;
+                bindingSource.DataSource = null;
+                bindingSource.DataSource = lstTelephone;
             }
             else
             {
-                string recherche = tb_search.Text.ToLower(); 
+                string recherche = tb_search.Text.ToLower();
 
 
                 var listeFiltree = lstTelephone.Where(t =>
@@ -96,12 +96,10 @@ namespace PhoneManager
                 ).ToList();
 
 
-                dataGridView1.DataSource = null;
-                dataGridView1.DataSource = listeFiltree;
+                bindingSource.DataSource = null;
+                bindingSource.DataSource = listeFiltree;
             }
-            //lb_telephone.DataSource = null;
-            //lb_telephone.DataSource = lstTelephone;
-            //lb_telephone.DisplayMember = "ToString";
+            dgv_telephone.Refresh();
         }
 
         public void sauvegarde()

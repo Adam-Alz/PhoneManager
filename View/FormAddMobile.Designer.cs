@@ -77,9 +77,9 @@
             // dtp_dateEmprunt
             // 
             dtp_dateEmprunt.Format = DateTimePickerFormat.Short;
-            dtp_dateEmprunt.Location = new Point(6, 413);
+            dtp_dateEmprunt.Location = new Point(10, 413);
             dtp_dateEmprunt.Name = "dtp_dateEmprunt";
-            dtp_dateEmprunt.Size = new Size(200, 23);
+            dtp_dateEmprunt.Size = new Size(186, 23);
             dtp_dateEmprunt.TabIndex = 17;
             // 
             // label7
@@ -111,7 +111,7 @@
             // 
             tb_respTechnique.Location = new Point(10, 305);
             tb_respTechnique.Name = "tb_respTechnique";
-            tb_respTechnique.Size = new Size(100, 23);
+            tb_respTechnique.Size = new Size(124, 23);
             tb_respTechnique.TabIndex = 13;
             // 
             // a
