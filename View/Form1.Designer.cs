@@ -40,7 +40,7 @@
             DateEmprunt = new DataGridViewTextBoxColumn();
             mail = new DataGridViewTextBoxColumn();
             groupBox2 = new GroupBox();
-            tb_search = new TextBox();
+            tb_rechercheTelephone = new TextBox();
             groupBox3 = new GroupBox();
             b_delete = new Button();
             tabControl1 = new TabControl();
@@ -50,6 +50,8 @@
             mi_addFixe = new ToolStripMenuItem();
             mi_addMobile = new ToolStripMenuItem();
             tabPage2 = new TabPage();
+            groupBox5 = new GroupBox();
+            tb_rechercheLigne = new TextBox();
             groupBox4 = new GroupBox();
             dgv_ligne = new DataGridView();
             Ligne = new DataGridViewTextBoxColumn();
@@ -74,6 +76,7 @@
             tabPage1.SuspendLayout();
             menuStrip1.SuspendLayout();
             tabPage2.SuspendLayout();
+            groupBox5.SuspendLayout();
             groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgv_ligne).BeginInit();
             menuStrip3.SuspendLayout();
@@ -81,10 +84,12 @@
             // 
             // groupBox1
             // 
+            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(dgv_telephone);
             groupBox1.Location = new Point(8, 30);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1035, 244);
+            groupBox1.Padding = new Padding(5, 1, 10, 10);
+            groupBox1.Size = new Size(1044, 247);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Information";
@@ -95,11 +100,13 @@
             dgv_telephone.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgv_telephone.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_telephone.Columns.AddRange(new DataGridViewColumn[] { Type, Nom, Prenom, Numero, Modele, etat, responsableTechnique, DateEmprunt, mail });
-            dgv_telephone.Location = new Point(6, 21);
+            dgv_telephone.Dock = DockStyle.Fill;
+            dgv_telephone.Location = new Point(5, 17);
+            dgv_telephone.MinimumSize = new Size(1029, 222);
             dgv_telephone.Name = "dgv_telephone";
             dgv_telephone.RowHeadersVisible = false;
             dgv_telephone.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv_telephone.Size = new Size(1007, 217);
+            dgv_telephone.Size = new Size(1029, 222);
             dgv_telephone.TabIndex = 4;
             // 
             // Type
@@ -175,26 +182,28 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(tb_search);
-            groupBox2.Location = new Point(8, 280);
+            groupBox2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            groupBox2.Controls.Add(tb_rechercheTelephone);
+            groupBox2.Location = new Point(8, 283);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(184, 58);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Recherche";
             // 
-            // tb_search
+            // tb_rechercheTelephone
             // 
-            tb_search.Location = new Point(23, 22);
-            tb_search.Name = "tb_search";
-            tb_search.Size = new Size(143, 23);
-            tb_search.TabIndex = 2;
-            tb_search.TextChanged += tb_search_TextChanged;
+            tb_rechercheTelephone.Location = new Point(23, 22);
+            tb_rechercheTelephone.Name = "tb_rechercheTelephone";
+            tb_rechercheTelephone.Size = new Size(143, 23);
+            tb_rechercheTelephone.TabIndex = 2;
+            tb_rechercheTelephone.TextChanged += tb_search_TextChanged;
             // 
             // groupBox3
             // 
+            groupBox3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             groupBox3.Controls.Add(b_delete);
-            groupBox3.Location = new Point(226, 280);
+            groupBox3.Location = new Point(226, 283);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(111, 58);
             groupBox3.TabIndex = 2;
@@ -217,9 +226,10 @@
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
+            tabControl1.Margin = new Padding(3, 3, 10, 100);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1043, 376);
+            tabControl1.Size = new Size(1068, 392);
             tabControl1.TabIndex = 4;
             // 
             // tabPage1
@@ -230,8 +240,8 @@
             tabPage1.Controls.Add(groupBox3);
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1035, 348);
+            tabPage1.Padding = new Padding(3, 3, 3, 0);
+            tabPage1.Size = new Size(1060, 364);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Parc téléphonique";
             tabPage1.UseVisualStyleBackColor = true;
@@ -241,7 +251,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
             menuStrip1.Location = new Point(3, 3);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1029, 24);
+            menuStrip1.Size = new Size(1054, 24);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -268,22 +278,45 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(groupBox5);
             tabPage2.Controls.Add(groupBox4);
             tabPage2.Controls.Add(menuStrip3);
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1035, 348);
+            tabPage2.Size = new Size(1060, 364);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Ligne";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // groupBox5
+            // 
+            groupBox5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            groupBox5.Controls.Add(tb_rechercheLigne);
+            groupBox5.Location = new Point(13, 298);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(184, 58);
+            groupBox5.TabIndex = 5;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Recherche";
+            // 
+            // tb_rechercheLigne
+            // 
+            tb_rechercheLigne.Location = new Point(23, 22);
+            tb_rechercheLigne.Name = "tb_rechercheLigne";
+            tb_rechercheLigne.Size = new Size(143, 23);
+            tb_rechercheLigne.TabIndex = 2;
+            tb_rechercheLigne.TextChanged += tb_rechercheLigne_TextChanged;
+            // 
             // groupBox4
             // 
+            groupBox4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            groupBox4.AutoSize = true;
             groupBox4.Controls.Add(dgv_ligne);
             groupBox4.Location = new Point(8, 30);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(1031, 304);
+            groupBox4.Padding = new Padding(5, 1, 10, 10);
+            groupBox4.Size = new Size(1044, 262);
             groupBox4.TabIndex = 2;
             groupBox4.TabStop = false;
             groupBox4.Text = "Affichage";
@@ -294,73 +327,99 @@
             dgv_ligne.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgv_ligne.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_ligne.Columns.AddRange(new DataGridViewColumn[] { Ligne, dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, Appareil, dataGridViewTextBoxColumn3, Statut, IMEI, PIN1, PIN2, PUK1, PUK2 });
-            dgv_ligne.Location = new Point(6, 22);
+            dgv_ligne.Dock = DockStyle.Fill;
+            dgv_ligne.Location = new Point(5, 17);
+            dgv_ligne.MinimumSize = new Size(1025, 222);
             dgv_ligne.Name = "dgv_ligne";
             dgv_ligne.RowHeadersVisible = false;
-            dgv_ligne.Size = new Size(1009, 276);
+            dgv_ligne.Size = new Size(1029, 235);
             dgv_ligne.TabIndex = 0;
             // 
             // Ligne
             // 
+            Ligne.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Ligne.DataPropertyName = "Ligne";
             Ligne.HeaderText = "Ligne";
             Ligne.Name = "Ligne";
+            Ligne.Width = 61;
             // 
             // dataGridViewTextBoxColumn1
             // 
+            dataGridViewTextBoxColumn1.DataPropertyName = "Nom";
             dataGridViewTextBoxColumn1.HeaderText = "Nom";
             dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             // 
             // dataGridViewTextBoxColumn2
             // 
+            dataGridViewTextBoxColumn2.DataPropertyName = "Prenom";
             dataGridViewTextBoxColumn2.HeaderText = "Prénom";
             dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             // 
             // Appareil
             // 
+            Appareil.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Appareil.DataPropertyName = "Appareil";
             Appareil.HeaderText = "Appareils";
             Appareil.Name = "Appareil";
             // 
             // dataGridViewTextBoxColumn3
             // 
+            dataGridViewTextBoxColumn3.DataPropertyName = "Mail";
             dataGridViewTextBoxColumn3.HeaderText = "Mail";
             dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
             // 
             // Statut
             // 
+            Statut.DataPropertyName = "Statut";
             Statut.HeaderText = "Statut";
             Statut.Name = "Statut";
             // 
             // IMEI
             // 
+            IMEI.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            IMEI.DataPropertyName = "Imei";
             IMEI.HeaderText = "IMEI";
             IMEI.Name = "IMEI";
+            IMEI.Width = 55;
             // 
             // PIN1
             // 
+            PIN1.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            PIN1.DataPropertyName = "Pin1";
             PIN1.HeaderText = "PIN1";
             PIN1.Name = "PIN1";
+            PIN1.Width = 57;
             // 
             // PIN2
             // 
+            PIN2.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            PIN2.DataPropertyName = "Pin2";
             PIN2.HeaderText = "PIN2";
             PIN2.Name = "PIN2";
+            PIN2.Width = 57;
             // 
             // PUK1
             // 
+            PUK1.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            PUK1.DataPropertyName = "Puk1";
             PUK1.HeaderText = "PUK 1";
             PUK1.Name = "PUK1";
+            PUK1.Width = 63;
             // 
             // PUK2
             // 
+            PUK2.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            PUK2.DataPropertyName = "Puk2";
             PUK2.HeaderText = "PUK 2";
             PUK2.Name = "PUK2";
+            PUK2.Width = 63;
             // 
             // menuStrip3
             // 
             menuStrip3.Items.AddRange(new ToolStripItem[] { mi_importer, mi_exporter });
             menuStrip3.Location = new Point(3, 3);
             menuStrip3.Name = "menuStrip3";
-            menuStrip3.Size = new Size(1029, 24);
+            menuStrip3.Size = new Size(1054, 24);
             menuStrip3.TabIndex = 4;
             menuStrip3.Text = "menuStrip3";
             // 
@@ -369,20 +428,23 @@
             mi_importer.Name = "mi_importer";
             mi_importer.Size = new Size(65, 20);
             mi_importer.Text = "Importer";
+            mi_importer.Click += mi_importer_Click;
             // 
             // mi_exporter
             // 
             mi_exporter.Name = "mi_exporter";
             mi_exporter.Size = new Size(62, 20);
             mi_exporter.Text = "Exporter";
+            mi_exporter.Click += mi_exporter_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = b_delete;
-            ClientSize = new Size(1043, 376);
+            ClientSize = new Size(1068, 392);
             Controls.Add(tabControl1);
+            MinimumSize = new Size(1084, 431);
             Name = "Form1";
             Text = "Gestionnaire de Parc Téléphonique v1.0";
             FormClosing += Form1_FormClosing;
@@ -398,6 +460,8 @@
             menuStrip1.PerformLayout();
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
+            groupBox5.ResumeLayout(false);
+            groupBox5.PerformLayout();
             groupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgv_ligne).EndInit();
             menuStrip3.ResumeLayout(false);
@@ -409,7 +473,7 @@
 
         private GroupBox groupBox1;
         private GroupBox groupBox2;
-        private TextBox tb_search;
+        private TextBox tb_rechercheTelephone;
         private GroupBox groupBox3;
         private Button b_delete;
         private DataGridView dgv_telephone;
@@ -431,6 +495,11 @@
         private ToolStripMenuItem mi_addMobile;
         private GroupBox groupBox4;
         private DataGridView dgv_ligne;
+        private MenuStrip menuStrip3;
+        private ToolStripMenuItem mi_importer;
+        private ToolStripMenuItem mi_exporter;
+        private GroupBox groupBox5;
+        private TextBox tb_rechercheLigne;
         private DataGridViewTextBoxColumn Ligne;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
@@ -442,8 +511,5 @@
         private DataGridViewTextBoxColumn PIN2;
         private DataGridViewTextBoxColumn PUK1;
         private DataGridViewTextBoxColumn PUK2;
-        private MenuStrip menuStrip3;
-        private ToolStripMenuItem mi_importer;
-        private ToolStripMenuItem mi_exporter;
     }
 }
