@@ -1,0 +1,779 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager.Models.Telephone
+  commentId: T:PhoneManager.Models.Telephone
+  id: Telephone
+  parent: PhoneManager.Models
+  children:
+  - PhoneManager.Models.Telephone.#ctor
+  - PhoneManager.Models.Telephone.#ctor(System.String,System.String)
+  - PhoneManager.Models.Telephone.DateEmprunt
+  - PhoneManager.Models.Telephone.Etat
+  - PhoneManager.Models.Telephone.Mail
+  - PhoneManager.Models.Telephone.Modele
+  - PhoneManager.Models.Telephone.Nom
+  - PhoneManager.Models.Telephone.NumeroAffichage
+  - PhoneManager.Models.Telephone.Prenom
+  - PhoneManager.Models.Telephone.Responsable
+  - PhoneManager.Models.Telephone.TypeAffichage
+  langs:
+  - csharp
+  - vb
+  name: Telephone
+  nameWithType: Telephone
+  fullName: PhoneManager.Models.Telephone
+  type: Class
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Telephone
+    path: Models/Telephone.cs
+    startLine: 8
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: >-
+    Classe de base abstraite représentant un équipement téléphonique générique.
+
+    Sert de parent pour les types spécifiques (Mobile, Fixe).
+  example: []
+  syntax:
+    content: >-
+      [JsonDerivedType(typeof(TelephoneMobile), "mobile")]
+
+      [JsonDerivedType(typeof(TelephoneFixe), "fixe")]
+
+      public class Telephone
+    content.vb: >-
+      <JsonDerivedType(GetType(TelephoneMobile), "mobile")>
+
+      <JsonDerivedType(GetType(TelephoneFixe), "fixe")>
+
+      Public Class Telephone
+  inheritance:
+  - System.Object
+  derivedClasses:
+  - PhoneManager.Models.TelephoneFixe
+  - PhoneManager.Models.TelephoneMobile
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: System.Text.Json.Serialization.JsonDerivedTypeAttribute
+    ctor: System.Text.Json.Serialization.JsonDerivedTypeAttribute.#ctor(System.Type,System.String)
+    arguments:
+    - type: System.Type
+      value: PhoneManager.Models.TelephoneMobile
+    - type: System.String
+      value: mobile
+  - type: System.Text.Json.Serialization.JsonDerivedTypeAttribute
+    ctor: System.Text.Json.Serialization.JsonDerivedTypeAttribute.#ctor(System.Type,System.String)
+    arguments:
+    - type: System.Type
+      value: PhoneManager.Models.TelephoneFixe
+    - type: System.String
+      value: fixe
+- uid: PhoneManager.Models.Telephone.Nom
+  commentId: P:PhoneManager.Models.Telephone.Nom
+  id: Nom
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Nom
+  nameWithType: Telephone.Nom
+  fullName: PhoneManager.Models.Telephone.Nom
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Nom
+    path: Models/Telephone.cs
+    startLine: 15
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Nom du collaborateur à qui le téléphone est affecté.
+  example: []
+  syntax:
+    content: public string Nom { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Nom As String
+  overload: PhoneManager.Models.Telephone.Nom*
+- uid: PhoneManager.Models.Telephone.Prenom
+  commentId: P:PhoneManager.Models.Telephone.Prenom
+  id: Prenom
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Prenom
+  nameWithType: Telephone.Prenom
+  fullName: PhoneManager.Models.Telephone.Prenom
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Prenom
+    path: Models/Telephone.cs
+    startLine: 20
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Prénom du collaborateur.
+  example: []
+  syntax:
+    content: public string Prenom { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Prenom As String
+  overload: PhoneManager.Models.Telephone.Prenom*
+- uid: PhoneManager.Models.Telephone.Mail
+  commentId: P:PhoneManager.Models.Telephone.Mail
+  id: Mail
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Mail
+  nameWithType: Telephone.Mail
+  fullName: PhoneManager.Models.Telephone.Mail
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Mail
+    path: Models/Telephone.cs
+    startLine: 25
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Adresse email professionnelle du collaborateur.
+  example: []
+  syntax:
+    content: public string Mail { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Mail As String
+  overload: PhoneManager.Models.Telephone.Mail*
+- uid: PhoneManager.Models.Telephone.TypeAffichage
+  commentId: P:PhoneManager.Models.Telephone.TypeAffichage
+  id: TypeAffichage
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: TypeAffichage
+  nameWithType: Telephone.TypeAffichage
+  fullName: PhoneManager.Models.Telephone.TypeAffichage
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: TypeAffichage
+    path: Models/Telephone.cs
+    startLine: 31
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: >-
+    Propriété virtuelle indiquant le type d'appareil (ex: "Mobile" ou "Fixe").
+
+    Utilisée pour l'affichage dans le DataGridView.
+  example: []
+  syntax:
+    content: >-
+      [JsonIgnore]
+
+      public virtual string TypeAffichage { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonIgnore>
+
+      Public Overridable Property TypeAffichage As String
+  overload: PhoneManager.Models.Telephone.TypeAffichage*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonIgnoreAttribute
+    ctor: System.Text.Json.Serialization.JsonIgnoreAttribute.#ctor
+    arguments: []
+- uid: PhoneManager.Models.Telephone.NumeroAffichage
+  commentId: P:PhoneManager.Models.Telephone.NumeroAffichage
+  id: NumeroAffichage
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: NumeroAffichage
+  nameWithType: Telephone.NumeroAffichage
+  fullName: PhoneManager.Models.Telephone.NumeroAffichage
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: NumeroAffichage
+    path: Models/Telephone.cs
+    startLine: 37
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Numéro de téléphone formaté pour l'affichage.
+  example: []
+  syntax:
+    content: >-
+      [JsonIgnore]
+
+      public virtual string NumeroAffichage { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonIgnore>
+
+      Public Overridable Property NumeroAffichage As String
+  overload: PhoneManager.Models.Telephone.NumeroAffichage*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonIgnoreAttribute
+    ctor: System.Text.Json.Serialization.JsonIgnoreAttribute.#ctor
+    arguments: []
+- uid: PhoneManager.Models.Telephone.Modele
+  commentId: P:PhoneManager.Models.Telephone.Modele
+  id: Modele
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Modele
+  nameWithType: Telephone.Modele
+  fullName: PhoneManager.Models.Telephone.Modele
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Modele
+    path: Models/Telephone.cs
+    startLine: 40
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  syntax:
+    content: public virtual string Modele { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overridable Property Modele As String
+  overload: PhoneManager.Models.Telephone.Modele*
+- uid: PhoneManager.Models.Telephone.Etat
+  commentId: P:PhoneManager.Models.Telephone.Etat
+  id: Etat
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Etat
+  nameWithType: Telephone.Etat
+  fullName: PhoneManager.Models.Telephone.Etat
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Etat
+    path: Models/Telephone.cs
+    startLine: 41
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  syntax:
+    content: public virtual string Etat { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overridable Property Etat As String
+  overload: PhoneManager.Models.Telephone.Etat*
+- uid: PhoneManager.Models.Telephone.Responsable
+  commentId: P:PhoneManager.Models.Telephone.Responsable
+  id: Responsable
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Responsable
+  nameWithType: Telephone.Responsable
+  fullName: PhoneManager.Models.Telephone.Responsable
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Responsable
+    path: Models/Telephone.cs
+    startLine: 42
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  syntax:
+    content: public virtual string Responsable { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overridable Property Responsable As String
+  overload: PhoneManager.Models.Telephone.Responsable*
+- uid: PhoneManager.Models.Telephone.DateEmprunt
+  commentId: P:PhoneManager.Models.Telephone.DateEmprunt
+  id: DateEmprunt
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: DateEmprunt
+  nameWithType: Telephone.DateEmprunt
+  fullName: PhoneManager.Models.Telephone.DateEmprunt
+  type: Property
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: DateEmprunt
+    path: Models/Telephone.cs
+    startLine: 43
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  syntax:
+    content: public virtual string DateEmprunt { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overridable Property DateEmprunt As String
+  overload: PhoneManager.Models.Telephone.DateEmprunt*
+- uid: PhoneManager.Models.Telephone.#ctor
+  commentId: M:PhoneManager.Models.Telephone.#ctor
+  id: '#ctor'
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Telephone()
+  nameWithType: Telephone.Telephone()
+  fullName: PhoneManager.Models.Telephone.Telephone()
+  type: Constructor
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: .ctor
+    path: Models/Telephone.cs
+    startLine: 48
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Constructeur par défaut requis pour la désérialisation JSON.
+  example: []
+  syntax:
+    content: public Telephone()
+    content.vb: Public Sub New()
+  overload: PhoneManager.Models.Telephone.#ctor*
+  nameWithType.vb: Telephone.New()
+  fullName.vb: PhoneManager.Models.Telephone.New()
+  name.vb: New()
+- uid: PhoneManager.Models.Telephone.#ctor(System.String,System.String)
+  commentId: M:PhoneManager.Models.Telephone.#ctor(System.String,System.String)
+  id: '#ctor(System.String,System.String)'
+  parent: PhoneManager.Models.Telephone
+  langs:
+  - csharp
+  - vb
+  name: Telephone(string, string)
+  nameWithType: Telephone.Telephone(string, string)
+  fullName: PhoneManager.Models.Telephone.Telephone(string, string)
+  type: Constructor
+  source:
+    remote:
+      path: Models/Telephone.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: .ctor
+    path: Models/Telephone.cs
+    startLine: 55
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Initialise un nouveau téléphone avec les informations du propriétaire.
+  example: []
+  syntax:
+    content: public Telephone(string nom, string prenom)
+    parameters:
+    - id: nom
+      type: System.String
+      description: Nom du collaborateur
+    - id: prenom
+      type: System.String
+      description: Prénom du collaborateur
+    content.vb: Public Sub New(nom As String, prenom As String)
+  overload: PhoneManager.Models.Telephone.#ctor*
+  nameWithType.vb: Telephone.New(String, String)
+  fullName.vb: PhoneManager.Models.Telephone.New(String, String)
+  name.vb: New(String, String)
+references:
+- uid: PhoneManager.Models
+  commentId: N:PhoneManager.Models
+  href: PhoneManager.html
+  name: PhoneManager.Models
+  nameWithType: PhoneManager.Models
+  fullName: PhoneManager.Models
+  spec.csharp:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+  spec.vb:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: PhoneManager.Models.Telephone.Nom*
+  commentId: Overload:PhoneManager.Models.Telephone.Nom
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_Nom
+  name: Nom
+  nameWithType: Telephone.Nom
+  fullName: PhoneManager.Models.Telephone.Nom
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: PhoneManager.Models.Telephone.Prenom*
+  commentId: Overload:PhoneManager.Models.Telephone.Prenom
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_Prenom
+  name: Prenom
+  nameWithType: Telephone.Prenom
+  fullName: PhoneManager.Models.Telephone.Prenom
+- uid: PhoneManager.Models.Telephone.Mail*
+  commentId: Overload:PhoneManager.Models.Telephone.Mail
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_Mail
+  name: Mail
+  nameWithType: Telephone.Mail
+  fullName: PhoneManager.Models.Telephone.Mail
+- uid: PhoneManager.Models.Telephone.TypeAffichage*
+  commentId: Overload:PhoneManager.Models.Telephone.TypeAffichage
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_TypeAffichage
+  name: TypeAffichage
+  nameWithType: Telephone.TypeAffichage
+  fullName: PhoneManager.Models.Telephone.TypeAffichage
+- uid: PhoneManager.Models.Telephone.NumeroAffichage*
+  commentId: Overload:PhoneManager.Models.Telephone.NumeroAffichage
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_NumeroAffichage
+  name: NumeroAffichage
+  nameWithType: Telephone.NumeroAffichage
+  fullName: PhoneManager.Models.Telephone.NumeroAffichage
+- uid: PhoneManager.Models.Telephone.Modele*
+  commentId: Overload:PhoneManager.Models.Telephone.Modele
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_Modele
+  name: Modele
+  nameWithType: Telephone.Modele
+  fullName: PhoneManager.Models.Telephone.Modele
+- uid: PhoneManager.Models.Telephone.Etat*
+  commentId: Overload:PhoneManager.Models.Telephone.Etat
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_Etat
+  name: Etat
+  nameWithType: Telephone.Etat
+  fullName: PhoneManager.Models.Telephone.Etat
+- uid: PhoneManager.Models.Telephone.Responsable*
+  commentId: Overload:PhoneManager.Models.Telephone.Responsable
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_Responsable
+  name: Responsable
+  nameWithType: Telephone.Responsable
+  fullName: PhoneManager.Models.Telephone.Responsable
+- uid: PhoneManager.Models.Telephone.DateEmprunt*
+  commentId: Overload:PhoneManager.Models.Telephone.DateEmprunt
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone_DateEmprunt
+  name: DateEmprunt
+  nameWithType: Telephone.DateEmprunt
+  fullName: PhoneManager.Models.Telephone.DateEmprunt
+- uid: PhoneManager.Models.Telephone.#ctor*
+  commentId: Overload:PhoneManager.Models.Telephone.#ctor
+  href: PhoneManager.Models.Telephone.html#PhoneManager_Models_Telephone__ctor
+  name: Telephone
+  nameWithType: Telephone.Telephone
+  fullName: PhoneManager.Models.Telephone.Telephone
+  nameWithType.vb: Telephone.New
+  fullName.vb: PhoneManager.Models.Telephone.New
+  name.vb: New

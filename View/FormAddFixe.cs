@@ -33,10 +33,10 @@ namespace PhoneManager.View
             
             TelephoneFixe nouveauTel = new TelephoneFixe(nbPoste, nom, prenom, mail);
 
-            
-            parentForm.addlstTelephone(nouveauTel);
-            parentForm.sauvegarde();
-            parentForm.updateLb();
+
+            parentForm.AjouterTelephone(nouveauTel);
+            parentForm.Sauvegarder();
+            parentForm.RafraichirGrilleTelephone();
             this.Close();
         }
     }

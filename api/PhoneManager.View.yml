@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager.View
+  commentId: N:PhoneManager.View
+  id: PhoneManager.View
+  children:
+  - PhoneManager.View.FormAddFixe
+  - PhoneManager.View.FormAddMobile
+  langs:
+  - csharp
+  - vb
+  name: PhoneManager.View
+  nameWithType: PhoneManager.View
+  fullName: PhoneManager.View
+  type: Namespace
+  assemblies:
+  - PhoneManager
+references:
+- uid: PhoneManager.View.FormAddFixe
+  commentId: T:PhoneManager.View.FormAddFixe
+  href: PhoneManager.View.FormAddFixe.html
+  name: FormAddFixe
+  nameWithType: FormAddFixe
+  fullName: PhoneManager.View.FormAddFixe
+- uid: PhoneManager.View.FormAddMobile
+  commentId: T:PhoneManager.View.FormAddMobile
+  href: PhoneManager.View.FormAddMobile.html
+  name: FormAddMobile
+  nameWithType: FormAddMobile
+  fullName: PhoneManager.View.FormAddMobile

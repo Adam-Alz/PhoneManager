@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager
+  commentId: N:PhoneManager
+  id: PhoneManager
+  children:
+  - PhoneManager.Form1
+  langs:
+  - csharp
+  - vb
+  name: PhoneManager
+  nameWithType: PhoneManager
+  fullName: PhoneManager
+  type: Namespace
+  assemblies:
+  - PhoneManager
+references:
+- uid: PhoneManager.Form1
+  commentId: T:PhoneManager.Form1
+  parent: PhoneManager
+  href: PhoneManager.Form1.html
+  name: Form1
+  nameWithType: Form1
+  fullName: PhoneManager.Form1
+- uid: PhoneManager
+  commentId: N:PhoneManager
+  href: PhoneManager.html
+  name: PhoneManager
+  nameWithType: PhoneManager
+  fullName: PhoneManager

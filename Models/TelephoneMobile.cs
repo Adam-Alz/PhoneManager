@@ -1,14 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+﻿using System.Text.Json.Serialization;
 
 namespace PhoneManager.Models
 {
+    /// <summary>
+    /// Représente un téléphone mobile avec une carte SIM associée.
+    /// Hérite de la classe <see cref="Telephone"/>.
+    /// </summary>
     public class TelephoneMobile : Telephone
     {
+        /// <summary>
+        /// Numéro de la ligne mobile (ex: 0612345678).
+        /// Stocké en entier, mais affiché avec formatage via NumeroAffichage.
+        /// </summary>
         public int Ligne { get; set; }
 
         [JsonIgnore]
@@ -19,6 +22,17 @@ namespace PhoneManager.Models
 
         public TelephoneMobile() { }
 
+        /// <summary>
+        /// Constructeur complet pour un téléphone mobile.
+        /// </summary>
+        /// <param name="ligne">Numéro de la ligne (sans le 0 initial si int)</param>
+        /// <param name="nom">Nom du propriétaire</param>
+        /// <param name="prenom">Prénom du propriétaire</param>
+        /// <param name="modele">Modèle du smartphone</param>
+        /// <param name="responsable">Responsable technique ayant validé le prêt</param>
+        /// <param name="dateEmprunt">Date de début du prêt</param>
+        /// <param name="etat">État physique de l'appareil</param>
+        /// <param name="mail">Email du propriétaire</param>
         public TelephoneMobile(int ligne, string nom, string prenom, string modele, string responsable, string dateEmprunt, string etat, string mail)
             : base(nom, prenom)
         {
@@ -29,10 +43,5 @@ namespace PhoneManager.Models
             Etat = etat;
             Mail = mail;
         }
-
-        //public override string ToString()
-        //{
-        //    return $"Mobile - {Nom} {Prenom} ({Generation}), ({Modele}), (Date d'emprunt: {DateEmprunt}), ({Etat}), (Responsable Technique: {Responsable})";
-        //}
     }
 }

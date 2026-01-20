@@ -1,0 +1,69 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager.Models
+  commentId: N:PhoneManager.Models
+  id: PhoneManager.Models
+  children:
+  - PhoneManager.Models.LigneSFR
+  - PhoneManager.Models.Telephone
+  - PhoneManager.Models.TelephoneFixe
+  - PhoneManager.Models.TelephoneMobile
+  langs:
+  - csharp
+  - vb
+  name: PhoneManager.Models
+  nameWithType: PhoneManager.Models
+  fullName: PhoneManager.Models
+  type: Namespace
+  assemblies:
+  - PhoneManager
+references:
+- uid: PhoneManager.Models.LigneSFR
+  commentId: T:PhoneManager.Models.LigneSFR
+  href: PhoneManager.Models.LigneSFR.html
+  name: LigneSFR
+  nameWithType: LigneSFR
+  fullName: PhoneManager.Models.LigneSFR
+- uid: PhoneManager.Models.Telephone
+  commentId: T:PhoneManager.Models.Telephone
+  parent: PhoneManager.Models
+  href: PhoneManager.Models.Telephone.html
+  name: Telephone
+  nameWithType: Telephone
+  fullName: PhoneManager.Models.Telephone
+- uid: PhoneManager.Models.TelephoneFixe
+  commentId: T:PhoneManager.Models.TelephoneFixe
+  parent: PhoneManager.Models
+  href: PhoneManager.Models.TelephoneFixe.html
+  name: TelephoneFixe
+  nameWithType: TelephoneFixe
+  fullName: PhoneManager.Models.TelephoneFixe
+- uid: PhoneManager.Models.TelephoneMobile
+  commentId: T:PhoneManager.Models.TelephoneMobile
+  parent: PhoneManager.Models
+  href: PhoneManager.Models.TelephoneMobile.html
+  name: TelephoneMobile
+  nameWithType: TelephoneMobile
+  fullName: PhoneManager.Models.TelephoneMobile
+- uid: PhoneManager.Models
+  commentId: N:PhoneManager.Models
+  href: PhoneManager.html
+  name: PhoneManager.Models
+  nameWithType: PhoneManager.Models
+  fullName: PhoneManager.Models
+  spec.csharp:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+  spec.vb:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html

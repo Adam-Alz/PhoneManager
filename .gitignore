@@ -364,4 +364,5 @@ FodyWeavers.xsd
 
 # Personal file
 *.xlsx
+_site/
 

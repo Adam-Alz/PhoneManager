@@ -37,9 +37,9 @@ namespace PhoneManager.View
             TelephoneMobile nouveauTel = new TelephoneMobile(numero, nom, prenom, modele, responsable, dateEmprunt, etat, mail);
 
 
-            parentForm.addlstTelephone(nouveauTel);
-            parentForm.sauvegarde();
-            parentForm.updateLb();
+            parentForm.AjouterTelephone(nouveauTel);
+            parentForm.Sauvegarder();
+            parentForm.RafraichirGrilleTelephone();
             this.Close();
         }
     }

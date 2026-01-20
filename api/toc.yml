@@ -1,0 +1,36 @@
+### YamlMime:TableOfContent
+items:
+- uid: PhoneManager
+  name: PhoneManager
+  type: Namespace
+  items:
+  - uid: PhoneManager.Form1
+    name: Form1
+    type: Class
+- uid: PhoneManager.Models
+  name: PhoneManager.Models
+  type: Namespace
+  items:
+  - uid: PhoneManager.Models.LigneSFR
+    name: LigneSFR
+    type: Class
+  - uid: PhoneManager.Models.Telephone
+    name: Telephone
+    type: Class
+  - uid: PhoneManager.Models.TelephoneFixe
+    name: TelephoneFixe
+    type: Class
+  - uid: PhoneManager.Models.TelephoneMobile
+    name: TelephoneMobile
+    type: Class
+- uid: PhoneManager.View
+  name: PhoneManager.View
+  type: Namespace
+  items:
+  - uid: PhoneManager.View.FormAddFixe
+    name: FormAddFixe
+    type: Class
+  - uid: PhoneManager.View.FormAddMobile
+    name: FormAddMobile
+    type: Class
+memberLayout: SamePage
