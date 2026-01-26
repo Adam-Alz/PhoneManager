@@ -1,0 +1,400 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager.Models.CryptoHelper
+  commentId: T:PhoneManager.Models.CryptoHelper
+  id: CryptoHelper
+  parent: PhoneManager.Models
+  children:
+  - PhoneManager.Models.CryptoHelper.Decoder(System.String)
+  - PhoneManager.Models.CryptoHelper.Encoder(System.String)
+  langs:
+  - csharp
+  - vb
+  name: CryptoHelper
+  nameWithType: CryptoHelper
+  fullName: PhoneManager.Models.CryptoHelper
+  type: Class
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: CryptoHelper
+    path: Models/CryptoHelper.cs
+    startLine: 12
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: >-
+    Classe utilitaire statique pour gérer l'encodage et le décodage des données.
+
+    Permet d'obfusquer les fichiers JSON pour qu'ils ne soient pas lisibles directement.
+  example: []
+  syntax:
+    content: public class CryptoHelper
+    content.vb: Public Class CryptoHelper
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: PhoneManager.Models.CryptoHelper.Encoder(System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Encoder(System.String)
+  id: Encoder(System.String)
+  parent: PhoneManager.Models.CryptoHelper
+  langs:
+  - csharp
+  - vb
+  name: Encoder(string)
+  nameWithType: CryptoHelper.Encoder(string)
+  fullName: PhoneManager.Models.CryptoHelper.Encoder(string)
+  type: Method
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Encoder
+    path: Models/CryptoHelper.cs
+    startLine: 17
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Transforme un texte clair en chaîne Base64 illisible.
+  example: []
+  syntax:
+    content: public static string Encoder(string texte)
+    parameters:
+    - id: texte
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Shared Function Encoder(texte As String) As String
+  overload: PhoneManager.Models.CryptoHelper.Encoder*
+  nameWithType.vb: CryptoHelper.Encoder(String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Encoder(String)
+  name.vb: Encoder(String)
+- uid: PhoneManager.Models.CryptoHelper.Decoder(System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Decoder(System.String)
+  id: Decoder(System.String)
+  parent: PhoneManager.Models.CryptoHelper
+  langs:
+  - csharp
+  - vb
+  name: Decoder(string)
+  nameWithType: CryptoHelper.Decoder(string)
+  fullName: PhoneManager.Models.CryptoHelper.Decoder(string)
+  type: Method
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Decoder
+    path: Models/CryptoHelper.cs
+    startLine: 28
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Retransforme une chaîne Base64 en texte clair original.
+  example: []
+  syntax:
+    content: public static string Decoder(string texte)
+    parameters:
+    - id: texte
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Shared Function Decoder(texte As String) As String
+  overload: PhoneManager.Models.CryptoHelper.Decoder*
+  nameWithType.vb: CryptoHelper.Decoder(String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Decoder(String)
+  name.vb: Decoder(String)
+references:
+- uid: PhoneManager.Models
+  commentId: N:PhoneManager.Models
+  href: PhoneManager.html
+  name: PhoneManager.Models
+  nameWithType: PhoneManager.Models
+  fullName: PhoneManager.Models
+  spec.csharp:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+  spec.vb:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: PhoneManager.Models.CryptoHelper.Encoder*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.Encoder
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encoder_System_String_
+  name: Encoder
+  nameWithType: CryptoHelper.Encoder
+  fullName: PhoneManager.Models.CryptoHelper.Encoder
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: PhoneManager.Models.CryptoHelper.Decoder*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.Decoder
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decoder_System_String_
+  name: Decoder
+  nameWithType: CryptoHelper.Decoder
+  fullName: PhoneManager.Models.CryptoHelper.Decoder

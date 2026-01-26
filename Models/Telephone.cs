@@ -8,7 +8,7 @@ namespace PhoneManager.Models
     /// </summary>
     [JsonDerivedType(typeof(TelephoneMobile), typeDiscriminator: "mobile")]
     [JsonDerivedType(typeof(TelephoneFixe), typeDiscriminator: "fixe")]
-    public class Telephone
+    public abstract class Telephone
     {
         /// <summary>
         /// Nom du collaborateur à qui le téléphone est affecté.

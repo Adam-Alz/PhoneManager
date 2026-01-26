@@ -35,8 +35,6 @@ namespace PhoneManager.View
 
 
             parentForm.AjouterTelephone(nouveauTel);
-            parentForm.Sauvegarder();
-            parentForm.RafraichirGrilleTelephone();
             this.Close();
         }
     }

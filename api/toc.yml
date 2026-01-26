@@ -11,6 +11,9 @@ items:
   name: PhoneManager.Models
   type: Namespace
   items:
+  - uid: PhoneManager.Models.CryptoHelper
+    name: CryptoHelper
+    type: Class
   - uid: PhoneManager.Models.LigneSFR
     name: LigneSFR
     type: Class

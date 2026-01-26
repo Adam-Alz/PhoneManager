@@ -10,6 +10,7 @@ items:
   - PhoneManager.Form1.Dispose(System.Boolean)
   - PhoneManager.Form1.RafraichirGrilleTelephone
   - PhoneManager.Form1.Sauvegarder
+  - PhoneManager.Form1.SauvegarderLignesSFR
   langs:
   - csharp
   - vb
@@ -617,7 +618,7 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: AjouterTelephone
     path: View/Form1.cs
-    startLine: 77
+    startLine: 78
   assemblies:
   - PhoneManager
   namespace: PhoneManager
@@ -649,7 +650,7 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Sauvegarder
     path: View/Form1.cs
-    startLine: 86
+    startLine: 87
   assemblies:
   - PhoneManager
   namespace: PhoneManager
@@ -662,6 +663,37 @@ items:
     content: public void Sauvegarder()
     content.vb: Public Sub Sauvegarder()
   overload: PhoneManager.Form1.Sauvegarder*
+- uid: PhoneManager.Form1.SauvegarderLignesSFR
+  commentId: M:PhoneManager.Form1.SauvegarderLignesSFR
+  id: SauvegarderLignesSFR
+  parent: PhoneManager.Form1
+  langs:
+  - csharp
+  - vb
+  name: SauvegarderLignesSFR()
+  nameWithType: Form1.SauvegarderLignesSFR()
+  fullName: PhoneManager.Form1.SauvegarderLignesSFR()
+  type: Method
+  source:
+    remote:
+      path: View/Form1.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: SauvegarderLignesSFR
+    path: View/Form1.cs
+    startLine: 100
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager
+  summary: >-
+    Sérialise la liste des lignes au format JSON et l'écrit dans le fichier "sfr.json".
+
+    Cette méthode est appelée après chaque import et a la fermeture de l'application.
+  example: []
+  syntax:
+    content: public void SauvegarderLignesSFR()
+    content.vb: Public Sub SauvegarderLignesSFR()
+  overload: PhoneManager.Form1.SauvegarderLignesSFR*
 - uid: PhoneManager.Form1.RafraichirGrilleTelephone
   commentId: M:PhoneManager.Form1.RafraichirGrilleTelephone
   id: RafraichirGrilleTelephone
@@ -680,7 +712,7 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: RafraichirGrilleTelephone
     path: View/Form1.cs
-    startLine: 241
+    startLine: 291
   assemblies:
   - PhoneManager
   namespace: PhoneManager
@@ -11612,6 +11644,12 @@ references:
   name: Sauvegarder
   nameWithType: Form1.Sauvegarder
   fullName: PhoneManager.Form1.Sauvegarder
+- uid: PhoneManager.Form1.SauvegarderLignesSFR*
+  commentId: Overload:PhoneManager.Form1.SauvegarderLignesSFR
+  href: PhoneManager.Form1.html#PhoneManager_Form1_SauvegarderLignesSFR
+  name: SauvegarderLignesSFR
+  nameWithType: Form1.SauvegarderLignesSFR
+  fullName: PhoneManager.Form1.SauvegarderLignesSFR
 - uid: PhoneManager.Form1.RafraichirGrilleTelephone*
   commentId: Overload:PhoneManager.Form1.RafraichirGrilleTelephone
   href: PhoneManager.Form1.html#PhoneManager_Form1_RafraichirGrilleTelephone

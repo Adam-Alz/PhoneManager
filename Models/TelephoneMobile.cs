@@ -1,5 +1,5 @@
 ﻿using System.Text.Json.Serialization;
-
+using PhoneManager.Exceptions;
 namespace PhoneManager.Models
 {
     /// <summary>
@@ -12,7 +12,7 @@ namespace PhoneManager.Models
         /// Numéro de la ligne mobile (ex: 0612345678).
         /// Stocké en entier, mais affiché avec formatage via NumeroAffichage.
         /// </summary>
-        public int Ligne { get; set; }
+        public long Ligne { get; set; }
 
         [JsonIgnore]
         public override string TypeAffichage => "Mobile";
@@ -33,9 +33,12 @@ namespace PhoneManager.Models
         /// <param name="dateEmprunt">Date de début du prêt</param>
         /// <param name="etat">État physique de l'appareil</param>
         /// <param name="mail">Email du propriétaire</param>
-        public TelephoneMobile(int ligne, string nom, string prenom, string modele, string responsable, string dateEmprunt, string etat, string mail)
+        public TelephoneMobile(long ligne, string nom, string prenom, string modele, string responsable, string dateEmprunt, string etat, string mail)
             : base(nom, prenom)
         {
+            if (ligne < 0) { throw new ArgumentOutOfRangeException(null, "Un numéro de ligne ne peut pas être négatif"); }
+            if (!ligne.ToString().StartsWith("6") && !ligne.ToString().StartsWith("7")) { throw new InvalidMobileFormatException("Un numéro de mobile doit commencer par 06 ou 07."); }
+            if (ligne.ToString().Length != 9) { throw new InvalidMobileFormatException("Un numéro de mobile doit comporter exactement 10 chiffres."); }
             Ligne = ligne;
             Modele = modele;
             Responsable = responsable;
@@ -43,5 +46,7 @@ namespace PhoneManager.Models
             Etat = etat;
             Mail = mail;
         }
+
+        
     }
 }

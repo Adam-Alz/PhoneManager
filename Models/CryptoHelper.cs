@@ -10,7 +10,7 @@ namespace PhoneManager.Models
     /// Classe utilitaire statique pour gérer l'encodage et le décodage des données.
     /// Permet d'obfusquer les fichiers JSON pour qu'ils ne soient pas lisibles directement.
     /// </summary>
-    public class CryptoHelper
+    public static class CryptoHelper
     {
         /// <summary>
         /// Transforme un texte clair en chaîne Base64 illisible.
@@ -28,7 +28,7 @@ namespace PhoneManager.Models
         /// </summary>
         public static string Decoder(string texte)
         {
-            if (string.IsNullOrEmpty(texte)) { return ""; }
+            if (string.IsNullOrEmpty(texte)) return ""; 
             try
             {
                 byte[] t = Convert.FromBase64String(texte);

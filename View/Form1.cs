@@ -14,6 +14,16 @@ namespace PhoneManager
         #region Champs & Propriétés
 
         /// <summary>
+        /// Variable de chemin vers le fichier de sauvegarde des données pour les téléphones
+        /// </summary>
+        private static string cheminDataJson = "data.json";
+
+        /// <summary>
+        /// Variable de chemin vers le fichier de sauvegarde des données pour les lignes téléphoniques
+        /// </summary>
+        private static string cheminSFRJson = "sfr.json";
+
+        /// <summary>
         /// Liste principale contenant tous les téléphones (Fixes et Mobiles) du parc interne.
         /// </summary>
         private List<Telephone> lstTelephone = new List<Telephone>();
@@ -22,7 +32,6 @@ namespace PhoneManager
         /// Liste tampon pour stocker les données importées depuis les fichiers Excel SFR.
         /// </summary>
         private List<LigneSFR> lstLigneSFR = new List<LigneSFR>();
-
         /// <summary>
         /// Source de données intermédiaire permettant de lier la liste au DataGridView.
         /// </summary>
@@ -48,8 +57,8 @@ namespace PhoneManager
             Configurertableaux();
 
             // Chargement des données
-            ChargerDonneesJSON();
-            ChargerLignesSFR();
+            lstTelephone = DataManager.ChargerDonneesJSON(cheminDataJson);
+            lstLigneSFR = DataManager.ChargerLignesSFR(cheminSFRJson);
 
             // Premier affichage
             RafraichirGrilleTelephone();
@@ -79,84 +88,11 @@ namespace PhoneManager
         public void AjouterTelephone(Telephone tel)
         {
             lstTelephone.Add(tel);
+            DataManager.Sauvegarder(lstTelephone, cheminDataJson);
+            RafraichirGrilleTelephone();
         }
 
-        /// <summary>
-        /// Sérialise la liste des téléphones au format JSON et l'écrit dans le fichier "data.json".
-        /// Cette méthode est appelée après chaque modification critique (Ajout, Suppr, Edit).
-        /// </summary>
-        public void Sauvegarder()
-        {
-            var options = new JsonSerializerOptions { WriteIndented = true };
-            string jsonString = JsonSerializer.Serialize(lstTelephone, options);
-            string jsonCryptee = CryptoHelper.Encoder(jsonString);
-            File.WriteAllText("data.json", jsonCryptee);
-        }
-
-
-        /// <summary>
-        /// Sérialise la liste des lignes au format JSON et l'écrit dans le fichier "sfr.json".
-        /// Cette méthode est appelée après chaque import et a la fermeture de l'application.
-        /// </summary>
-        public void SauvegarderLignesSFR()
-        {
-            var options = new JsonSerializerOptions { WriteIndented = true };
-            string jsonString = JsonSerializer.Serialize(lstLigneSFR, options);
-            string jsonCryptee = CryptoHelper.Encoder(jsonString);
-            File.WriteAllText("sfr.json", jsonCryptee);
-        }
-
-
-        /// <summary>
-        /// Tente de lire et désérialiser le fichier "data.json" au démarrage.
-        /// Crée une liste vide si le fichier n'existe pas.
-        /// </summary>
-        private void ChargerDonneesJSON()
-        {
-            if (File.Exists("data.json"))
-            {
-
-                string jsonString = File.ReadAllText("data.json");
-                string jsonDecryptee = CryptoHelper.Decoder(jsonString);
-
-                // Si le décodage échoue (fichier vide ou corrompu), on renvoie une liste vide
-                if (string.IsNullOrEmpty(jsonDecryptee))
-                {
-                    lstTelephone = new List<Telephone>();
-                    return;
-                }
-
-                // Utilisation de l'opérateur de coalescence (??) pour garantir une liste non nulle
-                lstTelephone = JsonSerializer.Deserialize<List<Telephone>>(jsonDecryptee) ?? new List<Telephone>();
-            }
-            else
-            {
-                lstTelephone = new List<Telephone>();
-            }
-        }
-
-
-        private void ChargerLignesSFR()
-        {
-            if (File.Exists("sfr.json"))
-            {
-                string jsonString = File.ReadAllText("sfr.json");
-                string jsonDecryptee = CryptoHelper.Decoder(jsonString);
-
-                if (string.IsNullOrEmpty(jsonDecryptee))
-                {
-                    lstLigneSFR = new List<LigneSFR>();
-                    return;
-                }
-
-                lstLigneSFR = JsonSerializer.Deserialize<List<LigneSFR >> (jsonDecryptee) ?? new List<LigneSFR>();
-            }
-            else
-            {
-                lstLigneSFR = new List<LigneSFR>();
-            }
-        }
-
+       
         #endregion
 
         #region Logique Excel (Import / Export)
@@ -222,7 +158,7 @@ namespace PhoneManager
                 }
 
                 RafraichirGrilleLigne();
-                SauvegarderLignesSFR();
+                DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
                 MessageBox.Show("Importation terminée avec succès.");
             }
             catch (Exception ex)
@@ -396,7 +332,7 @@ namespace PhoneManager
                 {
                     lstTelephone.Remove(tel);
                     RafraichirGrilleTelephone();
-                    Sauvegarder();
+                    DataManager.Sauvegarder(lstTelephone, cheminDataJson);
                 }
             }
             else
@@ -417,13 +353,13 @@ namespace PhoneManager
         private void dgv_telephone_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (chargementEnCours) return;
-            Sauvegarder();
+            DataManager.Sauvegarder(lstTelephone, cheminDataJson);
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            Sauvegarder();
-            SauvegarderLignesSFR();
+            DataManager.Sauvegarder(lstTelephone, cheminDataJson);
+            DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
         }
 
         // --- Onglet Ligne ---
