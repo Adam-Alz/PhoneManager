@@ -1,6 +1,7 @@
 using ClosedXML.Excel;
 using PhoneManager.Models;
 using PhoneManager.View;
+using System.Data;
 using System.Text.Json;
 
 namespace PhoneManager
@@ -42,6 +43,9 @@ namespace PhoneManager
         /// </summary>
         private bool chargementEnCours = false;
 
+        private int countMobile;
+        private int countFixe;
+
         #endregion
 
         #region Constructeur
@@ -63,6 +67,8 @@ namespace PhoneManager
             // Premier affichage
             RafraichirGrilleTelephone();
             RafraichirGrilleLigne();
+
+
 
             // Abonnement aux événements (après le chargement initial pour éviter les conflits)
             dgv_telephone.CellValueChanged += dgv_telephone_CellValueChanged;
@@ -88,136 +94,55 @@ namespace PhoneManager
         public void AjouterTelephone(Telephone tel)
         {
             lstTelephone.Add(tel);
-            DataManager.Sauvegarder(lstTelephone, cheminDataJson);
+            Sauvegarder(lstTelephone, cheminDataJson);
             RafraichirGrilleTelephone();
         }
 
-       
-        #endregion
 
-        #region Logique Excel (Import / Export)
-
-        /// <summary>
-        /// Importe les données des lignes SFR depuis un fichier Excel (.xlsx).
-        /// Utilise un mapping dynamique pour trouver les colonnes par leur nom (En-tête).
-        /// </summary>
-        /// <param name="chemin">Chemin complet du fichier source sélectionné par l'utilisateur.</param>
-        private void ImporterExcel(string chemin)
+        private void Sauvegarder(List<Telephone> l, string chemin)
         {
             try
             {
-                using (var workbook = new XLWorkbook(chemin))
-                {
-                    var worksheet = workbook.Worksheet(1);
-
-                    // 1. On vide la liste mémoire avant l'import
-                    lstLigneSFR.Clear();
-
-                    // 2. Cartographie des colonnes (Nom -> Index)
-                    Dictionary<string, int> mapColonnes = new Dictionary<string, int>();
-                    var headerRow = worksheet.Row(1);
-                    foreach (var cell in headerRow.CellsUsed())
-                    {
-                        string titre = cell.GetValue<string>().Trim();
-                        mapColonnes[titre] = cell.Address.ColumnNumber;
-                    }
-
-                    // Fonction locale pour récupérer une valeur de cellule de manière sécurisée
-                    string GetVal(IXLRow row, string nomColonne)
-                    {
-                        if (mapColonnes.ContainsKey(nomColonne))
-                        {
-                            return row.Cell(mapColonnes[nomColonne]).GetValue<string>();
-                        }
-                        return ""; // Retourne vide si la colonne n'est pas trouvée
-                    }
-
-                    // 3. Parcours des données
-                    var range = worksheet.RangeUsed();
-                    int nombreLigne = range.RowCount();
-
-                    for (int i = 2; i <= nombreLigne; i++)
-                    {
-                        var row = worksheet.Row(i);
-
-                        string ligneVal = GetVal(row, "Référence");
-                        string nom = GetVal(row, "Nom");
-                        string prenom = GetVal(row, "Prénom");
-                        string appareil = GetVal(row, "Terminal communiquant");
-                        string mail = GetVal(row, "E-mail");
-                        string statut = GetVal(row, "Statut Ligne");
-                        string imei = GetVal(row, "IMEI communiquant");
-                        string pin1 = GetVal(row, "PIN 1");
-                        string pin2 = GetVal(row, "PIN 2");
-                        string puk1 = GetVal(row, "PUK 1");
-                        string puk2 = GetVal(row, "PUK 2");
-
-                        LigneSFR nouvelleLigne = new LigneSFR(ligneVal, nom, prenom, appareil, mail, statut, imei, pin1, pin2, puk1, puk2);
-                        lstLigneSFR.Add(nouvelleLigne);
-                    }
-                }
-
-                RafraichirGrilleLigne();
-                DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
-                MessageBox.Show("Importation terminée avec succès.");
+                DataManager.Sauvegarder(l, chemin);
             }
-            catch (Exception ex)
+            catch (UnauthorizedAccessException ex)
             {
-                MessageBox.Show("Erreur lors de l'importation : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Accès refusé. Vérifiez que le fichier n'est pas en 'Lecture seule' et que vous avez les droits d'écriture dans ce dossier.\n\nDétail : " + ex.Message, "Problème de droits", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (DirectoryNotFoundException ex)
+            {
+                MessageBox.Show("Le dossier de sauvegarde est introuvable. \n\nDétail : " + ex.Message, "Dossier introuvable", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Impossible d'écrire dans le fichier. Il est probablement ouvert dans une autre application.\n\nDétail : " + ex.Message, "Fichier verrouillé", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        /// <summary>
-        /// Exporte la liste actuelle des lignes SFR vers un nouveau fichier Excel.
-        /// </summary>
-        /// <param name="chemin">Chemin de destination choisi par l'utilisateur.</param>
-        private void ExporterExcel(string chemin)
+
+        private void SauvegarderLignesSFR(List<LigneSFR> l, string chemin)
         {
             try
             {
-                using (var workbook = new XLWorkbook())
-                {
-                    var worksheet = workbook.Worksheets.Add("Export Lignes");
-
-                    // Écriture des En-têtes
-                    string[] headers = { "Ligne", "Nom", "Prénom", "Appareil", "Mail", "Statut", "IMEI", "PIN1", "PIN2", "PUK1", "PUK2" };
-                    for (int i = 0; i < headers.Length; i++)
-                    {
-                        worksheet.Cell(1, i + 1).Value = headers[i];
-                    }
-
-                    // Écriture des Données
-                    int ligneExcel = 2;
-                    foreach (LigneSFR l in lstLigneSFR)
-                    {
-                        worksheet.Cell(ligneExcel, 1).Value = l.Ligne;
-                        worksheet.Cell(ligneExcel, 2).Value = l.Nom;
-                        worksheet.Cell(ligneExcel, 3).Value = l.Prenom;
-                        worksheet.Cell(ligneExcel, 4).Value = l.Appareil;
-                        worksheet.Cell(ligneExcel, 5).Value = l.Mail;
-                        worksheet.Cell(ligneExcel, 6).Value = l.Statut;
-                        worksheet.Cell(ligneExcel, 7).Value = l.Imei;
-                        worksheet.Cell(ligneExcel, 8).Value = l.Pin1;
-                        worksheet.Cell(ligneExcel, 9).Value = l.Pin2;
-                        worksheet.Cell(ligneExcel, 10).Value = l.Puk1;
-                        worksheet.Cell(ligneExcel, 11).Value = l.Puk2;
-                        ligneExcel++;
-                    }
-
-                    workbook.SaveAs(chemin);
-                }
-                MessageBox.Show("Exportation terminée avec succès.");
+                DataManager.SauvegarderLignesSFR(l, chemin);
             }
-            catch (IOException)
+            catch (UnauthorizedAccessException ex)
             {
-                MessageBox.Show("Le fichier est déjà ouvert dans Excel. Veuillez le fermer.", "Attention", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Accès refusé. Vérifiez que le fichier n'est pas en 'Lecture seule' et que vous avez les droits d'écriture dans ce dossier.\n\nDétail : " + ex.Message, "Problème de droits", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-            catch (Exception ex)
+            catch (DirectoryNotFoundException ex)
             {
-                MessageBox.Show("Une erreur est survenue : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Le dossier de sauvegarde est introuvable. \n\nDétail : " + ex.Message, "Dossier introuvable", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Impossible d'écrire dans le fichier. Il est probablement ouvert dans une autre application.\n\nDétail : " + ex.Message, "Fichier verrouillé", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+
         #endregion
+
 
         #region Méthodes d'Affichage (UI)
 
@@ -258,6 +183,7 @@ namespace PhoneManager
             {
                 // Libère le verrou impérativement, même en cas d'erreur
                 chargementEnCours = false;
+                RafraichirCompteur();
             }
         }
 
@@ -293,8 +219,23 @@ namespace PhoneManager
             finally
             {
                 chargementEnCours = false;
+                RafraichirCompteur();
             }
         }
+
+        private void RafraichirCompteur()
+        {
+            countMobile = 0;
+            countFixe = 0;
+
+            foreach (Telephone t in lstTelephone) { if (t.TypeAffichage == "Mobile") { countMobile++; } else if (t.TypeAffichage == "Fixe") { countFixe++; } }
+            l_telephonesMobile.Text = "Téléphones mobile : " + countMobile;
+            l_telephonesFixe.Text = "Téléphones fixe : " + countFixe;
+            l_lignes.Text = "Lignes mobile : " + lstLigneSFR.Count.ToString();
+        }
+
+
+
         #endregion
 
         #region Événements (Events)
@@ -332,7 +273,7 @@ namespace PhoneManager
                 {
                     lstTelephone.Remove(tel);
                     RafraichirGrilleTelephone();
-                    DataManager.Sauvegarder(lstTelephone, cheminDataJson);
+                    Sauvegarder(lstTelephone, cheminDataJson);
                 }
             }
             else
@@ -353,38 +294,71 @@ namespace PhoneManager
         private void dgv_telephone_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (chargementEnCours) return;
-            DataManager.Sauvegarder(lstTelephone, cheminDataJson);
-        }
+            Sauvegarder(lstTelephone, cheminDataJson);
+        }   
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DataManager.Sauvegarder(lstTelephone, cheminDataJson);
-            DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
+            Sauvegarder(lstTelephone, cheminDataJson);
+            SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
         }
 
         // --- Onglet Ligne ---
 
         private void mi_importer_Click(object sender, EventArgs e)
         {
-            using (OpenFileDialog ofd = new OpenFileDialog())
+            try
             {
-                ofd.Filter = "Fichiers Excel|*.xlsx;.xls";
-                if (ofd.ShowDialog() == DialogResult.OK)
+                using (OpenFileDialog ofd = new OpenFileDialog())
                 {
-                    ImporterExcel(ofd.FileName);
+                    ofd.Filter = "Fichiers Excel|*.xlsx;.xls";
+                    if (ofd.ShowDialog() == DialogResult.OK)
+                    {
+                        DataManager.ImporterExcel(lstLigneSFR, ofd.FileName, cheminSFRJson);
+                        MessageBox.Show("Importation terminée avec succès.");
+                        RafraichirGrilleLigne();
+                    }
                 }
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show("Vous n'avez pas la permission d'ouvrir ce fichier.\n\nDétail : " + ex.Message, "Accès interdit", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
+            catch (FileNotFoundException ex)
+            {
+                MessageBox.Show("Le fichier sélectionné semble avoir disparu ou été déplacé.\n\nDétail : " + ex.Message, "Fichier introuvable", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Le fichier Excel est déjà ouvert (probablement dans Excel). Veuillez le fermer avant de l'importer.\n\nDétail : " + ex.Message, "Fichier déjà ouvert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         private void mi_exporter_Click(object sender, EventArgs e)
         {
-            using (SaveFileDialog sfd = new SaveFileDialog())
+            try
             {
-                sfd.Filter = "Excel Workbook|*.xlsx";
-                if (sfd.ShowDialog() == DialogResult.OK)
+                using (SaveFileDialog sfd = new SaveFileDialog())
                 {
-                    ExporterExcel(sfd.FileName);
+                    sfd.Filter = "Excel Workbook|*.xlsx";
+                    if (sfd.ShowDialog() == DialogResult.OK)
+                    {
+                        DataManager.ExporterExcel(lstLigneSFR, sfd.FileName);
+                        MessageBox.Show("Exportation terminée avec succès.");
+                    }
                 }
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show("Impossible d'enregistrer à cet endroit. Essayez un autre dossier (comme 'Mes Documents').\n\nDétail : " + ex.Message, "Accès refusé", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (DirectoryNotFoundException ex)
+            {
+                MessageBox.Show("Le dossier de destination n'existe pas.\n\nDétail : " + ex.Message, "Chemin invalide", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Impossible d'écraser le fichier car il est déjà ouvert dans Excel. Fermez-le et réessayez.\n\nDétail : " + ex.Message, "Fichier verrouillé", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -393,5 +367,7 @@ namespace PhoneManager
             RafraichirGrilleLigne();
         }
         #endregion
+
+
     }
 }

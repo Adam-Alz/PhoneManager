@@ -19,4 +19,9 @@ namespace PhoneManager.Exceptions
     {
         public InvalidMobileFormatException(string message) : base(message) {  }
     }
+
+    public class InvalidFixeFormatException : PhoneManagerException
+    {
+        public InvalidFixeFormatException(string message) : base(message) { }
+    }
 }

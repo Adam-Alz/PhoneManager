@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PhoneManager.Exceptions;
 
 namespace PhoneManager.View
 {
@@ -25,17 +26,34 @@ namespace PhoneManager.View
             
             if (string.IsNullOrWhiteSpace(tb_nbPoste.Text)) return;
 
-            int nbPoste = Convert.ToInt16(tb_nbPoste.Text);
-            string nom = tb_nom.Text;
-            string prenom = tb_prenom.Text;
-            string mail = tb_mail.Text;
 
-            
-            TelephoneFixe nouveauTel = new TelephoneFixe(nbPoste, nom, prenom, mail);
+            try
+            {
+                if (!int.TryParse(tb_nbPoste.Text, out int nbPoste))
+                {
+                    MessageBox.Show("Format du numéro de poste invalide.", "Erreur formatage",  MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                string nom = tb_nom.Text;
+                string prenom = tb_prenom.Text;
+                string mail = tb_mail.Text;
 
 
-            parentForm.AjouterTelephone(nouveauTel);
-            this.Close();
+                TelephoneFixe nouveauTel = new TelephoneFixe(nbPoste, nom, prenom, mail);
+
+
+                parentForm.AjouterTelephone(nouveauTel);
+                this.Close();
+            }
+            catch(InvalidFixeFormatException ex)
+            {
+                MessageBox.Show(ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

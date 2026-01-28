@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using PhoneManager.Exceptions;
 
 namespace PhoneManager.Models
 {
@@ -17,7 +18,7 @@ namespace PhoneManager.Models
         public override string TypeAffichage => "Fixe";
 
         [JsonIgnore]
-        public override string NumeroAffichage => IdPoste.ToString();
+        public override string NumeroAffichage => IdPoste.ToString("0000");
 
         public TelephoneFixe() { }
 
@@ -31,6 +32,7 @@ namespace PhoneManager.Models
         public TelephoneFixe(int idPoste, string nom, string prenom, string mail)
             : base(nom, prenom)
         {
+            if (idPoste < 0000 || idPoste > 9999) { throw new InvalidFixeFormatException("Un numéro de poste dois obligatoirement avoir 4 chiffres."); }
             IdPoste = idPoste;
             Mail = mail;
         }

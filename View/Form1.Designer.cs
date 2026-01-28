@@ -45,11 +45,14 @@
             b_delete = new Button();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            l_telephonesFixe = new Label();
+            l_telephonesMobile = new Label();
             menuStrip1 = new MenuStrip();
             toolStripMenuItem1 = new ToolStripMenuItem();
             mi_addFixe = new ToolStripMenuItem();
             mi_addMobile = new ToolStripMenuItem();
             tabPage2 = new TabPage();
+            l_lignes = new Label();
             groupBox5 = new GroupBox();
             tb_rechercheLigne = new TextBox();
             groupBox4 = new GroupBox();
@@ -234,6 +237,8 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(l_telephonesFixe);
+            tabPage1.Controls.Add(l_telephonesMobile);
             tabPage1.Controls.Add(menuStrip1);
             tabPage1.Controls.Add(groupBox1);
             tabPage1.Controls.Add(groupBox2);
@@ -245,6 +250,26 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Parc téléphonique";
             tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // l_telephonesFixe
+            // 
+            l_telephonesFixe.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            l_telephonesFixe.AutoSize = true;
+            l_telephonesFixe.Location = new Point(920, 326);
+            l_telephonesFixe.Name = "l_telephonesFixe";
+            l_telephonesFixe.Size = new Size(103, 15);
+            l_telephonesFixe.TabIndex = 8;
+            l_telephonesFixe.Text = "Téléphones fixe : 0";
+            // 
+            // l_telephonesMobile
+            // 
+            l_telephonesMobile.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            l_telephonesMobile.AutoSize = true;
+            l_telephonesMobile.Location = new Point(920, 341);
+            l_telephonesMobile.Name = "l_telephonesMobile";
+            l_telephonesMobile.Size = new Size(122, 15);
+            l_telephonesMobile.TabIndex = 7;
+            l_telephonesMobile.Text = "Téléphones mobile : 0";
             // 
             // menuStrip1
             // 
@@ -278,6 +303,7 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(l_lignes);
             tabPage2.Controls.Add(groupBox5);
             tabPage2.Controls.Add(groupBox4);
             tabPage2.Controls.Add(menuStrip3);
@@ -288,6 +314,16 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Ligne";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // l_lignes
+            // 
+            l_lignes.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            l_lignes.AutoSize = true;
+            l_lignes.Location = new Point(935, 341);
+            l_lignes.Name = "l_lignes";
+            l_lignes.Size = new Size(96, 15);
+            l_lignes.TabIndex = 8;
+            l_lignes.Text = "Lignes mobile : 0";
             // 
             // groupBox5
             // 
@@ -511,5 +547,8 @@
         private DataGridViewTextBoxColumn PIN2;
         private DataGridViewTextBoxColumn PUK1;
         private DataGridViewTextBoxColumn PUK2;
+        private Label l_telephonesMobile;
+        private Label l_telephonesFixe;
+        private Label l_lignes;
     }
 }
