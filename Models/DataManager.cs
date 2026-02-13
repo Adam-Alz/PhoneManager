@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using PhoneManager;
+using System.Security.Cryptography;
 
 namespace PhoneManager.Models
 {
@@ -37,6 +38,39 @@ namespace PhoneManager.Models
             string jsonString = JsonSerializer.Serialize(liste, options);
             string jsonCryptee = CryptoHelper.Encoder(jsonString);
             File.WriteAllText(chemin, jsonCryptee);
+        }
+
+
+        public static void SauvegarderPassword(string chemin, string hashedPassword)
+        {
+            try
+            {
+                File.WriteAllText(chemin, hashedPassword);
+            }
+            catch (ArgumentNullException ex)
+            {
+                throw new ArgumentNullException("Le chemin renseigné est null. Détail : " + ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                throw new ArgumentException("Argument incorrect lors de la sauvegarde du mot de passe. Détail : " + ex.Message);
+            }
+            catch (PathTooLongException ex)
+            {
+                throw new PathTooLongException("Le chemin d’accès spécifié, le nom de fichier ou les deux dépassent la longueur maximale définie par le système. Détail : " + ex.Message);
+            }
+            catch (DirectoryNotFoundException ex)
+            {
+                throw new DirectoryNotFoundException("Le chemin spécifié n’est pas valide (par exemple, il se trouve sur un lecteur non mappé). Détail : " + ex.Message);
+            }
+            catch (IOException ex)
+            {
+                throw new IOException("Une erreur d’E/S s’est produite lors de l’ouverture du fichier. Détail : " + ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                throw new UnauthorizedAccessException("Chemin spécifié un fichier en lecture seule. Détail : " + ex.Message);
+            }
         }
 
 
@@ -94,24 +128,18 @@ namespace PhoneManager.Models
 
         public static List<LigneSFR> ChargerLignesSFR(string chemin)
         {
-            // 1. Vérification rapide : Si pas de fichier, on ne fait rien.
             if (!File.Exists(chemin))
             {
                 return new List<LigneSFR>();
             }
-
             try
             {
-                // 2. On récupère les infos seulement maintenant
                 FileInfo fInfo = new FileInfo(chemin);
 
-                // 3. Sécurité : Si on n'a pas le droit de lire, on arrête tout
                 if (fInfo.IsReadOnly)
                 {
-                    // On renvoie une liste vide pour ne pas faire planter l'appli
                     return new List<LigneSFR>();
                 }
-
                 string jsonString = File.ReadAllText(chemin);
                 string jsonDecryptee = CryptoHelper.Decoder(jsonString);
 
@@ -125,18 +153,40 @@ namespace PhoneManager.Models
 
             catch (JsonException)
             {
-                // Fichier JSON cassé -> On repart à zéro
+
                 return new List<LigneSFR>();
             }
             catch (FormatException)
             {
-                // Décryptage impossible -> On repart à zéro
                 return new List<LigneSFR>();
             }
             catch (UnauthorizedAccessException)
             {
-                // Problème de droits -> On repart à zéro
                 return new List<LigneSFR>();
+            }
+        }
+
+
+        public static string ChargerHashedPassword(string chemin)
+        {
+            if (!File.Exists(chemin))
+            {
+                return "";
+            }
+            try
+            {
+                string Filepassword = File.ReadAllText(chemin);
+
+                if (string.IsNullOrEmpty(Filepassword))
+                {
+                    return "";
+                }
+
+                return Filepassword;
+            }
+            catch
+            {
+                return "";
             }
         }
 

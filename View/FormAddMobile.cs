@@ -27,7 +27,9 @@ namespace PhoneManager.View
             try
             {
                 if (string.IsNullOrWhiteSpace(tb_numero.Text)) return;
+
                 tb_numero.Text = tb_numero.Text.Replace(" ", string.Empty);
+
                 if(!long.TryParse(tb_numero.Text, out long numero))
                 {
                     // Si on rentre ici, c'est que ce n'est pas un nombre valide (lettres, ou trop gigantesque)

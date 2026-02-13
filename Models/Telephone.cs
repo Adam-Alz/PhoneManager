@@ -41,7 +41,7 @@ namespace PhoneManager.Models
         public virtual string Modele { get; set; } = "";
         public virtual string Etat { get; set; } = "";
         public virtual string Responsable { get; set; } = "";
-        public virtual string DateEmprunt { get; set; } = "";
+        public virtual string DateEmprunt { get; set; } = DateTime.Now.ToString("dd-MM-yyyy");
 
         /// <summary>
         /// Constructeur par défaut requis pour la désérialisation JSON.
