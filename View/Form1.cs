@@ -12,17 +12,19 @@ namespace PhoneManager
     /// </summary>
     public partial class Form1 : Form
     {
+
+        private string sessionPassword;
         #region Champs & Propriétés
 
         /// <summary>
         /// Variable de chemin vers le fichier de sauvegarde des données pour les téléphones
         /// </summary>
-        private static string cheminDataJson = "data.json";
+        private static string cheminData = "phone.bin";
 
         /// <summary>
         /// Variable de chemin vers le fichier de sauvegarde des données pour les lignes téléphoniques
         /// </summary>
-        private static string cheminSFRJson = "sfr.json";
+        private static string cheminSFR = "sfr.bin";
 
         /// <summary>
         /// Liste principale contenant tous les téléphones (Fixes et Mobiles) du parc interne.
@@ -53,16 +55,17 @@ namespace PhoneManager
         /// <summary>
         /// Initialise la fenêtre, configure les tableaux et charge les données existantes.
         /// </summary>
-        public Form1()
+        public Form1(string password)
         {
             InitializeComponent();
+            sessionPassword = password;
 
             // Configuration initiale des tableaux
             Configurertableaux();
 
             // Chargement des données
-            lstTelephone = DataManager.ChargerDonneesJSON(cheminDataJson);
-            lstLigneSFR = DataManager.ChargerLignesSFR(cheminSFRJson);
+            lstTelephone = DataManager.ChargerDonneesJSON(cheminData, sessionPassword);
+            lstLigneSFR = DataManager.ChargerLignesSFR(cheminSFR, sessionPassword);
 
             // Premier affichage
             RafraichirGrilleTelephone();
@@ -94,7 +97,7 @@ namespace PhoneManager
         public void AjouterTelephone(Telephone tel)
         {
             lstTelephone.Add(tel);
-            Sauvegarder(lstTelephone, cheminDataJson);
+            Sauvegarder(lstTelephone, cheminData);
             RafraichirGrilleTelephone();
         }
 
@@ -103,7 +106,7 @@ namespace PhoneManager
         {
             try
             {
-                DataManager.Sauvegarder(l, chemin);
+                DataManager.Sauvegarder(l, chemin, sessionPassword);
             }
             catch (UnauthorizedAccessException ex)
             {
@@ -124,7 +127,7 @@ namespace PhoneManager
         {
             try
             {
-                DataManager.SauvegarderLignesSFR(l, chemin);
+                DataManager.SauvegarderLignesSFR(l, chemin, sessionPassword);
             }
             catch (UnauthorizedAccessException ex)
             {
@@ -273,7 +276,7 @@ namespace PhoneManager
                 {
                     lstTelephone.Remove(tel);
                     RafraichirGrilleTelephone();
-                    Sauvegarder(lstTelephone, cheminDataJson);
+                    Sauvegarder(lstTelephone, cheminData);
                 }
             }
             else
@@ -294,13 +297,13 @@ namespace PhoneManager
         private void dgv_telephone_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (chargementEnCours) return;
-            Sauvegarder(lstTelephone, cheminDataJson);
+            Sauvegarder(lstTelephone, cheminData);
         }   
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            Sauvegarder(lstTelephone, cheminDataJson);
-            SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
+            Sauvegarder(lstTelephone, cheminData);
+            SauvegarderLignesSFR(lstLigneSFR, cheminSFR);
         }
 
         // --- Onglet Ligne ---
@@ -314,7 +317,8 @@ namespace PhoneManager
                     ofd.Filter = "Fichiers Excel|*.xlsx;.xls";
                     if (ofd.ShowDialog() == DialogResult.OK)
                     {
-                        DataManager.ImporterExcel(lstLigneSFR, ofd.FileName, cheminSFRJson);
+                        DataManager.ImporterExcel(lstLigneSFR, ofd.FileName);
+                        DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFR, sessionPassword);
                         MessageBox.Show("Importation terminée avec succès.");
                         RafraichirGrilleLigne();
                     }

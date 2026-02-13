@@ -13,34 +13,64 @@ namespace PhoneManager.Models
     /// </summary>
     public static class CryptoHelper
     {
-        /// <summary>
-        /// Transforme un texte clair en chaîne Base64 illisible.
-        /// </summary>
-        public static string Encoder(string texte)
+
+        public static string Encrypt(string password, string texte)
         {
-            if (string.IsNullOrEmpty(texte)) { return ""; }
-            byte[] bytesTab = System.Text.Encoding.UTF8.GetBytes(texte);
-            string r = Convert.ToBase64String(bytesTab);
-            return r;
+            byte[] key = GetKeyFromPassword(password);
+            byte[] IV = GenerateIV();
+
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = key;
+                aes.IV = IV;
+
+                using (MemoryStream ms = new MemoryStream())
+                {
+
+                    ms.Write(IV, 0, IV.Length);
+
+
+                    using (ICryptoTransform encryptor = aes.CreateEncryptor())
+                    {
+                        using (CryptoStream cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                        using (StreamWriter sw = new StreamWriter(cs))
+                        {
+                            sw.Write(texte);
+                        }
+                    }
+
+
+                    return Convert.ToHexString(ms.ToArray());
+                }
+            }
         }
 
-        /// <summary>
-        /// Retransforme une chaîne Base64 en texte clair original.
-        /// </summary>
-        public static string Decoder(string texte)
+
+        public static string Decrypt(string password, string texte)
         {
-            if (string.IsNullOrEmpty(texte)) return ""; 
-            try
+            byte[] cipher = Convert.FromHexString(texte.Substring(32));
+
+            byte[] IV = Convert.FromHexString(texte.Substring(0, 32));
+
+            byte[] key = GetKeyFromPassword(password);
+
+            using (Aes aes = Aes.Create())
             {
-                byte[] t = Convert.FromBase64String(texte);
-                string r = System.Text.Encoding.UTF8.GetString(t);
-                return r;
-            }
-            catch
-            {
-                return "";
+                aes.Key = key;
+                aes.IV = IV;
+
+                using (ICryptoTransform decryptor = aes.CreateDecryptor())
+                {
+                    using (MemoryStream ms = new MemoryStream(cipher))
+                    using (CryptoStream cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+                    using (StreamReader sr = new StreamReader(cs))
+                    {
+                        return sr.ReadToEnd();
+                    }
+                }
             }
         }
+
 
 
         /// <summary>
@@ -90,7 +120,7 @@ namespace PhoneManager.Models
         }
 
 
-        public static bool checkPassword(string filePassword, string userPassword)
+        public static bool CheckPassword(string filePassword, string userPassword)
         {
             try
             {
@@ -109,6 +139,25 @@ namespace PhoneManager.Models
             {
                 return false;
             }
+        }
+
+
+
+
+        public static byte[] GetKeyFromPassword(string password)
+        {
+            byte[] bytePassword = Encoding.UTF8.GetBytes(password);
+
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] hashedPassword = sha256.ComputeHash(bytePassword);
+                return hashedPassword;
+            }
+        }
+
+        public static byte[] GenerateIV()
+        {
+            return RandomNumberGenerator.GetBytes(16);
         }
     }
 }

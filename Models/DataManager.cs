@@ -19,11 +19,12 @@ namespace PhoneManager.Models
         /// Sérialise la liste des téléphones au format JSON et l'écrit dans le fichier "data.json".
         /// Cette méthode est appelée après chaque modification critique (Ajout, Suppr, Edit).
         /// </summary>
-        public static void Sauvegarder(List<Telephone> liste, string chemin)
+        public static void Sauvegarder(List<Telephone> liste, string chemin, string password)
         {
             var options = new JsonSerializerOptions { WriteIndented = true };
             string jsonString = JsonSerializer.Serialize(liste, options);
-            string jsonCryptee = CryptoHelper.Encoder(jsonString);
+            string jsonCryptee = CryptoHelper.Encrypt(password, jsonString);
+
             File.WriteAllText(chemin, jsonCryptee);
         }
 
@@ -32,11 +33,11 @@ namespace PhoneManager.Models
         /// Sérialise la liste des lignes au format JSON et l'écrit dans le fichier "sfr.json".
         /// Cette méthode est appelée après chaque import et a la fermeture de l'application.
         /// </summary>
-        public static void SauvegarderLignesSFR(List<LigneSFR> liste, string chemin)
+        public static void SauvegarderLignesSFR(List<LigneSFR> liste, string chemin, string password)
         {
             var options = new JsonSerializerOptions { WriteIndented = true };
             string jsonString = JsonSerializer.Serialize(liste, options);
-            string jsonCryptee = CryptoHelper.Encoder(jsonString);
+            string jsonCryptee = CryptoHelper.Encrypt(password, jsonString);
             File.WriteAllText(chemin, jsonCryptee);
         }
 
@@ -78,7 +79,7 @@ namespace PhoneManager.Models
         /// Tente de lire et désérialiser le fichier "data.json" au démarrage.
         /// Crée une liste vide si le fichier n'existe pas.
         /// </summary>
-        public static List<Telephone> ChargerDonneesJSON(string chemin)
+        public static List<Telephone> ChargerDonneesJSON(string chemin, string password)
         {
             // 1. Vérification rapide : Si pas de fichier, on ne fait rien.
             if (!File.Exists(chemin))
@@ -99,7 +100,7 @@ namespace PhoneManager.Models
                 }
 
                 string jsonString = File.ReadAllText(chemin);
-                string jsonDecryptee = CryptoHelper.Decoder(jsonString);
+                string jsonDecryptee = CryptoHelper.Decrypt(password, jsonString);
 
                 if (string.IsNullOrEmpty(jsonDecryptee))
                 {
@@ -126,7 +127,7 @@ namespace PhoneManager.Models
         }
 
 
-        public static List<LigneSFR> ChargerLignesSFR(string chemin)
+        public static List<LigneSFR> ChargerLignesSFR(string chemin, string password)
         {
             if (!File.Exists(chemin))
             {
@@ -141,7 +142,7 @@ namespace PhoneManager.Models
                     return new List<LigneSFR>();
                 }
                 string jsonString = File.ReadAllText(chemin);
-                string jsonDecryptee = CryptoHelper.Decoder(jsonString);
+                string jsonDecryptee = CryptoHelper.Decrypt(password, jsonString);
 
                 if (string.IsNullOrEmpty(jsonDecryptee))
                 {
@@ -198,7 +199,7 @@ namespace PhoneManager.Models
         /// Utilise un mapping dynamique pour trouver les colonnes par leur nom (En-tête).
         /// </summary>
         /// <param name="chemin">Chemin complet du fichier source sélectionné par l'utilisateur.</param>
-        public static void ImporterExcel(List<LigneSFR> lstLigneSFR, string chemin, string cheminSFRJson)
+        public static void ImporterExcel(List<LigneSFR> lstLigneSFR, string chemin)
         {
             try
             {
@@ -253,7 +254,7 @@ namespace PhoneManager.Models
                     }
                 }
 
-                DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
+                //DataManager.SauvegarderLignesSFR(lstLigneSFR, cheminSFRJson);
             }
             catch (Exception ex)
             {

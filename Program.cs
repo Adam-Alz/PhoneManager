@@ -19,7 +19,7 @@ namespace PhoneManager
 
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-                Application.Run(new Form1());
+                Application.Run(new Form1(loginForm.MotDePasseSaisi));
             }
             else
             {

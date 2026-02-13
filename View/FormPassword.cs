@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -14,6 +15,8 @@ namespace PhoneManager.View
     public partial class FormPassword : Form
     {
         private static string chemin = "vault.bin";
+
+        public string MotDePasseSaisi { get; private set; }
 
         public FormPassword()
         {
@@ -39,6 +42,17 @@ namespace PhoneManager.View
                 return;
             }
 
+            if (userPassword.Length < 8)
+            {
+                MessageBox.Show("Votre mot de passe dois au moins contenir 8 charactères.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (!Regex.IsMatch(userPassword, @"[^a-zA-Z0-9]"))
+            {
+                MessageBox.Show("Votre mot de passe dois au moins contenir un charactère spécial", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
 
             try
             {
@@ -56,10 +70,11 @@ namespace PhoneManager.View
                 else
                 {
                     string filePassword = DataManager.ChargerHashedPassword(chemin);
-                    bool isPasswordCorrect = CryptoHelper.checkPassword(filePassword, userPassword);
+                    bool isPasswordCorrect = CryptoHelper.CheckPassword(filePassword, userPassword);
 
                     if (isPasswordCorrect)
                     {
+                        this.MotDePasseSaisi = userPassword;
                         MessageBox.Show("Mot de passe correct, Bienvenue !");
                         this.DialogResult = DialogResult.OK;
                         this.Close();
