@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DataManager | Documentation Technique - Gestion de Parc </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DataManager | Documentation Technique - Gestion de Parc ">
+      
+      <meta name="description" content="Classe utilitaire statique pour g&#233;rer la persistance des donn&#233;es de l&#39;application.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Corazon6603/PhoneManager/new/master/apiSpec/new?filename=PhoneManager_Models_DataManager.md&amp;value=---%0Auid%3A%20PhoneManager.Models.DataManager%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="PhoneManager">
+            PhoneManager
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PhoneManager.Models.DataManager">
+
+
+
+  <h1 id="PhoneManager_Models_DataManager" data-uid="PhoneManager.Models.DataManager" class="text-break">
+Class DataManager  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="PhoneManager.html">PhoneManager</a>.<a class="xref" href="PhoneManager.Models.html">Models</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PhoneManager.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Classe utilitaire statique pour gérer la persistance des données de l'application.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class DataManager</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DataManager</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="PhoneManager_Models_DataManager_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+Gère la sérialisation/désérialisation en JSON et l'importation/exportation en Excel.
+Les données sont automatiquement chiffrées lors de la sauvegarde et déchiffrées au chargement.
+</p>
+<p>
+Responsabilités principales :
+<ul><li>Sauvegarde et chargement des téléphones (mobiles et fixes)</li><li>Gestion des lignes SFR avec codes de sécurité</li><li>Stockage sécurisé du mot de passe administrateur</li><li>Import/export de données depuis/vers des fichiers Excel</li></ul>
+
+<p>
+Toutes les méthodes sont robustes et retournent des listes vides en cas d'erreur pour éviter 
+que l'application ne plante au démarrage.
+</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PhoneManager_Models_DataManager_ChargerDonneesJSON_" data-uid="PhoneManager.Models.DataManager.ChargerDonneesJSON*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String_" data-uid="PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)">
+  ChargerDonneesJSON(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L173"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tente de lire et désérialiser le fichier de téléphones au démarrage.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;Telephone&gt; ChargerDonneesJSON(string chemin, string password)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin du fichier &quot;data.json&quot; chiffré.</p>
+</dd>
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe pour déchiffrer les données.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PhoneManager.Models.Telephone.html">Telephone</a>&gt;</dt>
+    <dd><p>Liste des téléphones désérialisés.
+Retourne une liste vide si le fichier n'existe pas, est vide, ou ne peut être lu/déchiffré.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Cette méthode est robuste aux erreurs et ne lève jamais d'exception :
+<ul><li>Fichier manquant : retourne une liste vide</li><li>Fichier protégé en lecture seule : retourne une liste vide</li><li>Format JSON invalide : retourne une liste vide</li><li>Déchiffrement échoué (mauvais mot de passe) : retourne une liste vide</li><li>Contenu vide après déchiffrement : retourne une liste vide</li></ul>
+
+<p>
+Cette approche défensive garantit que l'application démarre correctement même en cas de corruption 
+ou d'inaccessibilité du fichier de données.
+</p>
+<p>
+Le polymorphisme JSON est supporté via les annotations <code>JsonDerivedType</code> 
+pour distinguer automatiquement les mobiles des fixes.
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_DataManager_ChargerHashedPassword_" data-uid="PhoneManager.Models.DataManager.ChargerHashedPassword*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_ChargerHashedPassword_System_String_" data-uid="PhoneManager.Models.DataManager.ChargerHashedPassword(System.String)">
+  ChargerHashedPassword(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L301"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Récupère le hash du mot de passe administrateur stocké sur disque.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ChargerHashedPassword(string chemin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin du fichier de stockage du hash du mot de passe.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Hash du mot de passe stocké.
+Retourne une chaîne vide si le fichier n'existe pas, est vide, ou ne peut être lu.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_ChargerHashedPassword_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Cette méthode est utilisée lors de la vérification du mot de passe administrateur au démarrage.
+Elle est robuste et ne lève jamais d'exception.
+</p>
+<p>
+Le contenu est comparé avec <a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_">CheckPassword(string, string)</a> 
+pour authentifier l'utilisateur.
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_DataManager_ChargerLignesSFR_" data-uid="PhoneManager.Models.DataManager.ChargerLignesSFR*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_ChargerLignesSFR_System_String_System_String_" data-uid="PhoneManager.Models.DataManager.ChargerLignesSFR(System.String,System.String)">
+  ChargerLignesSFR(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L239"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tente de lire et désérialiser le fichier des lignes SFR.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;LigneSFR&gt; ChargerLignesSFR(string chemin, string password)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin du fichier &quot;sfr.json&quot; chiffré.</p>
+</dd>
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe pour déchiffrer les données.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PhoneManager.Models.LigneSFR.html">LigneSFR</a>&gt;</dt>
+    <dd><p>Liste des lignes SFR désérialisées.
+Retourne une liste vide en cas d'erreur (fichier manquant, format invalide, déchiffrement échoué, etc.).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_ChargerLignesSFR_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Suit la même logique que <a class="xref" href="PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String_">ChargerDonneesJSON(string, string)</a> 
+mais pour les lignes SFR avec leurs codes de sécurité.
+</p>
+<p>
+La méthode est robuste et ne lève jamais d'exception pour éviter les plantages au démarrage.
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_DataManager_ExporterExcel_" data-uid="PhoneManager.Models.DataManager.ExporterExcel*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_ExporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_" data-uid="PhoneManager.Models.DataManager.ExporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)">
+  ExporterExcel(List&lt;LigneSFR&gt;, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L449"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Exporte la liste actuelle des lignes SFR vers un nouveau fichier Excel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ExporterExcel(List&lt;LigneSFR&gt; lstLigneSFR, string chemin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lstLigneSFR</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PhoneManager.Models.LigneSFR.html">LigneSFR</a>&gt;</dt>
+    <dd><p>Liste des lignes SFR à exporter.</p>
+</dd>
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin de destination choisi par l'utilisateur.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_ExporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Crée un fichier .xlsx avec une feuille nommée "Export Lignes" contenant :
+<ul><li>En-têtes : Ligne, Nom, Prénom, Appareil, Mail, Statut, IMEI, PIN1, PIN2, PUK1, PUK2</li><li>Données : Une ligne par objet <a class="xref" href="PhoneManager.Models.LigneSFR.html">LigneSFR</a></li></ul>
+
+<p>
+Processus :
+<ol><li>Crée un nouveau classeur Excel</li><li>Ajoute une feuille nommée "Export Lignes"</li><li>Écrit les en-têtes sur la première ligne</li><li>Écrit les données ligne par ligne</li><li>Sauvegarde le fichier à l'emplacement spécifié</li></ol>
+
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Le fichier est déjà ouvert dans Excel ou un autre logiciel. Fermer le fichier et réessayer.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd><p>Erreur lors de la création ou l'écriture du fichier Excel.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="PhoneManager_Models_DataManager_ImporterExcel_" data-uid="PhoneManager.Models.DataManager.ImporterExcel*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_ImporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_" data-uid="PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)">
+  ImporterExcel(List&lt;LigneSFR&gt;, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L360"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Importe les données des lignes SFR depuis un fichier Excel (.xlsx).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ImporterExcel(List&lt;LigneSFR&gt; lstLigneSFR, string chemin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lstLigneSFR</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PhoneManager.Models.LigneSFR.html">LigneSFR</a>&gt;</dt>
+    <dd><p>Liste à remplir avec les lignes importées (vidée au préalable).</p>
+</dd>
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin complet du fichier source sélectionné par l'utilisateur.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_ImporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Utilise un mapping dynamique pour trouver les colonnes par leur nom en-tête. Cette approche 
+rend la méthode flexible face aux réorganisations de colonnes dans le fichier source.
+</p>
+<p>
+Les colonnes recherchées sont :
+<ul><li>Référence</li><li>Nom, Prénom</li><li>Terminal communiquant</li><li>E-mail</li><li>Statut Ligne</li><li>IMEI communiquant</li><li>PIN 1, PIN 2, PUK 1, PUK 2</li></ul>
+
+<p>
+Si une colonne est manquante, une valeur vide est utilisée pour la colonne manquante.
+</p>
+<p>
+Processus :
+<ol><li>Vide la liste mémoire avant l'import</li><li>Crée un dictionnaire nom_colonne -&gt; numéro_colonne</li><li>Parcourt toutes les lignes de données (à partir de la ligne 2)</li><li>Crée une instance <a class="xref" href="PhoneManager.Models.LigneSFR.html">LigneSFR</a> pour chaque ligne</li></ol>
+
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd><p>Erreur lors de la lecture ou du traitement du fichier Excel (format invalide, fichier corrompu, etc.).</p>
+</dd>
+  </dl>
+
+
+
+  <a id="PhoneManager_Models_DataManager_Sauvegarder_" data-uid="PhoneManager.Models.DataManager.Sauvegarder*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String_" data-uid="PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)">
+  Sauvegarder(List&lt;Telephone&gt;, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sérialise la liste des téléphones au format JSON et l'écrit dans un fichier chiffré.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Sauvegarder(List&lt;Telephone&gt; liste, string chemin, string password)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>liste</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PhoneManager.Models.Telephone.html">Telephone</a>&gt;</dt>
+    <dd><p>Liste des téléphones (mobiles et fixes) à sauvegarder.</p>
+</dd>
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin complet du fichier de destination (ex: &quot;data.json&quot;).</p>
+</dd>
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe pour chiffrer les données.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Cette méthode est appelée après chaque modification critique (Ajout, Suppression, Édition).
+</p>
+<p>
+Processus :
+<ol><li>Sérialise la liste en JSON avec formatage indentée (lisibilité)</li><li>Chiffre le JSON via <a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_">Encrypt(string, string)</a></li><li>Écrit le contenu chiffré dans le fichier</li></ol>
+
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Erreur lors de l'écriture du fichier.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Permissions insuffisantes pour écrire le fichier.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="PhoneManager_Models_DataManager_SauvegarderLignesSFR_" data-uid="PhoneManager.Models.DataManager.SauvegarderLignesSFR*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_SauvegarderLignesSFR_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_System_String_" data-uid="PhoneManager.Models.DataManager.SauvegarderLignesSFR(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String,System.String)">
+  SauvegarderLignesSFR(List&lt;LigneSFR&gt;, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sérialise la liste des lignes SFR au format JSON et l'écrit dans un fichier chiffré.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SauvegarderLignesSFR(List&lt;LigneSFR&gt; liste, string chemin, string password)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>liste</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PhoneManager.Models.LigneSFR.html">LigneSFR</a>&gt;</dt>
+    <dd><p>Liste des lignes SFR à sauvegarder.</p>
+</dd>
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin complet du fichier de destination (ex: &quot;sfr.json&quot;).</p>
+</dd>
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe pour chiffrer les données.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_SauvegarderLignesSFR_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Cette méthode est appelée après chaque import depuis Excel et à la fermeture de l'application.
+</p>
+<p>
+Suit le même processus que <a class="xref" href="PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String_">Sauvegarder(List&lt;Telephone&gt;, string, string)</a>
+mais pour la gestion des lignes SFR avec leurs codes de sécurité (PIN, PUK, IMEI).
+</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Erreur lors de l'écriture du fichier.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Permissions insuffisantes pour écrire le fichier.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="PhoneManager_Models_DataManager_SauvegarderPassword_" data-uid="PhoneManager.Models.DataManager.SauvegarderPassword*"></a>
+
+  <h3 id="PhoneManager_Models_DataManager_SauvegarderPassword_System_String_System_String_" data-uid="PhoneManager.Models.DataManager.SauvegarderPassword(System.String,System.String)">
+  SauvegarderPassword(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sauvegarde le hash du mot de passe administrateur dans un fichier de configuration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SauvegarderPassword(string chemin, string hashedPassword)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>chemin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chemin du fichier de stockage du hash du mot de passe.</p>
+</dd>
+    <dt><code>hashedPassword</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Hash du mot de passe généré par <a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_">HashPassword(string, string)</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_DataManager_SauvegarderPassword_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Stocker uniquement le hash garantit que le mot de passe d'origine n'est jamais sauvegardé en clair.
+Le fichier doit être protégé en lecture seule pour éviter les modifications non autorisées.
+</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Le chemin spécifié est null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>Argument incorrect lors de la sauvegarde.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception">PathTooLongException</a></dt>
+    <dd><p>Le chemin ou le nom de fichier dépasse la longueur maximale.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.directorynotfoundexception">DirectoryNotFoundException</a></dt>
+    <dd><p>Le répertoire parent n'existe pas.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Erreur lors de l'accès au fichier.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Permissions insuffisantes pour écrire le fichier.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/DataManager.cs/#L38" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

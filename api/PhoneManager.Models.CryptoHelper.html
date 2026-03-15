@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CryptoHelper | Documentation Technique - Gestion de Parc </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CryptoHelper | Documentation Technique - Gestion de Parc ">
+      
+      <meta name="description" content="Classe utilitaire statique pour g&#233;rer le chiffrement, le d&#233;chiffrement et le hachage des donn&#233;es.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Corazon6603/PhoneManager/new/master/apiSpec/new?filename=PhoneManager_Models_CryptoHelper.md&amp;value=---%0Auid%3A%20PhoneManager.Models.CryptoHelper%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="PhoneManager">
+            PhoneManager
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PhoneManager.Models.CryptoHelper">
+
+
+
+  <h1 id="PhoneManager_Models_CryptoHelper" data-uid="PhoneManager.Models.CryptoHelper" class="text-break">
+Class CryptoHelper  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="PhoneManager.html">PhoneManager</a>.<a class="xref" href="PhoneManager.Models.html">Models</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PhoneManager.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Classe utilitaire statique pour gérer le chiffrement, le déchiffrement et le hachage des données.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class CryptoHelper</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CryptoHelper</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="PhoneManager_Models_CryptoHelper_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+Utilise l'algorithme AES (Advanced Encryption Standard) pour chiffrer les fichiers JSON 
+afin qu'ils ne soient pas lisibles directement. Les mots de passe sont hachés via SHA256 avec salt aléatoire.
+</p>
+<p>
+Fonctionnalités principales :
+<ul><li><a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_">Encrypt(string, string)</a> : Chiffre du contenu avec une clé dérivée du mot de passe</li><li><a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String_">Decrypt(string, string)</a> : Déchiffre le contenu</li><li><a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_">HashPassword(string, string)</a> : Hache le mot de passe avec SHA256 + salt</li><li><a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_">CheckPassword(string, string)</a> : Vérifie un mot de passe contre son hash</li></ul>
+
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PhoneManager_Models_CryptoHelper_CheckPassword_" data-uid="PhoneManager.Models.CryptoHelper.CheckPassword*"></a>
+
+  <h3 id="PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_" data-uid="PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)">
+  CheckPassword(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L204"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Vérifie qu'un mot de passe correspond à son hash stocké précédemment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CheckPassword(string filePassword, string userPassword)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>filePassword</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Hash stocké au format : [salt (32 caractères hex)] + [hash (64 caractères hex)].</p>
+</dd>
+    <dt><code>userPassword</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe saisi par l'utilisateur à vérifier.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>true si le mot de passe correspond au hash ; false sinon.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Utilise le salt stocké dans le hash pour hacher le mot de passe utilisateur 
+et compare les résultats. Retourne false en cas d'exception (format invalide, etc.).
+</p>
+<p>
+Cette approche offre une sécurité renforcée grâce au salt unique par enregistrement.
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_CryptoHelper_Decrypt_" data-uid="PhoneManager.Models.CryptoHelper.Decrypt*"></a>
+
+  <h3 id="PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String_" data-uid="PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)">
+  Decrypt(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Déchiffre un texte au format hexadécimal produit par <a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_">Encrypt(string, string)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string Decrypt(string password, string texte)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe utilisé lors du chiffrement.</p>
+</dd>
+    <dt><code>texte</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chaîne hexadécimale contenant l'IV (premiers 32 caractères) et le texte chiffré.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Texte en clair déchiffré.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Extrait l'IV des 32 premiers caractères hexadécimaux, puis déchiffre le reste.
+</p>
+<p>
+Si le mot de passe est incorrect ou le format invalide, lève une <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.cryptography.cryptographicexception">CryptographicException</a>.
+</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></dt>
+    <dd><p>Le format hexadécimal du texte est invalide.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.cryptography.cryptographicexception">CryptographicException</a></dt>
+    <dd><p>Le déchiffrement a échoué (mot de passe incorrect probable).</p>
+</dd>
+  </dl>
+
+
+
+  <a id="PhoneManager_Models_CryptoHelper_Encrypt_" data-uid="PhoneManager.Models.CryptoHelper.Encrypt*"></a>
+
+  <h3 id="PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_" data-uid="PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)">
+  Encrypt(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Chiffre un texte en clair avec l'algorithme AES en utilisant une clé dérivée du mot de passe.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string Encrypt(string password, string texte)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe servant de base à la génération de la clé de chiffrement.</p>
+</dd>
+    <dt><code>texte</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Texte à chiffrer (contenu JSON typiquement).</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chaîne hexadécimale contenant l'IV suivi du texte chiffré.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+L'algorithme fonctionne ainsi :
+<ol><li>Génère une clé AES 256 bits à partir du mot de passe (SHA256)</li><li>Génère un IV aléatoire de 16 octets</li><li>Chiffre le texte via AES en mode CBC</li><li>Concatène l'IV avec le contenu chiffré et encode en hexadécimal</li></ol>
+
+<p>
+Le format retourné est : [IV en hex - 32 caractères] + [texte chiffré en hex].
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_CryptoHelper_GenerateIV_" data-uid="PhoneManager.Models.CryptoHelper.GenerateIV*"></a>
+
+  <h3 id="PhoneManager_Models_CryptoHelper_GenerateIV" data-uid="PhoneManager.Models.CryptoHelper.GenerateIV">
+  GenerateIV()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L267"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Génère un vecteur d'initialisation (IV) aléatoire pour AES.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] GenerateIV()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd><p>Tableau de 16 octets (128 bits) contenant des valeurs aléatoires cryptographiquement sécurisées.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_CryptoHelper_GenerateIV_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Chaque appel produit un nouvel IV unique, ce qui est essentiel pour la sécurité :
+<ul><li>Chiffrer deux fois le même texte avec le même mot de passe produit des résultats différents</li><li>Empêche les attaques par analyse de motifs</li></ul>
+
+<p>
+L'IV est stocké en début du résultat chiffré pour pouvoir le récupérer lors du déchiffrement.
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_CryptoHelper_GetKeyFromPassword_" data-uid="PhoneManager.Models.CryptoHelper.GetKeyFromPassword*"></a>
+
+  <h3 id="PhoneManager_Models_CryptoHelper_GetKeyFromPassword_System_String_" data-uid="PhoneManager.Models.CryptoHelper.GetKeyFromPassword(System.String)">
+  GetKeyFromPassword(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L240"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Génère une clé de chiffrement AES (256 bits) à partir d'un mot de passe via SHA256.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] GetKeyFromPassword(string password)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe en clair.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd><p>Tableau de 32 octets (256 bits) représentant la clé AES.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_CryptoHelper_GetKeyFromPassword_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Utilisé en interne pour dériver une clé de chiffrement déterministe depuis le mot de passe.
+Le même mot de passe produit toujours la même clé.
+</p>
+<p>
+Note : Cette approche sans salt est appropriée ici car l'IV fourni aléatoirement 
+offre la propriété de non-déterminisme requise pour la sécurité du chiffrement par bloc.
+</p>
+</div>
+
+
+
+
+  <a id="PhoneManager_Models_CryptoHelper_HashPassword_" data-uid="PhoneManager.Models.CryptoHelper.HashPassword*"></a>
+
+  <h3 id="PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_" data-uid="PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)">
+  HashPassword(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transforme un mot de passe en clair en sa représentation hachée et salée via SHA256.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string HashPassword(string password, string saltHex = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>password</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mot de passe à hacher. Si null ou vide, retourne une chaîne vide.</p>
+</dd>
+    <dt><code>saltHex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Salt en format hexadécimal. Si null ou vide, un salt aléatoire de 16 octets est généré.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Chaîne hexadécimale au format : [salt (32 caractères)] + [hash SHA256 (64 caractères)].
+Retourne une chaîne vide si le mot de passe est null ou vide, ou en cas d'erreur.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Le processus fonctionne ainsi :
+<ol><li>Génère ou récupère le salt (16 octets)</li><li>Concatène le salt et le mot de passe (UTF-8)</li><li>Hache la concaténation via SHA256</li><li>Retourne salt + hash en format hexadécimal</li></ol>
+
+<p>
+Le salt aléatoire garantit que deux mêmes mots de passe produisent des hashes différents,
+offrant une meilleure sécurité contre les attaques par dictionnaire.
+</p>
+<p>
+Le format retourné permet la vérification ultérieure via <a class="xref" href="PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_">CheckPassword(string, string)</a>.
+</p>
+</div>
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Corazon6603/PhoneManager/blob/master/Models/CryptoHelper.cs/#L28" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

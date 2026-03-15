@@ -1,0 +1,326 @@
+{
+  "source_base_path": "C:/Users/admin2/source/repos/PhoneManager",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Exceptions.InvalidFixeFormatException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Exceptions.InvalidFixeFormatException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Exceptions.InvalidFixeFormatException",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Exceptions.InvalidFixeFormatException.yml\" sourcestartlinenumber=\"1\">Exception levée lorsqu'un numéro de poste fixe ne respecte pas le format attendu.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Exceptions.InvalidMobileFormatException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Exceptions.InvalidMobileFormatException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Exceptions.InvalidMobileFormatException",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Exceptions.InvalidMobileFormatException.yml\" sourcestartlinenumber=\"1\">Exception levée lorsqu'un numéro de téléphone mobile ne respecte pas le format attendu.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Exceptions.PhoneManagerException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Exceptions.PhoneManagerException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Exceptions.PhoneManagerException",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Exceptions.PhoneManagerException.yml\" sourcestartlinenumber=\"1\">Exception personnalisée pour les erreurs de règles de gestion de l'application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Exceptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Exceptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Exceptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Form1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Form1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Form1",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Form1.yml\" sourcestartlinenumber=\"1\">Fenêtre principale de gestion du parc téléphonique.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.CryptoHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.CryptoHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models.CryptoHelper",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Models.CryptoHelper.yml\" sourcestartlinenumber=\"1\">Classe utilitaire statique pour gérer le chiffrement, le déchiffrement et le hachage des données.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.DataManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.DataManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models.DataManager",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Models.DataManager.yml\" sourcestartlinenumber=\"1\">Classe utilitaire statique pour gérer la persistance des données de l'application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.LigneSFR.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.LigneSFR.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models.LigneSFR",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Models.LigneSFR.yml\" sourcestartlinenumber=\"1\">Représente une ligne SFR (fournisseur de services télécom) avec ses informations d'abonnement.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.Telephone.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.Telephone.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models.Telephone",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Models.Telephone.yml\" sourcestartlinenumber=\"1\">Classe de base abstraite pour tous les équipements téléphoniques.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.TelephoneFixe.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.TelephoneFixe.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models.TelephoneFixe",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Models.TelephoneFixe.yml\" sourcestartlinenumber=\"1\">Représente un téléphone fixe de bureau.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.TelephoneMobile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.TelephoneMobile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models.TelephoneMobile",
+      "Summary": "<p sourcefile=\"api/PhoneManager.Models.TelephoneMobile.yml\" sourcestartlinenumber=\"1\">Représente un téléphone mobile avec une carte SIM.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.Models.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.Models.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.Models",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.View.FormAddFixe.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.View.FormAddFixe.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.View.FormAddFixe",
+      "Summary": "<p sourcefile=\"api/PhoneManager.View.FormAddFixe.yml\" sourcestartlinenumber=\"1\">Fenêtre d'ajout d'un téléphone fixe.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.View.FormAddMobile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.View.FormAddMobile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.View.FormAddMobile",
+      "Summary": "<p sourcefile=\"api/PhoneManager.View.FormAddMobile.yml\" sourcestartlinenumber=\"1\">Fenêtre d'ajout d'un téléphone mobile.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.View.FormPassword.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.View.FormPassword.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.View.FormPassword",
+      "Summary": "<p sourcefile=\"api/PhoneManager.View.FormPassword.yml\" sourcestartlinenumber=\"1\">Fenêtre d'authentification et d'inscription pour l'application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.View.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.View.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager.View",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PhoneManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PhoneManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PhoneManager",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/introduction.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/introduction.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
