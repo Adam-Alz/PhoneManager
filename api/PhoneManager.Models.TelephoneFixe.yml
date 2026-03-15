@@ -25,14 +25,15 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: TelephoneFixe
     path: Models/TelephoneFixe.cs
-    startLine: 8
+    startLine: 12
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: >-
-    Représente un téléphone fixe de bureau.
+  summary: Représente un téléphone fixe de bureau.
+  remarks: >-
+    Hérite de <xref href="PhoneManager.Models.Telephone" data-throw-if-not-resolved="false"></xref>.
 
-    Hérite de la classe <xref href="PhoneManager.Models.Telephone" data-throw-if-not-resolved="false"></xref>.
+    Identifié par un numéro de poste interne (4 chiffres : 0000 à 9999).
   example: []
   syntax:
     content: 'public class TelephoneFixe : Telephone'
@@ -72,11 +73,11 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: IdPoste
     path: Models/TelephoneFixe.cs
-    startLine: 13
+    startLine: 17
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: 'Numéro interne du poste (ex: 7126).'
+  summary: Numéro interne du poste (0000 à 9999).
   example: []
   syntax:
     content: public int IdPoste { get; set; }
@@ -103,14 +104,11 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: TypeAffichage
     path: Models/TelephoneFixe.cs
-    startLine: 15
+    startLine: 22
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: >-
-    Propriété virtuelle indiquant le type d'appareil (ex: "Mobile" ou "Fixe").
-
-    Utilisée pour l'affichage dans le DataGridView.
+  summary: "Type d'appareil : toujours \"Fixe\"."
   example: []
   syntax:
     content: >-
@@ -148,11 +146,11 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: NumeroAffichage
     path: Models/TelephoneFixe.cs
-    startLine: 18
+    startLine: 28
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Numéro de téléphone formaté pour l'affichage.
+  summary: 'Numéro du poste formaté sur 4 chiffres (ex: "0126", "7126").'
   example: []
   syntax:
     content: >-
@@ -190,10 +188,12 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: Models/TelephoneFixe.cs
-    startLine: 21
+    startLine: 34
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Constructeur paramétré sans argument pour la désérialisation JSON.
+  example: []
   syntax:
     content: public TelephoneFixe()
     content.vb: Public Sub New()
@@ -219,29 +219,34 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: Models/TelephoneFixe.cs
-    startLine: 30
+    startLine: 47
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Initialise un nouveau téléphone fixe.
+  summary: Initialise un nouveau téléphone fixe avec validation du numéro de poste.
+  remarks: Valide que le numéro de poste respecte le format attendu avant de créer l'instance.
   example: []
   syntax:
     content: public TelephoneFixe(int idPoste, string nom, string prenom, string mail)
     parameters:
     - id: idPoste
       type: System.Int32
-      description: Numéro court du poste
+      description: Numéro du poste (0000 à 9999).
     - id: nom
       type: System.String
-      description: Nom de l'utilisateur
+      description: Nom de l'utilisateur.
     - id: prenom
       type: System.String
-      description: Prénom de l'utilisateur
+      description: Prénom de l'utilisateur.
     - id: mail
       type: System.String
-      description: Email de l'utilisateur
+      description: Email professionnel de l'utilisateur.
     content.vb: Public Sub New(idPoste As Integer, nom As String, prenom As String, mail As String)
   overload: PhoneManager.Models.TelephoneFixe.#ctor*
+  exceptions:
+  - type: PhoneManager.Exceptions.InvalidFixeFormatException
+    commentId: T:PhoneManager.Exceptions.InvalidFixeFormatException
+    description: Le numéro de poste n'est pas dans la plage 0000-9999.
   nameWithType.vb: TelephoneFixe.New(Integer, String, String, String)
   fullName.vb: PhoneManager.Models.TelephoneFixe.New(Integer, String, String, String)
   name.vb: New(Integer, String, String, String)
@@ -263,17 +268,17 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: ToString
     path: Models/TelephoneFixe.cs
-    startLine: 37
+    startLine: 59
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Returns a string that represents the current object.
+  summary: Représentation textuelle du téléphone fixe.
   example: []
   syntax:
     content: public override string ToString()
     return:
       type: System.String
-      description: A string that represents the current object.
+      description: 'Chaîne au format "Fixe - [Nom] [Prénom] (Poste: [numéro])".'
     content.vb: Public Overrides Function ToString() As String
   overridden: System.Object.ToString
   overload: PhoneManager.Models.TelephoneFixe.ToString*
@@ -632,6 +637,12 @@ references:
   nameWithType.vb: TelephoneFixe.New
   fullName.vb: PhoneManager.Models.TelephoneFixe.New
   name.vb: New
+- uid: PhoneManager.Exceptions.InvalidFixeFormatException
+  commentId: T:PhoneManager.Exceptions.InvalidFixeFormatException
+  href: PhoneManager.Exceptions.InvalidFixeFormatException.html
+  name: InvalidFixeFormatException
+  nameWithType: InvalidFixeFormatException
+  fullName: PhoneManager.Exceptions.InvalidFixeFormatException
 - uid: System.Object.ToString
   commentId: M:System.Object.ToString
   parent: System.Object

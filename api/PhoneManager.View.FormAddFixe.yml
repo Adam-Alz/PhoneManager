@@ -25,6 +25,12 @@ items:
   assemblies:
   - PhoneManager
   namespace: PhoneManager.View
+  summary: Fenêtre d'ajout d'un téléphone fixe.
+  remarks: >-
+    Permet à l'utilisateur de saisir les informations d'un nouveau poste fixe
+
+    (numéro de poste, nom, prénom, email) et de l'ajouter au parc.
+  example: []
   syntax:
     content: 'public class FormAddFixe : Form, IDropTarget, ISynchronizeInvoke, IWin32Window, IBindableComponent, IComponent, IDisposable, IContainerControl'
     content.vb: Public Class FormAddFixe Inherits Form Implements IDropTarget, ISynchronizeInvoke, IWin32Window, IBindableComponent, IComponent, IDisposable, IContainerControl
@@ -578,15 +584,18 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: View/FormAddFixe.cs
-    startLine: 16
+    startLine: 32
   assemblies:
   - PhoneManager
   namespace: PhoneManager.View
+  summary: Initialise la fenêtre d'ajout de téléphone fixe.
+  example: []
   syntax:
     content: public FormAddFixe(Form1 parent)
     parameters:
     - id: parent
       type: PhoneManager.Form1
+      description: Fenêtre principale <xref href="PhoneManager.Form1" data-throw-if-not-resolved="false"></xref> parent.
     content.vb: Public Sub New(parent As Form1)
   overload: PhoneManager.View.FormAddFixe.#ctor*
   nameWithType.vb: FormAddFixe.New(Form1)
@@ -11477,6 +11486,13 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: PhoneManager.Form1
+  commentId: T:PhoneManager.Form1
+  parent: PhoneManager
+  href: PhoneManager.Form1.html
+  name: Form1
+  nameWithType: Form1
+  fullName: PhoneManager.Form1
 - uid: PhoneManager.View.FormAddFixe.#ctor*
   commentId: Overload:PhoneManager.View.FormAddFixe.#ctor
   href: PhoneManager.View.FormAddFixe.html#PhoneManager_View_FormAddFixe__ctor_PhoneManager_Form1_
@@ -11486,13 +11502,6 @@ references:
   nameWithType.vb: FormAddFixe.New
   fullName.vb: PhoneManager.View.FormAddFixe.New
   name.vb: New
-- uid: PhoneManager.Form1
-  commentId: T:PhoneManager.Form1
-  parent: PhoneManager
-  href: PhoneManager.Form1.html
-  name: Form1
-  nameWithType: Form1
-  fullName: PhoneManager.Form1
 - uid: PhoneManager
   commentId: N:PhoneManager
   href: PhoneManager.html

@@ -6,7 +6,7 @@ items:
   parent: PhoneManager.Models
   children:
   - PhoneManager.Models.TelephoneMobile.#ctor
-  - PhoneManager.Models.TelephoneMobile.#ctor(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
+  - PhoneManager.Models.TelephoneMobile.#ctor(System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
   - PhoneManager.Models.TelephoneMobile.Ligne
   - PhoneManager.Models.TelephoneMobile.NumeroAffichage
   - PhoneManager.Models.TelephoneMobile.TypeAffichage
@@ -24,14 +24,15 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: TelephoneMobile
     path: Models/TelephoneMobile.cs
-    startLine: 8
+    startLine: 12
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: >-
-    Représente un téléphone mobile avec une carte SIM associée.
+  summary: Représente un téléphone mobile avec une carte SIM.
+  remarks: >-
+    Hérite de <xref href="PhoneManager.Models.Telephone" data-throw-if-not-resolved="false"></xref>.
 
-    Hérite de la classe <xref href="PhoneManager.Models.Telephone" data-throw-if-not-resolved="false"></xref>.
+    Identifié par un numéro de ligne (06 ou 07 + 8 chiffres = 10 chiffres total).
   example: []
   syntax:
     content: 'public class TelephoneMobile : Telephone'
@@ -72,21 +73,22 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Ligne
     path: Models/TelephoneMobile.cs
-    startLine: 14
+    startLine: 21
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: >-
-    Numéro de la ligne mobile (ex: 0612345678).
+  summary: Numéro de la ligne mobile stocké sans le 0 initial (9 chiffres).
+  remarks: >-
+    Exemples : 612345678 (pour 06 12 34 56 78) ou 712345678 (pour 07 12 34 56 78).
 
-    Stocké en entier, mais affiché avec formatage via NumeroAffichage.
+    Affiché formaté via <xref href="PhoneManager.Models.TelephoneMobile.NumeroAffichage" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
-    content: public int Ligne { get; set; }
+    content: public long Ligne { get; set; }
     parameters: []
     return:
-      type: System.Int32
-    content.vb: Public Property Ligne As Integer
+      type: System.Int64
+    content.vb: Public Property Ligne As Long
   overload: PhoneManager.Models.TelephoneMobile.Ligne*
 - uid: PhoneManager.Models.TelephoneMobile.TypeAffichage
   commentId: P:PhoneManager.Models.TelephoneMobile.TypeAffichage
@@ -106,14 +108,11 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: TypeAffichage
     path: Models/TelephoneMobile.cs
-    startLine: 16
+    startLine: 26
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: >-
-    Propriété virtuelle indiquant le type d'appareil (ex: "Mobile" ou "Fixe").
-
-    Utilisée pour l'affichage dans le DataGridView.
+  summary: "Type d'appareil : toujours \"Mobile\"."
   example: []
   syntax:
     content: >-
@@ -151,11 +150,11 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: NumeroAffichage
     path: Models/TelephoneMobile.cs
-    startLine: 19
+    startLine: 32
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Numéro de téléphone formaté pour l'affichage.
+  summary: "Numéro de la ligne formaté pour l'affichage (ex: \"06 12 34 56 78\")."
   example: []
   syntax:
     content: >-
@@ -193,10 +192,12 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: Models/TelephoneMobile.cs
-    startLine: 22
+    startLine: 38
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Constructeur paramétré sans argument pour la désérialisation JSON.
+  example: []
   syntax:
     content: public TelephoneMobile()
     content.vb: Public Sub New()
@@ -204,16 +205,16 @@ items:
   nameWithType.vb: TelephoneMobile.New()
   fullName.vb: PhoneManager.Models.TelephoneMobile.New()
   name.vb: New()
-- uid: PhoneManager.Models.TelephoneMobile.#ctor(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
-  commentId: M:PhoneManager.Models.TelephoneMobile.#ctor(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
-  id: '#ctor(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.String)'
+- uid: PhoneManager.Models.TelephoneMobile.#ctor(System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
+  commentId: M:PhoneManager.Models.TelephoneMobile.#ctor(System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
+  id: '#ctor(System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)'
   parent: PhoneManager.Models.TelephoneMobile
   langs:
   - csharp
   - vb
-  name: TelephoneMobile(int, string, string, string, string, string, string, string)
-  nameWithType: TelephoneMobile.TelephoneMobile(int, string, string, string, string, string, string, string)
-  fullName: PhoneManager.Models.TelephoneMobile.TelephoneMobile(int, string, string, string, string, string, string, string)
+  name: TelephoneMobile(long, string, string, string, string, string, string, string)
+  nameWithType: TelephoneMobile.TelephoneMobile(long, string, string, string, string, string, string, string)
+  fullName: PhoneManager.Models.TelephoneMobile.TelephoneMobile(long, string, string, string, string, string, string, string)
   type: Constructor
   source:
     remote:
@@ -222,44 +223,59 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: Models/TelephoneMobile.cs
-    startLine: 35
+    startLine: 59
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Constructeur complet pour un téléphone mobile.
+  summary: Initialise un nouveau téléphone mobile avec validation du numéro et des données.
+  remarks: >-
+    Validations appliquées :
+
+    - Le numéro doit être positif
+
+    - Doit commencer par 6 ou 7
+
+    - Doit avoir exactement 9 chiffres
   example: []
   syntax:
-    content: public TelephoneMobile(int ligne, string nom, string prenom, string modele, string responsable, string dateEmprunt, string etat, string mail)
+    content: public TelephoneMobile(long ligne, string nom, string prenom, string modele, string responsable, string dateEmprunt, string etat, string mail)
     parameters:
     - id: ligne
-      type: System.Int32
-      description: Numéro de la ligne (sans le 0 initial si int)
+      type: System.Int64
+      description: 'Numéro de la ligne sans le 0 initial (9 chiffres : commençant par 6 ou 7).'
     - id: nom
       type: System.String
-      description: Nom du propriétaire
+      description: Nom du propriétaire.
     - id: prenom
       type: System.String
-      description: Prénom du propriétaire
+      description: Prénom du propriétaire.
     - id: modele
       type: System.String
-      description: Modèle du smartphone
+      description: 'Modèle du smartphone (ex: "iPhone 14", "Samsung Galaxy S23").'
     - id: responsable
       type: System.String
-      description: Responsable technique ayant validé le prêt
+      description: Nom du responsable ayant validé l'affectation.
     - id: dateEmprunt
       type: System.String
-      description: Date de début du prêt
+      description: "Date d'affectation (format : \"dd-MM-yyyy\")."
     - id: etat
       type: System.String
-      description: État physique de l'appareil
+      description: "État physique de l'appareil (ex: \"Neuf\", \"Bon\", \"Endommagé\")."
     - id: mail
       type: System.String
-      description: Email du propriétaire
-    content.vb: Public Sub New(ligne As Integer, nom As String, prenom As String, modele As String, responsable As String, dateEmprunt As String, etat As String, mail As String)
+      description: Email professionnel du propriétaire.
+    content.vb: Public Sub New(ligne As Long, nom As String, prenom As String, modele As String, responsable As String, dateEmprunt As String, etat As String, mail As String)
   overload: PhoneManager.Models.TelephoneMobile.#ctor*
-  nameWithType.vb: TelephoneMobile.New(Integer, String, String, String, String, String, String, String)
-  fullName.vb: PhoneManager.Models.TelephoneMobile.New(Integer, String, String, String, String, String, String, String)
-  name.vb: New(Integer, String, String, String, String, String, String, String)
+  exceptions:
+  - type: System.ArgumentOutOfRangeException
+    commentId: T:System.ArgumentOutOfRangeException
+    description: Le numéro de ligne est négatif.
+  - type: PhoneManager.Exceptions.InvalidMobileFormatException
+    commentId: T:PhoneManager.Exceptions.InvalidMobileFormatException
+    description: Le numéro ne commence pas par 6 ou 7, ou n'a pas exactement 9 chiffres.
+  nameWithType.vb: TelephoneMobile.New(Long, String, String, String, String, String, String, String)
+  fullName.vb: PhoneManager.Models.TelephoneMobile.New(Long, String, String, String, String, String, String, String)
+  name.vb: New(Long, String, String, String, String, String, String, String)
 references:
 - uid: PhoneManager.Models.Telephone
   commentId: T:PhoneManager.Models.Telephone
@@ -576,23 +592,29 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: PhoneManager.Models.TelephoneMobile.NumeroAffichage
+  commentId: P:PhoneManager.Models.TelephoneMobile.NumeroAffichage
+  href: PhoneManager.Models.TelephoneMobile.html#PhoneManager_Models_TelephoneMobile_NumeroAffichage
+  name: NumeroAffichage
+  nameWithType: TelephoneMobile.NumeroAffichage
+  fullName: PhoneManager.Models.TelephoneMobile.NumeroAffichage
 - uid: PhoneManager.Models.TelephoneMobile.Ligne*
   commentId: Overload:PhoneManager.Models.TelephoneMobile.Ligne
   href: PhoneManager.Models.TelephoneMobile.html#PhoneManager_Models_TelephoneMobile_Ligne
   name: Ligne
   nameWithType: TelephoneMobile.Ligne
   fullName: PhoneManager.Models.TelephoneMobile.Ligne
-- uid: System.Int32
-  commentId: T:System.Int32
+- uid: System.Int64
+  commentId: T:System.Int64
   parent: System
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.int32
-  name: int
-  nameWithType: int
-  fullName: int
-  nameWithType.vb: Integer
-  fullName.vb: Integer
-  name.vb: Integer
+  href: https://learn.microsoft.com/dotnet/api/system.int64
+  name: long
+  nameWithType: long
+  fullName: long
+  nameWithType.vb: Long
+  fullName.vb: Long
+  name.vb: Long
 - uid: PhoneManager.Models.Telephone.TypeAffichage
   commentId: P:PhoneManager.Models.Telephone.TypeAffichage
   parent: PhoneManager.Models.Telephone
@@ -639,3 +661,16 @@ references:
   nameWithType.vb: TelephoneMobile.New
   fullName.vb: PhoneManager.Models.TelephoneMobile.New
   name.vb: New
+- uid: System.ArgumentOutOfRangeException
+  commentId: T:System.ArgumentOutOfRangeException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception
+  name: ArgumentOutOfRangeException
+  nameWithType: ArgumentOutOfRangeException
+  fullName: System.ArgumentOutOfRangeException
+- uid: PhoneManager.Exceptions.InvalidMobileFormatException
+  commentId: T:PhoneManager.Exceptions.InvalidMobileFormatException
+  href: PhoneManager.Exceptions.InvalidMobileFormatException.html
+  name: InvalidMobileFormatException
+  nameWithType: InvalidMobileFormatException
+  fullName: PhoneManager.Exceptions.InvalidMobileFormatException

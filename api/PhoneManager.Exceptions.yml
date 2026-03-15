@@ -1,0 +1,60 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager.Exceptions
+  commentId: N:PhoneManager.Exceptions
+  id: PhoneManager.Exceptions
+  children:
+  - PhoneManager.Exceptions.InvalidFixeFormatException
+  - PhoneManager.Exceptions.InvalidMobileFormatException
+  - PhoneManager.Exceptions.PhoneManagerException
+  langs:
+  - csharp
+  - vb
+  name: PhoneManager.Exceptions
+  nameWithType: PhoneManager.Exceptions
+  fullName: PhoneManager.Exceptions
+  type: Namespace
+  assemblies:
+  - PhoneManager
+references:
+- uid: PhoneManager.Exceptions.PhoneManagerException
+  commentId: T:PhoneManager.Exceptions.PhoneManagerException
+  parent: PhoneManager.Exceptions
+  href: PhoneManager.Exceptions.PhoneManagerException.html
+  name: PhoneManagerException
+  nameWithType: PhoneManagerException
+  fullName: PhoneManager.Exceptions.PhoneManagerException
+- uid: PhoneManager.Exceptions.InvalidMobileFormatException
+  commentId: T:PhoneManager.Exceptions.InvalidMobileFormatException
+  href: PhoneManager.Exceptions.InvalidMobileFormatException.html
+  name: InvalidMobileFormatException
+  nameWithType: InvalidMobileFormatException
+  fullName: PhoneManager.Exceptions.InvalidMobileFormatException
+- uid: PhoneManager.Exceptions.InvalidFixeFormatException
+  commentId: T:PhoneManager.Exceptions.InvalidFixeFormatException
+  href: PhoneManager.Exceptions.InvalidFixeFormatException.html
+  name: InvalidFixeFormatException
+  nameWithType: InvalidFixeFormatException
+  fullName: PhoneManager.Exceptions.InvalidFixeFormatException
+- uid: PhoneManager.Exceptions
+  commentId: N:PhoneManager.Exceptions
+  href: PhoneManager.html
+  name: PhoneManager.Exceptions
+  nameWithType: PhoneManager.Exceptions
+  fullName: PhoneManager.Exceptions
+  spec.csharp:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Exceptions
+    name: Exceptions
+    href: PhoneManager.Exceptions.html
+  spec.vb:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Exceptions
+    name: Exceptions
+    href: PhoneManager.Exceptions.html

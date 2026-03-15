@@ -5,12 +5,10 @@ items:
   id: Form1
   parent: PhoneManager
   children:
-  - PhoneManager.Form1.#ctor
+  - PhoneManager.Form1.#ctor(System.String)
   - PhoneManager.Form1.AjouterTelephone(PhoneManager.Models.Telephone)
   - PhoneManager.Form1.Dispose(System.Boolean)
   - PhoneManager.Form1.RafraichirGrilleTelephone
-  - PhoneManager.Form1.Sauvegarder
-  - PhoneManager.Form1.SauvegarderLignesSFR
   langs:
   - csharp
   - vb
@@ -29,10 +27,15 @@ items:
   assemblies:
   - PhoneManager
   namespace: PhoneManager
-  summary: >-
-    Fenêtre principale de l'application de gestion de parc téléphonique.
+  summary: Fenêtre principale de gestion du parc téléphonique.
+  remarks: >-
+    <p>
 
-    Gère l'affichage, la persistance des données (JSON) et les imports/exports (Excel).
+    Responsabilités :
+
+    <ul><li>Affichage des téléphones (mobiles et fixes) dans un tableau</li><li>Affichage des lignes SFR importées depuis Excel</li><li>Gestion de l'ajout, suppression et édition de téléphones</li><li>Import/export des données depuis/vers Excel</li><li>Persistance en JSON chiffré via <xref href="PhoneManager.Models.DataManager" data-throw-if-not-resolved="false"></xref></li></ul>
+
+    </p>
   example: []
   syntax:
     content: 'public class Form1 : Form, IDropTarget, ISynchronizeInvoke, IWin32Window, IBindableComponent, IComponent, IDisposable, IContainerControl'
@@ -569,16 +572,16 @@ items:
   - System.Object.GetType
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
-- uid: PhoneManager.Form1.#ctor
-  commentId: M:PhoneManager.Form1.#ctor
-  id: '#ctor'
+- uid: PhoneManager.Form1.#ctor(System.String)
+  commentId: M:PhoneManager.Form1.#ctor(System.String)
+  id: '#ctor(System.String)'
   parent: PhoneManager.Form1
   langs:
   - csharp
   - vb
-  name: Form1()
-  nameWithType: Form1.Form1()
-  fullName: PhoneManager.Form1.Form1()
+  name: Form1(string)
+  nameWithType: Form1.Form1(string)
+  fullName: PhoneManager.Form1.Form1(string)
   type: Constructor
   source:
     remote:
@@ -587,19 +590,23 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: View/Form1.cs
-    startLine: 42
+    startLine: 79
   assemblies:
   - PhoneManager
   namespace: PhoneManager
-  summary: Initialise la fenêtre, configure les tableaux et charge les données existantes.
+  summary: Initialise la fenêtre, configure les tableaux et charge les données.
   example: []
   syntax:
-    content: public Form1()
-    content.vb: Public Sub New()
+    content: public Form1(string password)
+    parameters:
+    - id: password
+      type: System.String
+      description: Mot de passe pour chiffrer/déchiffrer les données.
+    content.vb: Public Sub New(password As String)
   overload: PhoneManager.Form1.#ctor*
-  nameWithType.vb: Form1.New()
-  fullName.vb: PhoneManager.Form1.New()
-  name.vb: New()
+  nameWithType.vb: Form1.New(String)
+  fullName.vb: PhoneManager.Form1.New(String)
+  name.vb: New(String)
 - uid: PhoneManager.Form1.AjouterTelephone(PhoneManager.Models.Telephone)
   commentId: M:PhoneManager.Form1.AjouterTelephone(PhoneManager.Models.Telephone)
   id: AjouterTelephone(PhoneManager.Models.Telephone)
@@ -618,82 +625,20 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: AjouterTelephone
     path: View/Form1.cs
-    startLine: 78
+    startLine: 123
   assemblies:
   - PhoneManager
   namespace: PhoneManager
-  summary: Ajoute un nouveau téléphone à la liste principale.
+  summary: Ajoute un nouveau téléphone à la liste et sauvegarde.
   example: []
   syntax:
     content: public void AjouterTelephone(Telephone tel)
     parameters:
     - id: tel
       type: PhoneManager.Models.Telephone
-      description: L'objet téléphone (Mobile ou Fixe) à ajouter.
+      description: Téléphone à ajouter (Mobile ou Fixe).
     content.vb: Public Sub AjouterTelephone(tel As Telephone)
   overload: PhoneManager.Form1.AjouterTelephone*
-- uid: PhoneManager.Form1.Sauvegarder
-  commentId: M:PhoneManager.Form1.Sauvegarder
-  id: Sauvegarder
-  parent: PhoneManager.Form1
-  langs:
-  - csharp
-  - vb
-  name: Sauvegarder()
-  nameWithType: Form1.Sauvegarder()
-  fullName: PhoneManager.Form1.Sauvegarder()
-  type: Method
-  source:
-    remote:
-      path: View/Form1.cs
-      branch: master
-      repo: https://github.com/Corazon6603/PhoneManager.git
-    id: Sauvegarder
-    path: View/Form1.cs
-    startLine: 87
-  assemblies:
-  - PhoneManager
-  namespace: PhoneManager
-  summary: >-
-    Sérialise la liste des téléphones au format JSON et l'écrit dans le fichier "data.json".
-
-    Cette méthode est appelée après chaque modification critique (Ajout, Suppr, Edit).
-  example: []
-  syntax:
-    content: public void Sauvegarder()
-    content.vb: Public Sub Sauvegarder()
-  overload: PhoneManager.Form1.Sauvegarder*
-- uid: PhoneManager.Form1.SauvegarderLignesSFR
-  commentId: M:PhoneManager.Form1.SauvegarderLignesSFR
-  id: SauvegarderLignesSFR
-  parent: PhoneManager.Form1
-  langs:
-  - csharp
-  - vb
-  name: SauvegarderLignesSFR()
-  nameWithType: Form1.SauvegarderLignesSFR()
-  fullName: PhoneManager.Form1.SauvegarderLignesSFR()
-  type: Method
-  source:
-    remote:
-      path: View/Form1.cs
-      branch: master
-      repo: https://github.com/Corazon6603/PhoneManager.git
-    id: SauvegarderLignesSFR
-    path: View/Form1.cs
-    startLine: 100
-  assemblies:
-  - PhoneManager
-  namespace: PhoneManager
-  summary: >-
-    Sérialise la liste des lignes au format JSON et l'écrit dans le fichier "sfr.json".
-
-    Cette méthode est appelée après chaque import et a la fermeture de l'application.
-  example: []
-  syntax:
-    content: public void SauvegarderLignesSFR()
-    content.vb: Public Sub SauvegarderLignesSFR()
-  overload: PhoneManager.Form1.SauvegarderLignesSFR*
 - uid: PhoneManager.Form1.RafraichirGrilleTelephone
   commentId: M:PhoneManager.Form1.RafraichirGrilleTelephone
   id: RafraichirGrilleTelephone
@@ -712,14 +657,15 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: RafraichirGrilleTelephone
     path: View/Form1.cs
-    startLine: 291
+    startLine: 197
   assemblies:
   - PhoneManager
   namespace: PhoneManager
-  summary: >-
-    Met à jour le tableau des téléphones (Onglet 1).
+  summary: Rafraîchit le tableau des téléphones avec filtre de recherche.
+  remarks: >-
+    Utilise un verrou pour empêcher la sauvegarde automatique lors du chargement.
 
-    Applique le filtre de recherche si du texte est présent.
+    Filtre sur : nom, prénom, numéro, type, email, modèle.
   example: []
   syntax:
     content: public void RafraichirGrilleTelephone()
@@ -762,6 +708,12 @@ items:
   fullName.vb: PhoneManager.Form1.Dispose(Boolean)
   name.vb: Dispose(Boolean)
 references:
+- uid: PhoneManager.Models.DataManager
+  commentId: T:PhoneManager.Models.DataManager
+  href: PhoneManager.Models.DataManager.html
+  name: DataManager
+  nameWithType: DataManager
+  fullName: PhoneManager.Models.DataManager
 - uid: PhoneManager
   commentId: N:PhoneManager
   href: PhoneManager.html
@@ -11596,13 +11548,24 @@ references:
   - name: )
 - uid: PhoneManager.Form1.#ctor*
   commentId: Overload:PhoneManager.Form1.#ctor
-  href: PhoneManager.Form1.html#PhoneManager_Form1__ctor
+  href: PhoneManager.Form1.html#PhoneManager_Form1__ctor_System_String_
   name: Form1
   nameWithType: Form1.Form1
   fullName: PhoneManager.Form1.Form1
   nameWithType.vb: Form1.New
   fullName.vb: PhoneManager.Form1.New
   name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
 - uid: PhoneManager.Form1.AjouterTelephone*
   commentId: Overload:PhoneManager.Form1.AjouterTelephone
   href: PhoneManager.Form1.html#PhoneManager_Form1_AjouterTelephone_PhoneManager_Models_Telephone_
@@ -11638,18 +11601,6 @@ references:
   - uid: PhoneManager.Models
     name: Models
     href: PhoneManager.Models.html
-- uid: PhoneManager.Form1.Sauvegarder*
-  commentId: Overload:PhoneManager.Form1.Sauvegarder
-  href: PhoneManager.Form1.html#PhoneManager_Form1_Sauvegarder
-  name: Sauvegarder
-  nameWithType: Form1.Sauvegarder
-  fullName: PhoneManager.Form1.Sauvegarder
-- uid: PhoneManager.Form1.SauvegarderLignesSFR*
-  commentId: Overload:PhoneManager.Form1.SauvegarderLignesSFR
-  href: PhoneManager.Form1.html#PhoneManager_Form1_SauvegarderLignesSFR
-  name: SauvegarderLignesSFR
-  nameWithType: Form1.SauvegarderLignesSFR
-  fullName: PhoneManager.Form1.SauvegarderLignesSFR
 - uid: PhoneManager.Form1.RafraichirGrilleTelephone*
   commentId: Overload:PhoneManager.Form1.RafraichirGrilleTelephone
   href: PhoneManager.Form1.html#PhoneManager_Form1_RafraichirGrilleTelephone

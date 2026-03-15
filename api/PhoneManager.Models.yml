@@ -5,6 +5,7 @@ items:
   id: PhoneManager.Models
   children:
   - PhoneManager.Models.CryptoHelper
+  - PhoneManager.Models.DataManager
   - PhoneManager.Models.LigneSFR
   - PhoneManager.Models.Telephone
   - PhoneManager.Models.TelephoneFixe
@@ -25,6 +26,12 @@ references:
   name: CryptoHelper
   nameWithType: CryptoHelper
   fullName: PhoneManager.Models.CryptoHelper
+- uid: PhoneManager.Models.DataManager
+  commentId: T:PhoneManager.Models.DataManager
+  href: PhoneManager.Models.DataManager.html
+  name: DataManager
+  nameWithType: DataManager
+  fullName: PhoneManager.Models.DataManager
 - uid: PhoneManager.Models.LigneSFR
   commentId: T:PhoneManager.Models.LigneSFR
   href: PhoneManager.Models.LigneSFR.html

@@ -482,8 +482,9 @@
             Controls.Add(tabControl1);
             MinimumSize = new Size(1084, 431);
             Name = "Form1";
-            Text = "Gestionnaire de Parc Téléphonique v1.0";
+            Text = "Gestionnaire de Parc Téléphonique";
             FormClosing += Form1_FormClosing;
+            Load += Form1_Load;
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgv_telephone).EndInit();
             groupBox2.ResumeLayout(false);

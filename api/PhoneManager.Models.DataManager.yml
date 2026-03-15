@@ -1,0 +1,1317 @@
+### YamlMime:ManagedReference
+items:
+- uid: PhoneManager.Models.DataManager
+  commentId: T:PhoneManager.Models.DataManager
+  id: DataManager
+  parent: PhoneManager.Models
+  children:
+  - PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+  - PhoneManager.Models.DataManager.ChargerHashedPassword(System.String)
+  - PhoneManager.Models.DataManager.ChargerLignesSFR(System.String,System.String)
+  - PhoneManager.Models.DataManager.ExporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  - PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  - PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+  - PhoneManager.Models.DataManager.SauvegarderLignesSFR(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String,System.String)
+  - PhoneManager.Models.DataManager.SauvegarderPassword(System.String,System.String)
+  langs:
+  - csharp
+  - vb
+  name: DataManager
+  nameWithType: DataManager
+  fullName: PhoneManager.Models.DataManager
+  type: Class
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: DataManager
+    path: Models/DataManager.cs
+    startLine: 37
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Classe utilitaire statique pour gérer la persistance des données de l'application.
+  remarks: >-
+    <p>
+
+    Gère la sérialisation/désérialisation en JSON et l'importation/exportation en Excel.
+
+    Les données sont automatiquement chiffrées lors de la sauvegarde et déchiffrées au chargement.
+
+    </p>
+
+    <p>
+
+    Responsabilités principales :
+
+    <ul><li>Sauvegarde et chargement des téléphones (mobiles et fixes)</li><li>Gestion des lignes SFR avec codes de sécurité</li><li>Stockage sécurisé du mot de passe administrateur</li><li>Import/export de données depuis/vers des fichiers Excel</li></ul>
+
+    </p>
+
+    <p>
+
+    Toutes les méthodes sont robustes et retournent des listes vides en cas d'erreur pour éviter 
+
+    que l'application ne plante au démarrage.
+
+    </p>
+  example: []
+  syntax:
+    content: public static class DataManager
+    content.vb: Public Module DataManager
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+  id: Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: Sauvegarder(List<Telephone>, string, string)
+  nameWithType: DataManager.Sauvegarder(List<Telephone>, string, string)
+  fullName: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List<PhoneManager.Models.Telephone>, string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: Sauvegarder
+    path: Models/DataManager.cs
+    startLine: 60
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Sérialise la liste des téléphones au format JSON et l'écrit dans un fichier chiffré.
+  remarks: >-
+    <p>
+
+    Cette méthode est appelée après chaque modification critique (Ajout, Suppression, Édition).
+
+    </p>
+
+    <p>
+
+    Processus :
+
+    <ol><li>Sérialise la liste en JSON avec formatage indentée (lisibilité)</li><li>Chiffre le JSON via <xref href="PhoneManager.Models.CryptoHelper.Encrypt(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref></li><li>Écrit le contenu chiffré dans le fichier</li></ol>
+
+    </p>
+  example: []
+  syntax:
+    content: public static void Sauvegarder(List<Telephone> liste, string chemin, string password)
+    parameters:
+    - id: liste
+      type: System.Collections.Generic.List{PhoneManager.Models.Telephone}
+      description: Liste des téléphones (mobiles et fixes) à sauvegarder.
+    - id: chemin
+      type: System.String
+      description: 'Chemin complet du fichier de destination (ex: "data.json").'
+    - id: password
+      type: System.String
+      description: Mot de passe pour chiffrer les données.
+    content.vb: Public Shared Sub Sauvegarder(liste As List(Of Telephone), chemin As String, password As String)
+  overload: PhoneManager.Models.DataManager.Sauvegarder*
+  exceptions:
+  - type: System.IO.IOException
+    commentId: T:System.IO.IOException
+    description: Erreur lors de l'écriture du fichier.
+  - type: System.UnauthorizedAccessException
+    commentId: T:System.UnauthorizedAccessException
+    description: Permissions insuffisantes pour écrire le fichier.
+  nameWithType.vb: DataManager.Sauvegarder(List(Of Telephone), String, String)
+  fullName.vb: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List(Of PhoneManager.Models.Telephone), String, String)
+  name.vb: Sauvegarder(List(Of Telephone), String, String)
+- uid: PhoneManager.Models.DataManager.SauvegarderLignesSFR(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.SauvegarderLignesSFR(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String,System.String)
+  id: SauvegarderLignesSFR(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String,System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SauvegarderLignesSFR(List<LigneSFR>, string, string)
+  nameWithType: DataManager.SauvegarderLignesSFR(List<LigneSFR>, string, string)
+  fullName: PhoneManager.Models.DataManager.SauvegarderLignesSFR(System.Collections.Generic.List<PhoneManager.Models.LigneSFR>, string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: SauvegarderLignesSFR
+    path: Models/DataManager.cs
+    startLine: 86
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Sérialise la liste des lignes SFR au format JSON et l'écrit dans un fichier chiffré.
+  remarks: >-
+    <p>
+
+    Cette méthode est appelée après chaque import depuis Excel et à la fermeture de l'application.
+
+    </p>
+
+    <p>
+
+    Suit le même processus que <xref href="PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List%7bPhoneManager.Models.Telephone%7d%2cSystem.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref>
+
+    mais pour la gestion des lignes SFR avec leurs codes de sécurité (PIN, PUK, IMEI).
+
+    </p>
+  example: []
+  syntax:
+    content: public static void SauvegarderLignesSFR(List<LigneSFR> liste, string chemin, string password)
+    parameters:
+    - id: liste
+      type: System.Collections.Generic.List{PhoneManager.Models.LigneSFR}
+      description: Liste des lignes SFR à sauvegarder.
+    - id: chemin
+      type: System.String
+      description: 'Chemin complet du fichier de destination (ex: "sfr.json").'
+    - id: password
+      type: System.String
+      description: Mot de passe pour chiffrer les données.
+    content.vb: Public Shared Sub SauvegarderLignesSFR(liste As List(Of LigneSFR), chemin As String, password As String)
+  overload: PhoneManager.Models.DataManager.SauvegarderLignesSFR*
+  exceptions:
+  - type: System.IO.IOException
+    commentId: T:System.IO.IOException
+    description: Erreur lors de l'écriture du fichier.
+  - type: System.UnauthorizedAccessException
+    commentId: T:System.UnauthorizedAccessException
+    description: Permissions insuffisantes pour écrire le fichier.
+  nameWithType.vb: DataManager.SauvegarderLignesSFR(List(Of LigneSFR), String, String)
+  fullName.vb: PhoneManager.Models.DataManager.SauvegarderLignesSFR(System.Collections.Generic.List(Of PhoneManager.Models.LigneSFR), String, String)
+  name.vb: SauvegarderLignesSFR(List(Of LigneSFR), String, String)
+- uid: PhoneManager.Models.DataManager.SauvegarderPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.SauvegarderPassword(System.String,System.String)
+  id: SauvegarderPassword(System.String,System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SauvegarderPassword(string, string)
+  nameWithType: DataManager.SauvegarderPassword(string, string)
+  fullName: PhoneManager.Models.DataManager.SauvegarderPassword(string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: SauvegarderPassword
+    path: Models/DataManager.cs
+    startLine: 111
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Sauvegarde le hash du mot de passe administrateur dans un fichier de configuration.
+  remarks: >-
+    <p>
+
+    Stocker uniquement le hash garantit que le mot de passe d'origine n'est jamais sauvegardé en clair.
+
+    Le fichier doit être protégé en lecture seule pour éviter les modifications non autorisées.
+
+    </p>
+  example: []
+  syntax:
+    content: public static void SauvegarderPassword(string chemin, string hashedPassword)
+    parameters:
+    - id: chemin
+      type: System.String
+      description: Chemin du fichier de stockage du hash du mot de passe.
+    - id: hashedPassword
+      type: System.String
+      description: Hash du mot de passe généré par <xref href="PhoneManager.Models.CryptoHelper.HashPassword(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref>.
+    content.vb: Public Shared Sub SauvegarderPassword(chemin As String, hashedPassword As String)
+  overload: PhoneManager.Models.DataManager.SauvegarderPassword*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Le chemin spécifié est null.
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: Argument incorrect lors de la sauvegarde.
+  - type: System.IO.PathTooLongException
+    commentId: T:System.IO.PathTooLongException
+    description: Le chemin ou le nom de fichier dépasse la longueur maximale.
+  - type: System.IO.DirectoryNotFoundException
+    commentId: T:System.IO.DirectoryNotFoundException
+    description: Le répertoire parent n'existe pas.
+  - type: System.IO.IOException
+    commentId: T:System.IO.IOException
+    description: Erreur lors de l'accès au fichier.
+  - type: System.UnauthorizedAccessException
+    commentId: T:System.UnauthorizedAccessException
+    description: Permissions insuffisantes pour écrire le fichier.
+  nameWithType.vb: DataManager.SauvegarderPassword(String, String)
+  fullName.vb: PhoneManager.Models.DataManager.SauvegarderPassword(String, String)
+  name.vb: SauvegarderPassword(String, String)
+- uid: PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+  id: ChargerDonneesJSON(System.String,System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ChargerDonneesJSON(string, string)
+  nameWithType: DataManager.ChargerDonneesJSON(string, string)
+  fullName: PhoneManager.Models.DataManager.ChargerDonneesJSON(string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: ChargerDonneesJSON
+    path: Models/DataManager.cs
+    startLine: 172
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Tente de lire et désérialiser le fichier de téléphones au démarrage.
+  remarks: >-
+    <p>
+
+    Cette méthode est robuste aux erreurs et ne lève jamais d'exception :
+
+    <ul><li>Fichier manquant : retourne une liste vide</li><li>Fichier protégé en lecture seule : retourne une liste vide</li><li>Format JSON invalide : retourne une liste vide</li><li>Déchiffrement échoué (mauvais mot de passe) : retourne une liste vide</li><li>Contenu vide après déchiffrement : retourne une liste vide</li></ul>
+
+    </p>
+
+    <p>
+
+    Cette approche défensive garantit que l'application démarre correctement même en cas de corruption 
+
+    ou d'inaccessibilité du fichier de données.
+
+    </p>
+
+    <p>
+
+    Le polymorphisme JSON est supporté via les annotations <code>JsonDerivedType</code> 
+
+    pour distinguer automatiquement les mobiles des fixes.
+
+    </p>
+  example: []
+  syntax:
+    content: public static List<Telephone> ChargerDonneesJSON(string chemin, string password)
+    parameters:
+    - id: chemin
+      type: System.String
+      description: Chemin du fichier "data.json" chiffré.
+    - id: password
+      type: System.String
+      description: Mot de passe pour déchiffrer les données.
+    return:
+      type: System.Collections.Generic.List{PhoneManager.Models.Telephone}
+      description: >-
+        Liste des téléphones désérialisés. 
+
+        Retourne une liste vide si le fichier n'existe pas, est vide, ou ne peut être lu/déchiffré.
+    content.vb: Public Shared Function ChargerDonneesJSON(chemin As String, password As String) As List(Of Telephone)
+  overload: PhoneManager.Models.DataManager.ChargerDonneesJSON*
+  nameWithType.vb: DataManager.ChargerDonneesJSON(String, String)
+  fullName.vb: PhoneManager.Models.DataManager.ChargerDonneesJSON(String, String)
+  name.vb: ChargerDonneesJSON(String, String)
+- uid: PhoneManager.Models.DataManager.ChargerLignesSFR(System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.ChargerLignesSFR(System.String,System.String)
+  id: ChargerLignesSFR(System.String,System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ChargerLignesSFR(string, string)
+  nameWithType: DataManager.ChargerLignesSFR(string, string)
+  fullName: PhoneManager.Models.DataManager.ChargerLignesSFR(string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: ChargerLignesSFR
+    path: Models/DataManager.cs
+    startLine: 238
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Tente de lire et désérialiser le fichier des lignes SFR.
+  remarks: >-
+    <p>
+
+    Suit la même logique que <xref href="PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref> 
+
+    mais pour les lignes SFR avec leurs codes de sécurité.
+
+    </p>
+
+    <p>
+
+    La méthode est robuste et ne lève jamais d'exception pour éviter les plantages au démarrage.
+
+    </p>
+  example: []
+  syntax:
+    content: public static List<LigneSFR> ChargerLignesSFR(string chemin, string password)
+    parameters:
+    - id: chemin
+      type: System.String
+      description: Chemin du fichier "sfr.json" chiffré.
+    - id: password
+      type: System.String
+      description: Mot de passe pour déchiffrer les données.
+    return:
+      type: System.Collections.Generic.List{PhoneManager.Models.LigneSFR}
+      description: >-
+        Liste des lignes SFR désérialisées. 
+
+        Retourne une liste vide en cas d'erreur (fichier manquant, format invalide, déchiffrement échoué, etc.).
+    content.vb: Public Shared Function ChargerLignesSFR(chemin As String, password As String) As List(Of LigneSFR)
+  overload: PhoneManager.Models.DataManager.ChargerLignesSFR*
+  nameWithType.vb: DataManager.ChargerLignesSFR(String, String)
+  fullName.vb: PhoneManager.Models.DataManager.ChargerLignesSFR(String, String)
+  name.vb: ChargerLignesSFR(String, String)
+- uid: PhoneManager.Models.DataManager.ChargerHashedPassword(System.String)
+  commentId: M:PhoneManager.Models.DataManager.ChargerHashedPassword(System.String)
+  id: ChargerHashedPassword(System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ChargerHashedPassword(string)
+  nameWithType: DataManager.ChargerHashedPassword(string)
+  fullName: PhoneManager.Models.DataManager.ChargerHashedPassword(string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: ChargerHashedPassword
+    path: Models/DataManager.cs
+    startLine: 300
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Récupère le hash du mot de passe administrateur stocké sur disque.
+  remarks: >-
+    <p>
+
+    Cette méthode est utilisée lors de la vérification du mot de passe administrateur au démarrage.
+
+    Elle est robuste et ne lève jamais d'exception.
+
+    </p>
+
+    <p>
+
+    Le contenu est comparé avec <xref href="PhoneManager.Models.CryptoHelper.CheckPassword(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref> 
+
+    pour authentifier l'utilisateur.
+
+    </p>
+  example: []
+  syntax:
+    content: public static string ChargerHashedPassword(string chemin)
+    parameters:
+    - id: chemin
+      type: System.String
+      description: Chemin du fichier de stockage du hash du mot de passe.
+    return:
+      type: System.String
+      description: >-
+        Hash du mot de passe stocké. 
+
+        Retourne une chaîne vide si le fichier n'existe pas, est vide, ou ne peut être lu.
+    content.vb: Public Shared Function ChargerHashedPassword(chemin As String) As String
+  overload: PhoneManager.Models.DataManager.ChargerHashedPassword*
+  nameWithType.vb: DataManager.ChargerHashedPassword(String)
+  fullName.vb: PhoneManager.Models.DataManager.ChargerHashedPassword(String)
+  name.vb: ChargerHashedPassword(String)
+- uid: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  commentId: M:PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  id: ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ImporterExcel(List<LigneSFR>, string)
+  nameWithType: DataManager.ImporterExcel(List<LigneSFR>, string)
+  fullName: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List<PhoneManager.Models.LigneSFR>, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: ImporterExcel
+    path: Models/DataManager.cs
+    startLine: 359
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Importe les données des lignes SFR depuis un fichier Excel (.xlsx).
+  remarks: >-
+    <p>
+
+    Utilise un mapping dynamique pour trouver les colonnes par leur nom en-tête. Cette approche 
+
+    rend la méthode flexible face aux réorganisations de colonnes dans le fichier source.
+
+    </p>
+
+    <p>
+
+    Les colonnes recherchées sont :
+
+    <ul><li>Référence</li><li>Nom, Prénom</li><li>Terminal communiquant</li><li>E-mail</li><li>Statut Ligne</li><li>IMEI communiquant</li><li>PIN 1, PIN 2, PUK 1, PUK 2</li></ul>
+
+    </p>
+
+    <p>
+
+    Si une colonne est manquante, une valeur vide est utilisée pour la colonne manquante.
+
+    </p>
+
+    <p>
+
+    Processus :
+
+    <ol><li>Vide la liste mémoire avant l'import</li><li>Crée un dictionnaire nom_colonne -&gt; numéro_colonne</li><li>Parcourt toutes les lignes de données (à partir de la ligne 2)</li><li>Crée une instance <xref href="PhoneManager.Models.LigneSFR" data-throw-if-not-resolved="false"></xref> pour chaque ligne</li></ol>
+
+    </p>
+  example: []
+  syntax:
+    content: public static void ImporterExcel(List<LigneSFR> lstLigneSFR, string chemin)
+    parameters:
+    - id: lstLigneSFR
+      type: System.Collections.Generic.List{PhoneManager.Models.LigneSFR}
+      description: Liste à remplir avec les lignes importées (vidée au préalable).
+    - id: chemin
+      type: System.String
+      description: Chemin complet du fichier source sélectionné par l'utilisateur.
+    content.vb: Public Shared Sub ImporterExcel(lstLigneSFR As List(Of LigneSFR), chemin As String)
+  overload: PhoneManager.Models.DataManager.ImporterExcel*
+  exceptions:
+  - type: System.Exception
+    commentId: T:System.Exception
+    description: Erreur lors de la lecture ou du traitement du fichier Excel (format invalide, fichier corrompu, etc.).
+  nameWithType.vb: DataManager.ImporterExcel(List(Of LigneSFR), String)
+  fullName.vb: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List(Of PhoneManager.Models.LigneSFR), String)
+  name.vb: ImporterExcel(List(Of LigneSFR), String)
+- uid: PhoneManager.Models.DataManager.ExporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  commentId: M:PhoneManager.Models.DataManager.ExporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  id: ExporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  parent: PhoneManager.Models.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ExporterExcel(List<LigneSFR>, string)
+  nameWithType: DataManager.ExporterExcel(List<LigneSFR>, string)
+  fullName: PhoneManager.Models.DataManager.ExporterExcel(System.Collections.Generic.List<PhoneManager.Models.LigneSFR>, string)
+  type: Method
+  source:
+    remote:
+      path: Models/DataManager.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: ExporterExcel
+    path: Models/DataManager.cs
+    startLine: 448
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Exporte la liste actuelle des lignes SFR vers un nouveau fichier Excel.
+  remarks: >-
+    <p>
+
+    Crée un fichier .xlsx avec une feuille nommée "Export Lignes" contenant :
+
+    <ul><li>En-têtes : Ligne, Nom, Prénom, Appareil, Mail, Statut, IMEI, PIN1, PIN2, PUK1, PUK2</li><li>Données : Une ligne par objet <xref href="PhoneManager.Models.LigneSFR" data-throw-if-not-resolved="false"></xref></li></ul>
+
+    </p>
+
+    <p>
+
+    Processus :
+
+    <ol><li>Crée un nouveau classeur Excel</li><li>Ajoute une feuille nommée "Export Lignes"</li><li>Écrit les en-têtes sur la première ligne</li><li>Écrit les données ligne par ligne</li><li>Sauvegarde le fichier à l'emplacement spécifié</li></ol>
+
+    </p>
+  example: []
+  syntax:
+    content: public static void ExporterExcel(List<LigneSFR> lstLigneSFR, string chemin)
+    parameters:
+    - id: lstLigneSFR
+      type: System.Collections.Generic.List{PhoneManager.Models.LigneSFR}
+      description: Liste des lignes SFR à exporter.
+    - id: chemin
+      type: System.String
+      description: Chemin de destination choisi par l'utilisateur.
+    content.vb: Public Shared Sub ExporterExcel(lstLigneSFR As List(Of LigneSFR), chemin As String)
+  overload: PhoneManager.Models.DataManager.ExporterExcel*
+  exceptions:
+  - type: System.IO.IOException
+    commentId: T:System.IO.IOException
+    description: Le fichier est déjà ouvert dans Excel ou un autre logiciel. Fermer le fichier et réessayer.
+  - type: System.Exception
+    commentId: T:System.Exception
+    description: Erreur lors de la création ou l'écriture du fichier Excel.
+  nameWithType.vb: DataManager.ExporterExcel(List(Of LigneSFR), String)
+  fullName.vb: PhoneManager.Models.DataManager.ExporterExcel(System.Collections.Generic.List(Of PhoneManager.Models.LigneSFR), String)
+  name.vb: ExporterExcel(List(Of LigneSFR), String)
+references:
+- uid: PhoneManager.Models
+  commentId: N:PhoneManager.Models
+  href: PhoneManager.html
+  name: PhoneManager.Models
+  nameWithType: PhoneManager.Models
+  fullName: PhoneManager.Models
+  spec.csharp:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+  spec.vb:
+  - uid: PhoneManager
+    name: PhoneManager
+    href: PhoneManager.html
+  - name: .
+  - uid: PhoneManager.Models
+    name: Models
+    href: PhoneManager.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  name: Encrypt(string, string)
+  nameWithType: CryptoHelper.Encrypt(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.Encrypt(string, string)
+  nameWithType.vb: CryptoHelper.Encrypt(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Encrypt(String, String)
+  name.vb: Encrypt(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+    name: Encrypt
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+    name: Encrypt
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.IO.IOException
+  commentId: T:System.IO.IOException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.ioexception
+  name: IOException
+  nameWithType: IOException
+  fullName: System.IO.IOException
+- uid: System.UnauthorizedAccessException
+  commentId: T:System.UnauthorizedAccessException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception
+  name: UnauthorizedAccessException
+  nameWithType: UnauthorizedAccessException
+  fullName: System.UnauthorizedAccessException
+- uid: PhoneManager.Models.DataManager.Sauvegarder*
+  commentId: Overload:PhoneManager.Models.DataManager.Sauvegarder
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String_
+  name: Sauvegarder
+  nameWithType: DataManager.Sauvegarder
+  fullName: PhoneManager.Models.DataManager.Sauvegarder
+- uid: System.Collections.Generic.List{PhoneManager.Models.Telephone}
+  commentId: T:System.Collections.Generic.List{PhoneManager.Models.Telephone}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Telephone>
+  nameWithType: List<Telephone>
+  fullName: System.Collections.Generic.List<PhoneManager.Models.Telephone>
+  nameWithType.vb: List(Of Telephone)
+  fullName.vb: System.Collections.Generic.List(Of PhoneManager.Models.Telephone)
+  name.vb: List(Of Telephone)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: PhoneManager.Models.Telephone
+    name: Telephone
+    href: PhoneManager.Models.Telephone.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: PhoneManager.Models.Telephone
+    name: Telephone
+    href: PhoneManager.Models.Telephone.html
+  - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String_
+  name: Sauvegarder(List<Telephone>, string, string)
+  nameWithType: DataManager.Sauvegarder(List<Telephone>, string, string)
+  fullName: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List<PhoneManager.Models.Telephone>, string, string)
+  nameWithType.vb: DataManager.Sauvegarder(List(Of Telephone), String, String)
+  fullName.vb: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List(Of PhoneManager.Models.Telephone), String, String)
+  name.vb: Sauvegarder(List(Of Telephone), String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+    name: Sauvegarder
+    href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String_
+  - name: (
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: PhoneManager.Models.Telephone
+    name: Telephone
+    href: PhoneManager.Models.Telephone.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.DataManager.Sauvegarder(System.Collections.Generic.List{PhoneManager.Models.Telephone},System.String,System.String)
+    name: Sauvegarder
+    href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_Sauvegarder_System_Collections_Generic_List_PhoneManager_Models_Telephone__System_String_System_String_
+  - name: (
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: PhoneManager.Models.Telephone
+    name: Telephone
+    href: PhoneManager.Models.Telephone.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: PhoneManager.Models.DataManager.SauvegarderLignesSFR*
+  commentId: Overload:PhoneManager.Models.DataManager.SauvegarderLignesSFR
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_SauvegarderLignesSFR_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_System_String_
+  name: SauvegarderLignesSFR
+  nameWithType: DataManager.SauvegarderLignesSFR
+  fullName: PhoneManager.Models.DataManager.SauvegarderLignesSFR
+- uid: System.Collections.Generic.List{PhoneManager.Models.LigneSFR}
+  commentId: T:System.Collections.Generic.List{PhoneManager.Models.LigneSFR}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<LigneSFR>
+  nameWithType: List<LigneSFR>
+  fullName: System.Collections.Generic.List<PhoneManager.Models.LigneSFR>
+  nameWithType.vb: List(Of LigneSFR)
+  fullName.vb: System.Collections.Generic.List(Of PhoneManager.Models.LigneSFR)
+  name.vb: List(Of LigneSFR)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: PhoneManager.Models.LigneSFR
+    name: LigneSFR
+    href: PhoneManager.Models.LigneSFR.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: PhoneManager.Models.LigneSFR
+    name: LigneSFR
+    href: PhoneManager.Models.LigneSFR.html
+  - name: )
+- uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  name: HashPassword(string, string)
+  nameWithType: CryptoHelper.HashPassword(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.HashPassword(string, string)
+  nameWithType.vb: CryptoHelper.HashPassword(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.HashPassword(String, String)
+  name.vb: HashPassword(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+    name: HashPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+    name: HashPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: System.IO.PathTooLongException
+  commentId: T:System.IO.PathTooLongException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception
+  name: PathTooLongException
+  nameWithType: PathTooLongException
+  fullName: System.IO.PathTooLongException
+- uid: System.IO.DirectoryNotFoundException
+  commentId: T:System.IO.DirectoryNotFoundException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.directorynotfoundexception
+  name: DirectoryNotFoundException
+  nameWithType: DirectoryNotFoundException
+  fullName: System.IO.DirectoryNotFoundException
+- uid: PhoneManager.Models.DataManager.SauvegarderPassword*
+  commentId: Overload:PhoneManager.Models.DataManager.SauvegarderPassword
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_SauvegarderPassword_System_String_System_String_
+  name: SauvegarderPassword
+  nameWithType: DataManager.SauvegarderPassword
+  fullName: PhoneManager.Models.DataManager.SauvegarderPassword
+- uid: PhoneManager.Models.DataManager.ChargerDonneesJSON*
+  commentId: Overload:PhoneManager.Models.DataManager.ChargerDonneesJSON
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String_
+  name: ChargerDonneesJSON
+  nameWithType: DataManager.ChargerDonneesJSON
+  fullName: PhoneManager.Models.DataManager.ChargerDonneesJSON
+- uid: PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+  commentId: M:PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String_
+  name: ChargerDonneesJSON(string, string)
+  nameWithType: DataManager.ChargerDonneesJSON(string, string)
+  fullName: PhoneManager.Models.DataManager.ChargerDonneesJSON(string, string)
+  nameWithType.vb: DataManager.ChargerDonneesJSON(String, String)
+  fullName.vb: PhoneManager.Models.DataManager.ChargerDonneesJSON(String, String)
+  name.vb: ChargerDonneesJSON(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+    name: ChargerDonneesJSON
+    href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.DataManager.ChargerDonneesJSON(System.String,System.String)
+    name: ChargerDonneesJSON
+    href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerDonneesJSON_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: PhoneManager.Models.DataManager.ChargerLignesSFR*
+  commentId: Overload:PhoneManager.Models.DataManager.ChargerLignesSFR
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerLignesSFR_System_String_System_String_
+  name: ChargerLignesSFR
+  nameWithType: DataManager.ChargerLignesSFR
+  fullName: PhoneManager.Models.DataManager.ChargerLignesSFR
+- uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  name: CheckPassword(string, string)
+  nameWithType: CryptoHelper.CheckPassword(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.CheckPassword(string, string)
+  nameWithType.vb: CryptoHelper.CheckPassword(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.CheckPassword(String, String)
+  name.vb: CheckPassword(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+    name: CheckPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+    name: CheckPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: PhoneManager.Models.DataManager.ChargerHashedPassword*
+  commentId: Overload:PhoneManager.Models.DataManager.ChargerHashedPassword
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ChargerHashedPassword_System_String_
+  name: ChargerHashedPassword
+  nameWithType: DataManager.ChargerHashedPassword
+  fullName: PhoneManager.Models.DataManager.ChargerHashedPassword
+- uid: PhoneManager.Models.LigneSFR
+  commentId: T:PhoneManager.Models.LigneSFR
+  href: PhoneManager.Models.LigneSFR.html
+  name: LigneSFR
+  nameWithType: LigneSFR
+  fullName: PhoneManager.Models.LigneSFR
+- uid: System.Exception
+  commentId: T:System.Exception
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.exception
+  name: Exception
+  nameWithType: Exception
+  fullName: System.Exception
+- uid: PhoneManager.Models.DataManager.ImporterExcel*
+  commentId: Overload:PhoneManager.Models.DataManager.ImporterExcel
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ImporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_
+  name: ImporterExcel
+  nameWithType: DataManager.ImporterExcel
+  fullName: PhoneManager.Models.DataManager.ImporterExcel
+- uid: PhoneManager.Models.DataManager.ExporterExcel*
+  commentId: Overload:PhoneManager.Models.DataManager.ExporterExcel
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ExporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_
+  name: ExporterExcel
+  nameWithType: DataManager.ExporterExcel
+  fullName: PhoneManager.Models.DataManager.ExporterExcel

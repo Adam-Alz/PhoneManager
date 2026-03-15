@@ -92,7 +92,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(493, 178);
             Controls.Add(gb_account);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormPassword";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Authentification";
             gb_account.ResumeLayout(false);
             gb_account.PerformLayout();

@@ -7,12 +7,28 @@ items:
   - uid: PhoneManager.Form1
     name: Form1
     type: Class
+- uid: PhoneManager.Exceptions
+  name: PhoneManager.Exceptions
+  type: Namespace
+  items:
+  - uid: PhoneManager.Exceptions.InvalidFixeFormatException
+    name: InvalidFixeFormatException
+    type: Class
+  - uid: PhoneManager.Exceptions.InvalidMobileFormatException
+    name: InvalidMobileFormatException
+    type: Class
+  - uid: PhoneManager.Exceptions.PhoneManagerException
+    name: PhoneManagerException
+    type: Class
 - uid: PhoneManager.Models
   name: PhoneManager.Models
   type: Namespace
   items:
   - uid: PhoneManager.Models.CryptoHelper
     name: CryptoHelper
+    type: Class
+  - uid: PhoneManager.Models.DataManager
+    name: DataManager
     type: Class
   - uid: PhoneManager.Models.LigneSFR
     name: LigneSFR
@@ -35,5 +51,8 @@ items:
     type: Class
   - uid: PhoneManager.View.FormAddMobile
     name: FormAddMobile
+    type: Class
+  - uid: PhoneManager.View.FormPassword
+    name: FormPassword
     type: Class
 memberLayout: SamePage

@@ -6,6 +6,7 @@ items:
   children:
   - PhoneManager.View.FormAddFixe
   - PhoneManager.View.FormAddMobile
+  - PhoneManager.View.FormPassword
   langs:
   - csharp
   - vb
@@ -28,3 +29,9 @@ references:
   name: FormAddMobile
   nameWithType: FormAddMobile
   fullName: PhoneManager.View.FormAddMobile
+- uid: PhoneManager.View.FormPassword
+  commentId: T:PhoneManager.View.FormPassword
+  href: PhoneManager.View.FormPassword.html
+  name: FormPassword
+  nameWithType: FormPassword
+  fullName: PhoneManager.View.FormPassword

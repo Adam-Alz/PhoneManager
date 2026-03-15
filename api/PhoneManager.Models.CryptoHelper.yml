@@ -5,8 +5,12 @@ items:
   id: CryptoHelper
   parent: PhoneManager.Models
   children:
-  - PhoneManager.Models.CryptoHelper.Decoder(System.String)
-  - PhoneManager.Models.CryptoHelper.Encoder(System.String)
+  - PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  - PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+  - PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  - PhoneManager.Models.CryptoHelper.GenerateIV
+  - PhoneManager.Models.CryptoHelper.GetKeyFromPassword(System.String)
+  - PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
   langs:
   - csharp
   - vb
@@ -21,18 +25,31 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: CryptoHelper
     path: Models/CryptoHelper.cs
-    startLine: 12
+    startLine: 27
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: >-
-    Classe utilitaire statique pour gérer l'encodage et le décodage des données.
+  summary: Classe utilitaire statique pour gérer le chiffrement, le déchiffrement et le hachage des données.
+  remarks: >-
+    <p>
 
-    Permet d'obfusquer les fichiers JSON pour qu'ils ne soient pas lisibles directement.
+    Utilise l'algorithme AES (Advanced Encryption Standard) pour chiffrer les fichiers JSON 
+
+    afin qu'ils ne soient pas lisibles directement. Les mots de passe sont hachés via SHA256 avec salt aléatoire.
+
+    </p>
+
+    <p>
+
+    Fonctionnalités principales :
+
+    <ul><li><xref href="PhoneManager.Models.CryptoHelper.Encrypt(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref> : Chiffre du contenu avec une clé dérivée du mot de passe</li><li><xref href="PhoneManager.Models.CryptoHelper.Decrypt(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref> : Déchiffre le contenu</li><li><xref href="PhoneManager.Models.CryptoHelper.HashPassword(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref> : Hache le mot de passe avec SHA256 + salt</li><li><xref href="PhoneManager.Models.CryptoHelper.CheckPassword(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref> : Vérifie un mot de passe contre son hash</li></ul>
+
+    </p>
   example: []
   syntax:
-    content: public class CryptoHelper
-    content.vb: Public Class CryptoHelper
+    content: public static class CryptoHelper
+    content.vb: Public Module CryptoHelper
   inheritance:
   - System.Object
   inheritedMembers:
@@ -43,79 +60,510 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: PhoneManager.Models.CryptoHelper.Encoder(System.String)
-  commentId: M:PhoneManager.Models.CryptoHelper.Encoder(System.String)
-  id: Encoder(System.String)
+- uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  id: Encrypt(System.String,System.String)
   parent: PhoneManager.Models.CryptoHelper
   langs:
   - csharp
   - vb
-  name: Encoder(string)
-  nameWithType: CryptoHelper.Encoder(string)
-  fullName: PhoneManager.Models.CryptoHelper.Encoder(string)
+  name: Encrypt(string, string)
+  nameWithType: CryptoHelper.Encrypt(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.Encrypt(string, string)
   type: Method
   source:
     remote:
       path: Models/CryptoHelper.cs
       branch: master
       repo: https://github.com/Corazon6603/PhoneManager.git
-    id: Encoder
+    id: Encrypt
     path: Models/CryptoHelper.cs
-    startLine: 17
+    startLine: 49
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Transforme un texte clair en chaîne Base64 illisible.
+  summary: Chiffre un texte en clair avec l'algorithme AES en utilisant une clé dérivée du mot de passe.
+  remarks: >-
+    <p>
+
+    L'algorithme fonctionne ainsi :
+
+    <ol><li>Génère une clé AES 256 bits à partir du mot de passe (SHA256)</li><li>Génère un IV aléatoire de 16 octets</li><li>Chiffre le texte via AES en mode CBC</li><li>Concatène l'IV avec le contenu chiffré et encode en hexadécimal</li></ol>
+
+    </p>
+
+    <p>
+
+    Le format retourné est : [IV en hex - 32 caractères] + [texte chiffré en hex].
+
+    </p>
   example: []
   syntax:
-    content: public static string Encoder(string texte)
+    content: public static string Encrypt(string password, string texte)
     parameters:
+    - id: password
+      type: System.String
+      description: Mot de passe servant de base à la génération de la clé de chiffrement.
     - id: texte
       type: System.String
+      description: Texte à chiffrer (contenu JSON typiquement).
     return:
       type: System.String
-    content.vb: Public Shared Function Encoder(texte As String) As String
-  overload: PhoneManager.Models.CryptoHelper.Encoder*
-  nameWithType.vb: CryptoHelper.Encoder(String)
-  fullName.vb: PhoneManager.Models.CryptoHelper.Encoder(String)
-  name.vb: Encoder(String)
-- uid: PhoneManager.Models.CryptoHelper.Decoder(System.String)
-  commentId: M:PhoneManager.Models.CryptoHelper.Decoder(System.String)
-  id: Decoder(System.String)
+      description: Chaîne hexadécimale contenant l'IV suivi du texte chiffré.
+    content.vb: Public Shared Function Encrypt(password As String, texte As String) As String
+  overload: PhoneManager.Models.CryptoHelper.Encrypt*
+  nameWithType.vb: CryptoHelper.Encrypt(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Encrypt(String, String)
+  name.vb: Encrypt(String, String)
+- uid: PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+  id: Decrypt(System.String,System.String)
   parent: PhoneManager.Models.CryptoHelper
   langs:
   - csharp
   - vb
-  name: Decoder(string)
-  nameWithType: CryptoHelper.Decoder(string)
-  fullName: PhoneManager.Models.CryptoHelper.Decoder(string)
+  name: Decrypt(string, string)
+  nameWithType: CryptoHelper.Decrypt(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.Decrypt(string, string)
   type: Method
   source:
     remote:
       path: Models/CryptoHelper.cs
       branch: master
       repo: https://github.com/Corazon6603/PhoneManager.git
-    id: Decoder
+    id: Decrypt
     path: Models/CryptoHelper.cs
-    startLine: 28
+    startLine: 96
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
-  summary: Retransforme une chaîne Base64 en texte clair original.
+  summary: Déchiffre un texte au format hexadécimal produit par <xref href="PhoneManager.Models.CryptoHelper.Encrypt(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    <p>
+
+    Extrait l'IV des 32 premiers caractères hexadécimaux, puis déchiffre le reste.
+
+    </p>
+
+    <p>
+
+    Si le mot de passe est incorrect ou le format invalide, lève une <xref href="System.Security.Cryptography.CryptographicException" data-throw-if-not-resolved="false"></xref>.
+
+    </p>
   example: []
   syntax:
-    content: public static string Decoder(string texte)
+    content: public static string Decrypt(string password, string texte)
     parameters:
+    - id: password
+      type: System.String
+      description: Mot de passe utilisé lors du chiffrement.
     - id: texte
       type: System.String
+      description: Chaîne hexadécimale contenant l'IV (premiers 32 caractères) et le texte chiffré.
     return:
       type: System.String
-    content.vb: Public Shared Function Decoder(texte As String) As String
-  overload: PhoneManager.Models.CryptoHelper.Decoder*
-  nameWithType.vb: CryptoHelper.Decoder(String)
-  fullName.vb: PhoneManager.Models.CryptoHelper.Decoder(String)
-  name.vb: Decoder(String)
+      description: Texte en clair déchiffré.
+    content.vb: Public Shared Function Decrypt(password As String, texte As String) As String
+  overload: PhoneManager.Models.CryptoHelper.Decrypt*
+  exceptions:
+  - type: System.FormatException
+    commentId: T:System.FormatException
+    description: Le format hexadécimal du texte est invalide.
+  - type: System.Security.Cryptography.CryptographicException
+    commentId: T:System.Security.Cryptography.CryptographicException
+    description: Le déchiffrement a échoué (mot de passe incorrect probable).
+  nameWithType.vb: CryptoHelper.Decrypt(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Decrypt(String, String)
+  name.vb: Decrypt(String, String)
+- uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+  id: HashPassword(System.String,System.String)
+  parent: PhoneManager.Models.CryptoHelper
+  langs:
+  - csharp
+  - vb
+  name: HashPassword(string, string)
+  nameWithType: CryptoHelper.HashPassword(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.HashPassword(string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: HashPassword
+    path: Models/CryptoHelper.cs
+    startLine: 148
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Transforme un mot de passe en clair en sa représentation hachée et salée via SHA256.
+  remarks: >-
+    <p>
+
+    Le processus fonctionne ainsi :
+
+    <ol><li>Génère ou récupère le salt (16 octets)</li><li>Concatène le salt et le mot de passe (UTF-8)</li><li>Hache la concaténation via SHA256</li><li>Retourne salt + hash en format hexadécimal</li></ol>
+
+    </p>
+
+    <p>
+
+    Le salt aléatoire garantit que deux mêmes mots de passe produisent des hashes différents,
+
+    offrant une meilleure sécurité contre les attaques par dictionnaire.
+
+    </p>
+
+    <p>
+
+    Le format retourné permet la vérification ultérieure via <xref href="PhoneManager.Models.CryptoHelper.CheckPassword(System.String%2cSystem.String)" data-throw-if-not-resolved="false"></xref>.
+
+    </p>
+  example: []
+  syntax:
+    content: public static string HashPassword(string password, string saltHex = null)
+    parameters:
+    - id: password
+      type: System.String
+      description: Mot de passe à hacher. Si null ou vide, retourne une chaîne vide.
+    - id: saltHex
+      type: System.String
+      description: Salt en format hexadécimal. Si null ou vide, un salt aléatoire de 16 octets est généré.
+    return:
+      type: System.String
+      description: >-
+        Chaîne hexadécimale au format : [salt (32 caractères)] + [hash SHA256 (64 caractères)].
+
+        Retourne une chaîne vide si le mot de passe est null ou vide, ou en cas d'erreur.
+    content.vb: Public Shared Function HashPassword(password As String, saltHex As String = Nothing) As String
+  overload: PhoneManager.Models.CryptoHelper.HashPassword*
+  nameWithType.vb: CryptoHelper.HashPassword(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.HashPassword(String, String)
+  name.vb: HashPassword(String, String)
+- uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  id: CheckPassword(System.String,System.String)
+  parent: PhoneManager.Models.CryptoHelper
+  langs:
+  - csharp
+  - vb
+  name: CheckPassword(string, string)
+  nameWithType: CryptoHelper.CheckPassword(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.CheckPassword(string, string)
+  type: Method
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: CheckPassword
+    path: Models/CryptoHelper.cs
+    startLine: 203
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Vérifie qu'un mot de passe correspond à son hash stocké précédemment.
+  remarks: >-
+    <p>
+
+    Utilise le salt stocké dans le hash pour hacher le mot de passe utilisateur 
+
+    et compare les résultats. Retourne false en cas d'exception (format invalide, etc.).
+
+    </p>
+
+    <p>
+
+    Cette approche offre une sécurité renforcée grâce au salt unique par enregistrement.
+
+    </p>
+  example: []
+  syntax:
+    content: public static bool CheckPassword(string filePassword, string userPassword)
+    parameters:
+    - id: filePassword
+      type: System.String
+      description: 'Hash stocké au format : [salt (32 caractères hex)] + [hash (64 caractères hex)].'
+    - id: userPassword
+      type: System.String
+      description: Mot de passe saisi par l'utilisateur à vérifier.
+    return:
+      type: System.Boolean
+      description: true si le mot de passe correspond au hash ; false sinon.
+    content.vb: Public Shared Function CheckPassword(filePassword As String, userPassword As String) As Boolean
+  overload: PhoneManager.Models.CryptoHelper.CheckPassword*
+  nameWithType.vb: CryptoHelper.CheckPassword(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.CheckPassword(String, String)
+  name.vb: CheckPassword(String, String)
+- uid: PhoneManager.Models.CryptoHelper.GetKeyFromPassword(System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.GetKeyFromPassword(System.String)
+  id: GetKeyFromPassword(System.String)
+  parent: PhoneManager.Models.CryptoHelper
+  langs:
+  - csharp
+  - vb
+  name: GetKeyFromPassword(string)
+  nameWithType: CryptoHelper.GetKeyFromPassword(string)
+  fullName: PhoneManager.Models.CryptoHelper.GetKeyFromPassword(string)
+  type: Method
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: GetKeyFromPassword
+    path: Models/CryptoHelper.cs
+    startLine: 239
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Génère une clé de chiffrement AES (256 bits) à partir d'un mot de passe via SHA256.
+  remarks: >-
+    <p>
+
+    Utilisé en interne pour dériver une clé de chiffrement déterministe depuis le mot de passe.
+
+    Le même mot de passe produit toujours la même clé.
+
+    </p>
+
+    <p>
+
+    Note : Cette approche sans salt est appropriée ici car l'IV fourni aléatoirement 
+
+    offre la propriété de non-déterminisme requise pour la sécurité du chiffrement par bloc.
+
+    </p>
+  example: []
+  syntax:
+    content: public static byte[] GetKeyFromPassword(string password)
+    parameters:
+    - id: password
+      type: System.String
+      description: Mot de passe en clair.
+    return:
+      type: System.Byte[]
+      description: Tableau de 32 octets (256 bits) représentant la clé AES.
+    content.vb: Public Shared Function GetKeyFromPassword(password As String) As Byte()
+  overload: PhoneManager.Models.CryptoHelper.GetKeyFromPassword*
+  nameWithType.vb: CryptoHelper.GetKeyFromPassword(String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.GetKeyFromPassword(String)
+  name.vb: GetKeyFromPassword(String)
+- uid: PhoneManager.Models.CryptoHelper.GenerateIV
+  commentId: M:PhoneManager.Models.CryptoHelper.GenerateIV
+  id: GenerateIV
+  parent: PhoneManager.Models.CryptoHelper
+  langs:
+  - csharp
+  - vb
+  name: GenerateIV()
+  nameWithType: CryptoHelper.GenerateIV()
+  fullName: PhoneManager.Models.CryptoHelper.GenerateIV()
+  type: Method
+  source:
+    remote:
+      path: Models/CryptoHelper.cs
+      branch: master
+      repo: https://github.com/Corazon6603/PhoneManager.git
+    id: GenerateIV
+    path: Models/CryptoHelper.cs
+    startLine: 266
+  assemblies:
+  - PhoneManager
+  namespace: PhoneManager.Models
+  summary: Génère un vecteur d'initialisation (IV) aléatoire pour AES.
+  remarks: >-
+    <p>
+
+    Chaque appel produit un nouvel IV unique, ce qui est essentiel pour la sécurité :
+
+    <ul><li>Chiffrer deux fois le même texte avec le même mot de passe produit des résultats différents</li><li>Empêche les attaques par analyse de motifs</li></ul>
+
+    </p>
+
+    <p>
+
+    L'IV est stocké en début du résultat chiffré pour pouvoir le récupérer lors du déchiffrement.
+
+    </p>
+  example: []
+  syntax:
+    content: public static byte[] GenerateIV()
+    return:
+      type: System.Byte[]
+      description: Tableau de 16 octets (128 bits) contenant des valeurs aléatoires cryptographiquement sécurisées.
+    content.vb: Public Shared Function GenerateIV() As Byte()
+  overload: PhoneManager.Models.CryptoHelper.GenerateIV*
 references:
+- uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  name: Encrypt(string, string)
+  nameWithType: CryptoHelper.Encrypt(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.Encrypt(string, string)
+  nameWithType.vb: CryptoHelper.Encrypt(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Encrypt(String, String)
+  name.vb: Encrypt(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+    name: Encrypt
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.Encrypt(System.String,System.String)
+    name: Encrypt
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String_
+  name: Decrypt(string, string)
+  nameWithType: CryptoHelper.Decrypt(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.Decrypt(string, string)
+  nameWithType.vb: CryptoHelper.Decrypt(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.Decrypt(String, String)
+  name.vb: Decrypt(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+    name: Decrypt
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.Decrypt(System.String,System.String)
+    name: Decrypt
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  name: HashPassword(string, string)
+  nameWithType: CryptoHelper.HashPassword(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.HashPassword(string, string)
+  nameWithType.vb: CryptoHelper.HashPassword(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.HashPassword(String, String)
+  name.vb: HashPassword(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+    name: HashPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.HashPassword(System.String,System.String)
+    name: HashPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  commentId: M:PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+  isExternal: true
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  name: CheckPassword(string, string)
+  nameWithType: CryptoHelper.CheckPassword(string, string)
+  fullName: PhoneManager.Models.CryptoHelper.CheckPassword(string, string)
+  nameWithType.vb: CryptoHelper.CheckPassword(String, String)
+  fullName.vb: PhoneManager.Models.CryptoHelper.CheckPassword(String, String)
+  name.vb: CheckPassword(String, String)
+  spec.csharp:
+  - uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+    name: CheckPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.CryptoHelper.CheckPassword(System.String,System.String)
+    name: CheckPassword
+    href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
 - uid: PhoneManager.Models
   commentId: N:PhoneManager.Models
   href: PhoneManager.html
@@ -375,12 +823,12 @@ references:
   name: System
   nameWithType: System
   fullName: System
-- uid: PhoneManager.Models.CryptoHelper.Encoder*
-  commentId: Overload:PhoneManager.Models.CryptoHelper.Encoder
-  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encoder_System_String_
-  name: Encoder
-  nameWithType: CryptoHelper.Encoder
-  fullName: PhoneManager.Models.CryptoHelper.Encoder
+- uid: PhoneManager.Models.CryptoHelper.Encrypt*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.Encrypt
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Encrypt_System_String_System_String_
+  name: Encrypt
+  nameWithType: CryptoHelper.Encrypt
+  fullName: PhoneManager.Models.CryptoHelper.Encrypt
 - uid: System.String
   commentId: T:System.String
   parent: System
@@ -392,9 +840,81 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
-- uid: PhoneManager.Models.CryptoHelper.Decoder*
-  commentId: Overload:PhoneManager.Models.CryptoHelper.Decoder
-  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decoder_System_String_
-  name: Decoder
-  nameWithType: CryptoHelper.Decoder
-  fullName: PhoneManager.Models.CryptoHelper.Decoder
+- uid: System.Security.Cryptography.CryptographicException
+  commentId: T:System.Security.Cryptography.CryptographicException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.cryptographicexception
+  name: CryptographicException
+  nameWithType: CryptographicException
+  fullName: System.Security.Cryptography.CryptographicException
+- uid: System.FormatException
+  commentId: T:System.FormatException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.formatexception
+  name: FormatException
+  nameWithType: FormatException
+  fullName: System.FormatException
+- uid: PhoneManager.Models.CryptoHelper.Decrypt*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.Decrypt
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_Decrypt_System_String_System_String_
+  name: Decrypt
+  nameWithType: CryptoHelper.Decrypt
+  fullName: PhoneManager.Models.CryptoHelper.Decrypt
+- uid: PhoneManager.Models.CryptoHelper.HashPassword*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.HashPassword
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_HashPassword_System_String_System_String_
+  name: HashPassword
+  nameWithType: CryptoHelper.HashPassword
+  fullName: PhoneManager.Models.CryptoHelper.HashPassword
+- uid: PhoneManager.Models.CryptoHelper.CheckPassword*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.CheckPassword
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_CheckPassword_System_String_System_String_
+  name: CheckPassword
+  nameWithType: CryptoHelper.CheckPassword
+  fullName: PhoneManager.Models.CryptoHelper.CheckPassword
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: PhoneManager.Models.CryptoHelper.GetKeyFromPassword*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.GetKeyFromPassword
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_GetKeyFromPassword_System_String_
+  name: GetKeyFromPassword
+  nameWithType: CryptoHelper.GetKeyFromPassword
+  fullName: PhoneManager.Models.CryptoHelper.GetKeyFromPassword
+- uid: System.Byte[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.byte
+  name: byte[]
+  nameWithType: byte[]
+  fullName: byte[]
+  nameWithType.vb: Byte()
+  fullName.vb: Byte()
+  name.vb: Byte()
+  spec.csharp:
+  - uid: System.Byte
+    name: byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.Byte
+    name: Byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: (
+  - name: )
+- uid: PhoneManager.Models.CryptoHelper.GenerateIV*
+  commentId: Overload:PhoneManager.Models.CryptoHelper.GenerateIV
+  href: PhoneManager.Models.CryptoHelper.html#PhoneManager_Models_CryptoHelper_GenerateIV
+  name: GenerateIV
+  nameWithType: CryptoHelper.GenerateIV
+  fullName: PhoneManager.Models.CryptoHelper.GenerateIV

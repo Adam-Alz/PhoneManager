@@ -7,45 +7,66 @@ using System.Text.Json;
 namespace PhoneManager
 {
     /// <summary>
-    /// Fenêtre principale de l'application de gestion de parc téléphonique.
-    /// Gère l'affichage, la persistance des données (JSON) et les imports/exports (Excel).
+    /// Fenêtre principale de gestion du parc téléphonique.
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Responsabilités :
+    /// <list type="bullet">
+    /// <item><description>Affichage des téléphones (mobiles et fixes) dans un tableau</description></item>
+    /// <item><description>Affichage des lignes SFR importées depuis Excel</description></item>
+    /// <item><description>Gestion de l'ajout, suppression et édition de téléphones</description></item>
+    /// <item><description>Import/export des données depuis/vers Excel</description></item>
+    /// <item><description>Persistance en JSON chiffré via <see cref="DataManager"/></description></item>
+    /// </list>
+    /// </para>
+    /// </remarks>
     public partial class Form1 : Form
     {
-
         private string sessionPassword;
+
         #region Champs & Propriétés
 
-        /// <summary>
-        /// Variable de chemin vers le fichier de sauvegarde des données pour les téléphones
-        /// </summary>
-        private static string cheminData = "phone.bin";
+        private static string nomDossier = "data";
 
         /// <summary>
-        /// Variable de chemin vers le fichier de sauvegarde des données pour les lignes téléphoniques
+        /// Chemin du fichier JSON chiffré contenant les téléphones.
         /// </summary>
-        private static string cheminSFR = "sfr.bin";
+        private static string cheminData = Path.Combine(nomDossier, "phone.bin");
 
         /// <summary>
-        /// Liste principale contenant tous les téléphones (Fixes et Mobiles) du parc interne.
+        /// Chemin du fichier JSON chiffré contenant les lignes SFR.
+        /// </summary>
+        private static string cheminSFR = Path.Combine(nomDossier, "sfr.bin");
+
+        /// <summary>
+        /// Liste principale de tous les téléphones (mobiles et fixes).
         /// </summary>
         private List<Telephone> lstTelephone = new List<Telephone>();
 
         /// <summary>
-        /// Liste tampon pour stocker les données importées depuis les fichiers Excel SFR.
+        /// Liste des lignes SFR importées depuis Excel.
         /// </summary>
         private List<LigneSFR> lstLigneSFR = new List<LigneSFR>();
+
         /// <summary>
-        /// Source de données intermédiaire permettant de lier la liste au DataGridView.
+        /// Liaison entre la liste et le DataGridView pour l'affichage des téléphones.
         /// </summary>
         private BindingSource bindingSource = new BindingSource();
 
         /// <summary>
-        /// Verrou logique ("Flag") pour empêcher la sauvegarde automatique lors du chargement des données.
+        /// Flag pour bloquer la sauvegarde automatique lors du chargement initial.
         /// </summary>
         private bool chargementEnCours = false;
 
+        /// <summary>
+        /// Compteur de téléphones mobiles affichés.
+        /// </summary>
         private int countMobile;
+
+        /// <summary>
+        /// Compteur de téléphones fixes affichés.
+        /// </summary>
         private int countFixe;
 
         #endregion
@@ -53,11 +74,18 @@ namespace PhoneManager
         #region Constructeur
 
         /// <summary>
-        /// Initialise la fenêtre, configure les tableaux et charge les données existantes.
+        /// Initialise la fenêtre, configure les tableaux et charge les données.
         /// </summary>
+        /// <param name="password">Mot de passe pour chiffrer/déchiffrer les données.</param>
         public Form1(string password)
         {
             InitializeComponent();
+
+            if (!Directory.Exists(nomDossier))
+            {
+                Directory.CreateDirectory(nomDossier);
+            }
+
             sessionPassword = password;
 
             // Configuration initiale des tableaux
@@ -71,14 +99,12 @@ namespace PhoneManager
             RafraichirGrilleTelephone();
             RafraichirGrilleLigne();
 
-
-
             // Abonnement aux événements (après le chargement initial pour éviter les conflits)
             dgv_telephone.CellValueChanged += dgv_telephone_CellValueChanged;
         }
 
         /// <summary>
-        /// Configure les propriétés visuelles des DataGridViews (interdiction de créer des colonnes auto).
+        /// Configure les DataGridViews sans génération automatique de colonnes.
         /// </summary>
         private void Configurertableaux()
         {
@@ -86,14 +112,15 @@ namespace PhoneManager
             dgv_telephone.DataSource = bindingSource;
             dgv_ligne.AutoGenerateColumns = false;
         }
+
         #endregion
 
         #region Gestion des Données (JSON)
 
         /// <summary>
-        /// Ajoute un nouveau téléphone à la liste principale.
+        /// Ajoute un nouveau téléphone à la liste et sauvegarde.
         /// </summary>
-        /// <param name="tel">L'objet téléphone (Mobile ou Fixe) à ajouter.</param>
+        /// <param name="tel">Téléphone à ajouter (Mobile ou Fixe).</param>
         public void AjouterTelephone(Telephone tel)
         {
             lstTelephone.Add(tel);
@@ -101,7 +128,14 @@ namespace PhoneManager
             RafraichirGrilleTelephone();
         }
 
-
+        /// <summary>
+        /// Sauvegarde la liste des téléphones dans le fichier JSON chiffré.
+        /// </summary>
+        /// <param name="l">Liste des téléphones à sauvegarder.</param>
+        /// <param name="chemin">Chemin du fichier de destination.</param>
+        /// <remarks>
+        /// Gère les erreurs courantes (accès refusé, fichier verrouillé, etc.).
+        /// </remarks>
         private void Sauvegarder(List<Telephone> l, string chemin)
         {
             try
@@ -122,7 +156,14 @@ namespace PhoneManager
             }
         }
 
-
+        /// <summary>
+        /// Sauvegarde la liste des lignes SFR dans le fichier JSON chiffré.
+        /// </summary>
+        /// <param name="l">Liste des lignes SFR à sauvegarder.</param>
+        /// <param name="chemin">Chemin du fichier de destination.</param>
+        /// <remarks>
+        /// Gère les erreurs courantes (accès refusé, fichier verrouillé, etc.).
+        /// </remarks>
         private void SauvegarderLignesSFR(List<LigneSFR> l, string chemin)
         {
             try
@@ -143,19 +184,19 @@ namespace PhoneManager
             }
         }
 
-
         #endregion
-
 
         #region Méthodes d'Affichage (UI)
 
         /// <summary>
-        /// Met à jour le tableau des téléphones (Onglet 1).
-        /// Applique le filtre de recherche si du texte est présent.
+        /// Rafraîchit le tableau des téléphones avec filtre de recherche.
         /// </summary>
+        /// <remarks>
+        /// Utilise un verrou pour empêcher la sauvegarde automatique lors du chargement.
+        /// Filtre sur : nom, prénom, numéro, type, email, modèle.
+        /// </remarks>
         public void RafraichirGrilleTelephone()
         {
-            // Active le verrou pour empêcher le déclenchement intempestif de CellValueChanged
             chargementEnCours = true;
             try
             {
@@ -184,15 +225,17 @@ namespace PhoneManager
             }
             finally
             {
-                // Libère le verrou impérativement, même en cas d'erreur
                 chargementEnCours = false;
                 RafraichirCompteur();
             }
         }
 
         /// <summary>
-        /// Met à jour le tableau des lignes SFR (Onglet 2).
+        /// Rafraîchit le tableau des lignes SFR avec filtre de recherche.
         /// </summary>
+        /// <remarks>
+        /// Filtre sur : ligne, nom, prénom, appareil, IMEI.
+        /// </remarks>
         private void RafraichirGrilleLigne()
         {
             chargementEnCours = true;
@@ -226,18 +269,23 @@ namespace PhoneManager
             }
         }
 
+        /// <summary>
+        /// Met à jour les compteurs de téléphones et de lignes affichés.
+        /// </summary>
         private void RafraichirCompteur()
         {
             countMobile = 0;
             countFixe = 0;
 
-            foreach (Telephone t in lstTelephone) { if (t.TypeAffichage == "Mobile") { countMobile++; } else if (t.TypeAffichage == "Fixe") { countFixe++; } }
+            foreach (Telephone t in lstTelephone)
+            {
+                if (t.TypeAffichage == "Mobile") { countMobile++; }
+                else if (t.TypeAffichage == "Fixe") { countFixe++; }
+            }
             l_telephonesMobile.Text = "Téléphones mobile : " + countMobile;
             l_telephonesFixe.Text = "Téléphones fixe : " + countFixe;
             l_lignes.Text = "Lignes mobile : " + lstLigneSFR.Count.ToString();
         }
-
-
 
         #endregion
 
@@ -246,7 +294,7 @@ namespace PhoneManager
         // --- Onglet Téléphone ---
 
         /// <summary>
-        /// Ouvre la fenêtre d'ajout pour un téléphone FIXE.
+        /// Ouvre la fenêtre d'ajout d'un téléphone fixe.
         /// </summary>
         private void mi_addFixe_Click(object sender, EventArgs e)
         {
@@ -255,7 +303,7 @@ namespace PhoneManager
         }
 
         /// <summary>
-        /// Ouvre la fenêtre d'ajout pour un téléphone MOBILE.
+        /// Ouvre la fenêtre d'ajout d'un téléphone mobile.
         /// </summary>
         private void mi_addMobile_Click(object sender, EventArgs e)
         {
@@ -264,7 +312,7 @@ namespace PhoneManager
         }
 
         /// <summary>
-        /// Supprime l'élément actuellement sélectionné dans le tableau après confirmation.
+        /// Supprime le téléphone sélectionné après confirmation.
         /// </summary>
         private void b_delete_Click(object sender, EventArgs e)
         {
@@ -285,21 +333,27 @@ namespace PhoneManager
             }
         }
 
+        /// <summary>
+        /// Déclenché quand le filtre de recherche change.
+        /// </summary>
         private void tb_search_TextChanged(object sender, EventArgs e)
         {
             RafraichirGrilleTelephone();
         }
 
         /// <summary>
-        /// Déclenché quand une cellule est modifiée par l'utilisateur.
-        /// Sauvegarde automatiquement les changements, sauf si un chargement est en cours.
+        /// Déclenché quand une cellule du tableau est modifiée.
+        /// Sauvegarde automatiquement (sauf lors du chargement initial).
         /// </summary>
         private void dgv_telephone_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (chargementEnCours) return;
             Sauvegarder(lstTelephone, cheminData);
-        }   
+        }
 
+        /// <summary>
+        /// Sauvegarde les données avant fermeture de la fenêtre.
+        /// </summary>
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             Sauvegarder(lstTelephone, cheminData);
@@ -308,6 +362,9 @@ namespace PhoneManager
 
         // --- Onglet Ligne ---
 
+        /// <summary>
+        /// Importe les lignes SFR depuis un fichier Excel.
+        /// </summary>
         private void mi_importer_Click(object sender, EventArgs e)
         {
             try
@@ -338,6 +395,9 @@ namespace PhoneManager
             }
         }
 
+        /// <summary>
+        /// Exporte les lignes SFR vers un nouveau fichier Excel.
+        /// </summary>
         private void mi_exporter_Click(object sender, EventArgs e)
         {
             try
@@ -366,12 +426,18 @@ namespace PhoneManager
             }
         }
 
+        /// <summary>
+        /// Déclenché quand le filtre de recherche des lignes change.
+        /// </summary>
         private void tb_rechercheLigne_TextChanged(object sender, EventArgs e)
         {
             RafraichirGrilleLigne();
         }
+
         #endregion
 
-
+        private void Form1_Load(object sender, EventArgs e)
+        {
+        }
     }
 }

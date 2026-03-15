@@ -32,10 +32,30 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: LigneSFR
     path: Models/LigneSFR.cs
-    startLine: 8
+    startLine: 32
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Représente une ligne SFR (fournisseur de services télécom) avec ses informations d'abonnement.
+  remarks: >-
+    <p>
+
+    Cette classe encapsule les données relatives à une ligne SFR importée depuis un fichier Excel ou stockée en JSON.
+
+    Elle inclut :
+
+    <ul><li>L'identifiant et les informations du souscripteur (nom, prénom, email)</li><li>Les caractéristiques du terminal communiquant</li><li>Le statut d'activation de la ligne</li><li>Les codes de sécurité (PIN 1/2, PUK 1/2) pour l'accès SIM</li><li>Le numéro IMEI (International Mobile Equipment Identity) du terminal</li></ul>
+
+    </p>
+
+    <p>
+
+    Les instances sont :
+
+    <ul><li>Importées depuis des fichiers Excel via <xref href="PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List%7bPhoneManager.Models.LigneSFR%7d%2cSystem.String)" data-throw-if-not-resolved="false"></xref></li><li>Sérialisées au format JSON et chiffrées lors de la sauvegarde</li><li>Exportées vers Excel pour transmission ou archivage</li></ul>
+
+    </p>
+  example: []
   syntax:
     content: public class LigneSFR
     content.vb: Public Class LigneSFR
@@ -67,10 +87,16 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Ligne
     path: Models/LigneSFR.cs
-    startLine: 10
+    startLine: 41
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Numéro de référence unique de la ligne SFR.
+  remarks: >-
+    Identifiant unique attribué par SFR pour identifier la ligne.
+
+    Typiquement un numéro de contrat ou de dossier.
+  example: []
   syntax:
     content: public string Ligne { get; set; }
     parameters: []
@@ -96,10 +122,13 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Nom
     path: Models/LigneSFR.cs
-    startLine: 11
+    startLine: 49
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Nom du titulaire de la ligne.
+  remarks: Nom complet ou nom de famille du souscripteur à qui est associée la ligne.
+  example: []
   syntax:
     content: public string Nom { get; set; }
     parameters: []
@@ -125,10 +154,12 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Prenom
     path: Models/LigneSFR.cs
-    startLine: 12
+    startLine: 54
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Prénom du titulaire de la ligne.
+  example: []
   syntax:
     content: public string Prenom { get; set; }
     parameters: []
@@ -154,10 +185,16 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Appareil
     path: Models/LigneSFR.cs
-    startLine: 13
+    startLine: 63
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Modèle et marque du terminal communiquant associé à la ligne.
+  remarks: >-
+    Exemple : "iPhone 14", "Samsung Galaxy S23", "Apple iPad", etc.
+
+    Permet l'identification de l'équipement lié à l'abonnement.
+  example: []
   syntax:
     content: public string Appareil { get; set; }
     parameters: []
@@ -183,10 +220,16 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Mail
     path: Models/LigneSFR.cs
-    startLine: 14
+    startLine: 72
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Adresse email du titulaire de la ligne.
+  remarks: >-
+    Email professionnel ou personnel associé au compte SFR.
+
+    Utilisé pour les communications et les notifications.
+  example: []
   syntax:
     content: public string Mail { get; set; }
     parameters: []
@@ -212,10 +255,20 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Statut
     path: Models/LigneSFR.cs
-    startLine: 15
+    startLine: 88
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: État d'activation de la ligne.
+  remarks: >-
+    <p>
+
+    Valeurs typiques :
+
+    <ul><li>"Activée" : La ligne est active et fonctionnelle</li><li>"Suspendue" : La ligne est temporairement suspendue</li><li>"Résilié" : L'abonnement a été résilié</li><li>"En attente" : Activation en cours</li></ul>
+
+    </p>
+  example: []
   syntax:
     content: public string Statut { get; set; }
     parameters: []
@@ -241,10 +294,22 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Imei
     path: Models/LigneSFR.cs
-    startLine: 16
+    startLine: 104
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Numéro IMEI (International Mobile Equipment Identity) du terminal.
+  remarks: >-
+    <p>
+
+    Identifiant unique de 15 chiffres qui identifie de manière univoque le terminal mobile.
+
+    Permet :
+
+    <ul><li>L'identification physique du téléphone</li><li>Le suivi de l'équipement en cas de perte ou vol</li><li>La gestion des garanties et de la conformité</li></ul>
+
+    </p>
+  example: []
   syntax:
     content: public string Imei { get; set; }
     parameters: []
@@ -270,10 +335,26 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Pin1
     path: Models/LigneSFR.cs
-    startLine: 17
+    startLine: 118
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Code PIN 1 (Identification Number 1) de la carte SIM.
+  remarks: >-
+    <p>
+
+    Code de 4 chiffres permettant de verrouiller/déverrouiller la carte SIM.
+
+    Utilisé au démarrage du terminal pour authentifier la SIM.
+
+    </p>
+
+    <p>
+
+    Après 3 tentatives échouées, le code PUK 1 est nécessaire pour débloquer la SIM.
+
+    </p>
+  example: []
   syntax:
     content: public string Pin1 { get; set; }
     parameters: []
@@ -299,10 +380,26 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Pin2
     path: Models/LigneSFR.cs
-    startLine: 18
+    startLine: 132
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Code PIN 2 (Identification Number 2) de la carte SIM.
+  remarks: >-
+    <p>
+
+    Code de 4 chiffres pour certaines opérations secondaires de la SIM
+
+    (modification de paramètres, gestion des services supplémentaires).
+
+    </p>
+
+    <p>
+
+    Après 3 tentatives échouées, le code PUK 2 est nécessaire pour débloquer.
+
+    </p>
+  example: []
   syntax:
     content: public string Pin2 { get; set; }
     parameters: []
@@ -328,10 +425,28 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Puk1
     path: Models/LigneSFR.cs
-    startLine: 19
+    startLine: 147
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Code PUK 1 (Personal Unblocking Key 1) de la carte SIM.
+  remarks: >-
+    <p>
+
+    Code de 8 chiffres permettant de débloquer la carte SIM si le PIN 1 a été saisi 
+
+    3 fois de manière incorrecte.
+
+    </p>
+
+    <p>
+
+    Clé de déblocage critique à conserver en lieu sûr, car après 10 tentatives échouées 
+
+    avec ce code, la SIM devient inutilisable.
+
+    </p>
+  example: []
   syntax:
     content: public string Puk1 { get; set; }
     parameters: []
@@ -357,10 +472,26 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: Puk2
     path: Models/LigneSFR.cs
-    startLine: 20
+    startLine: 161
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Code PUK 2 (Personal Unblocking Key 2) de la carte SIM.
+  remarks: >-
+    <p>
+
+    Code de 8 chiffres permettant de débloquer la carte SIM si le PIN 2 a été saisi 
+
+    3 fois de manière incorrecte.
+
+    </p>
+
+    <p>
+
+    Utilisé pour débloquer les modifications de paramètres de la SIM.
+
+    </p>
+  example: []
   syntax:
     content: public string Puk2 { get; set; }
     parameters: []
@@ -386,10 +517,16 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: Models/LigneSFR.cs
-    startLine: 22
+    startLine: 170
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Initialise une nouvelle instance vide de la classe <xref href="PhoneManager.Models.LigneSFR" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Constructeur paramétré utilisé pour la désérialisation JSON ou la création 
+
+    d'instances sans initialisation immédiate des propriétés.
+  example: []
   syntax:
     content: public LigneSFR()
     content.vb: Public Sub New()
@@ -415,41 +552,124 @@ items:
       repo: https://github.com/Corazon6603/PhoneManager.git
     id: .ctor
     path: Models/LigneSFR.cs
-    startLine: 24
+    startLine: 196
   assemblies:
   - PhoneManager
   namespace: PhoneManager.Models
+  summary: Initialise une nouvelle instance de la classe <xref href="PhoneManager.Models.LigneSFR" data-throw-if-not-resolved="false"></xref> avec toutes les informations requises.
+  remarks: >-
+    <p>
+
+    Ce constructeur est utilisé lors de l'import depuis Excel via <xref href="PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List%7bPhoneManager.Models.LigneSFR%7d%2cSystem.String)" data-throw-if-not-resolved="false"></xref>
+
+    pour créer une nouvelle instance avec toutes les données extraites du fichier source.
+
+    </p>
+
+    <p>
+
+    Les codes de sécurité (PIN, PUK) doivent être conservés de manière confidentielle 
+
+    et ne doivent jamais être exposés en clair dans les logs ou les interfaces.
+
+    </p>
+  example: []
   syntax:
     content: public LigneSFR(string ligne, string nom, string prenom, string appareil, string mail, string statut, string imei, string pin1, string pin2, string puk1, string puk2)
     parameters:
     - id: ligne
       type: System.String
+      description: Numéro de référence unique de la ligne SFR.
     - id: nom
       type: System.String
+      description: Nom du titulaire de la ligne.
     - id: prenom
       type: System.String
+      description: Prénom du titulaire de la ligne.
     - id: appareil
       type: System.String
+      description: 'Modèle et marque du terminal communiquant (ex: "iPhone 14").'
     - id: mail
       type: System.String
+      description: Adresse email du titulaire de la ligne.
     - id: statut
       type: System.String
+      description: "État d'activation de la ligne (ex: \"Activée\", \"Suspendue\")."
     - id: imei
       type: System.String
+      description: Numéro IMEI du terminal (15 chiffres).
     - id: pin1
       type: System.String
+      description: Code PIN 1 de la carte SIM.
     - id: pin2
       type: System.String
+      description: Code PIN 2 de la carte SIM.
     - id: puk1
       type: System.String
+      description: Code PUK 1 de déblocage SIM (8 chiffres).
     - id: puk2
       type: System.String
+      description: Code PUK 2 de déblocage SIM (8 chiffres).
     content.vb: Public Sub New(ligne As String, nom As String, prenom As String, appareil As String, mail As String, statut As String, imei As String, pin1 As String, pin2 As String, puk1 As String, puk2 As String)
   overload: PhoneManager.Models.LigneSFR.#ctor*
   nameWithType.vb: LigneSFR.New(String, String, String, String, String, String, String, String, String, String, String)
   fullName.vb: PhoneManager.Models.LigneSFR.New(String, String, String, String, String, String, String, String, String, String, String)
   name.vb: New(String, String, String, String, String, String, String, String, String, String, String)
 references:
+- uid: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  commentId: M:PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+  isExternal: true
+  href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ImporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_
+  name: ImporterExcel(List<LigneSFR>, string)
+  nameWithType: DataManager.ImporterExcel(List<LigneSFR>, string)
+  fullName: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List<PhoneManager.Models.LigneSFR>, string)
+  nameWithType.vb: DataManager.ImporterExcel(List(Of LigneSFR), String)
+  fullName.vb: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List(Of PhoneManager.Models.LigneSFR), String)
+  name.vb: ImporterExcel(List(Of LigneSFR), String)
+  spec.csharp:
+  - uid: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+    name: ImporterExcel
+    href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ImporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_
+  - name: (
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: PhoneManager.Models.LigneSFR
+    name: LigneSFR
+    href: PhoneManager.Models.LigneSFR.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: PhoneManager.Models.DataManager.ImporterExcel(System.Collections.Generic.List{PhoneManager.Models.LigneSFR},System.String)
+    name: ImporterExcel
+    href: PhoneManager.Models.DataManager.html#PhoneManager_Models_DataManager_ImporterExcel_System_Collections_Generic_List_PhoneManager_Models_LigneSFR__System_String_
+  - name: (
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: PhoneManager.Models.LigneSFR
+    name: LigneSFR
+    href: PhoneManager.Models.LigneSFR.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
 - uid: PhoneManager.Models
   commentId: N:PhoneManager.Models
   href: PhoneManager.html
@@ -786,6 +1006,12 @@ references:
   name: Puk2
   nameWithType: LigneSFR.Puk2
   fullName: PhoneManager.Models.LigneSFR.Puk2
+- uid: PhoneManager.Models.LigneSFR
+  commentId: T:PhoneManager.Models.LigneSFR
+  href: PhoneManager.Models.LigneSFR.html
+  name: LigneSFR
+  nameWithType: LigneSFR
+  fullName: PhoneManager.Models.LigneSFR
 - uid: PhoneManager.Models.LigneSFR.#ctor*
   commentId: Overload:PhoneManager.Models.LigneSFR.#ctor
   href: PhoneManager.Models.LigneSFR.html#PhoneManager_Models_LigneSFR__ctor
